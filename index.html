@@ -28,7 +28,7 @@ header p{margin:6px 0 0;font-weight:700;letter-spacing:.06em;opacity:.9;font-siz
 nav{display:flex;gap:8px;overflow-x:auto;background:var(--bg);padding:12px max(12px,env(safe-area-inset-left));position:sticky;top:0;z-index:4;border-bottom:1px solid var(--l)}
 nav button{flex:0 0 auto;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--b);background:var(--in);color:var(--t);font:inherit;font-weight:800;font-size:.9rem;white-space:nowrap;cursor:pointer}
 nav button.on{background:var(--a);border-color:var(--a);color:#fff}
-main{max-width:520px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}section{display:none}section.on{display:block}
+main{max-width:520px;margin:0 auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom))}section{display:none}section.on{display:block}
 .card{background:var(--c);border-left:5px solid var(--a);border-radius:14px;padding:18px;margin-bottom:18px}
 .card>b:first-child{display:block;color:var(--p);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;margin-bottom:10px}
 label{display:block;color:var(--p);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.85rem;margin:16px 0 8px}.card>label:first-child{margin-top:0}label .m{text-transform:none;letter-spacing:0;font-weight:400}
@@ -52,6 +52,19 @@ footer{max-width:520px;margin:0 auto;padding:6px 16px calc(30px + env(safe-area-
 .flash{box-shadow:0 0 0 2px var(--p)}.row b{white-space:nowrap}.title{display:block;color:var(--p);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;margin-bottom:8px}.card,details{scroll-margin-top:84px}
 dialog{background:var(--c);color:var(--t);border:0;border-left:5px solid var(--a);border-radius:14px;max-width:480px;width:calc(100% - 32px);padding:18px}dialog::backdrop{background:rgba(0,0,0,.65)}.wzq{font-size:1.05rem;font-weight:700;margin:4px 0 0}.wzs{color:var(--m);font-size:.8rem;margin:0}.qr{text-align:center}.qr img{background:#fff;border-radius:10px;padding:8px;width:200px;height:200px}#print{display:none}
 @media print{body>*:not(#print){display:none!important}html,body{background:#fff!important;color:#000}#print{display:block!important;color:#000;font:11pt/1.45 system-ui,sans-serif}#print h1{font-size:16pt;margin:0 0 4px}#print h2{font-size:12.5pt;margin:14px 0 4px;color:#7e22ce}#print ul{padding-left:18px;margin:4px 0}#print li{margin:2px 0;list-style:none}}
+#chb{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:4;min-height:52px;padding:0 20px;border:0;border-radius:99px;background:var(--a);color:#fff;font:inherit;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.45);cursor:pointer}
+#chat{position:fixed;inset:0;z-index:6;background:var(--bg);display:flex;flex-direction:column;max-width:520px;margin:0 auto}#chat[hidden]{display:none}
+.chh{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(90deg,#7e22ce,#f97316);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}.chh b{font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+#chx{min-width:44px;min-height:44px;border:0;border-radius:10px;background:rgba(0,0,0,.2);color:#fff;font-size:1.2rem;cursor:pointer}
+#chl{flex:1;overflow:auto;padding:14px 14px 6px}
+.msg{max-width:92%;border-radius:14px;padding:10px 14px;margin-bottom:12px;scroll-margin-top:10px}.msg p{margin:0 0 8px}.msg p:last-child{margin-bottom:0}
+.msg.u{margin-left:auto;background:var(--a);color:#fff;font-weight:700}.msg.b{background:var(--c);border-left:5px solid var(--a)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip,.chalt,.chgo{font:inherit;cursor:pointer;border-radius:10px;min-height:44px}
+.chip{background:var(--in);color:var(--t);border:1px solid var(--b);padding:8px 12px;font-size:.9rem}
+.chalt{display:block;width:100%;text-align:left;background:var(--in);color:var(--t);border:1px solid var(--b);padding:10px 12px;margin-top:8px;font-size:.92rem}
+.chgo{background:var(--a);color:#fff;border:0;padding:10px 14px;font-weight:900;margin-top:4px}
+#chf{display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--l);background:var(--bg)}
+#chf input{flex:1;min-width:0}#chf button{min-height:48px;padding:0 16px;border:0;border-radius:10px;background:var(--a);color:#fff;font:inherit;font-weight:900;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div id="upd" hidden role="status"><span id="updt">Hay una versión nueva</span><button id="updb" type="button">Actualizar</button></div>
@@ -181,6 +194,8 @@ dialog{background:var(--c);color:var(--t);border:0;border-left:5px solid var(--a
 </section>
 </main>
 <dialog id="nov"><span class="title">Novedades de la versión <span id="novv"></span></span><ul id="novl"></ul><div class="btns"><button type="button" id="novc">Entendido</button></div></dialog>
+<button id="chb" type="button" aria-label="Abrir el asistente de preguntas">💬 Pregunta</button>
+<div id="chat" hidden role="dialog" aria-modal="true" aria-label="Asistente de preguntas"><div class="chh"><b>Pregunta tu duda</b><button id="chx" type="button" aria-label="Cerrar">✕</button></div><div id="chl" aria-live="polite"></div><form id="chf"><label for="chi" style="position:absolute;left:-9999px">Tu pregunta</label><input id="chi" type="text" placeholder="Escribe tu pregunta…" autocomplete="off" enterkeyhint="send"><button type="submit">Enviar</button></form></div>
 <div id="print"></div>
 <footer>Herramienta orientativa elaborada a partir de documentos oficiales del INVIED. Las cuantías se fijan por orden ministerial y pueden cambiar: confirma siempre en la web oficial. Última comprobación: diciembre de 2026.</footer>
 <script>
@@ -375,15 +390,48 @@ $("prt").onclick=resumen;
 // Compartir la app
 $("shapp").onclick=async()=>{const url="https://compensacion.appsfas.com/",txt="Guía de la compensación económica FAS (INVIED): cuantía, requisitos y trámite.";try{if(navigator.share){await navigator.share({title:"Compensación económica FAS",text:txt,url});return}}catch(x){if(x.name==="AbortError")return}window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+url),"_blank","noopener")};
 // Aviso de actualización
-const VERSION='1.5';$("ver").textContent=VERSION;
+const VERSION='1.6';$("ver").textContent=VERSION;
 async function chkV(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
 if(m&&m[1]!==VERSION){$("updt").textContent='Versión '+m[1]+' disponible';$("upd").hidden=false}}catch(e){}}
 $("updb").onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkV()});['focus','pageshow'].forEach(e=>addEventListener(e,chkV));setInterval(chkV,300000);chkV();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 // Novedades
-const NOV=[["1.5",["Asistente «¿Tengo derecho?» paso a paso en Requisitos.","Comparador de dos destinos en la Calculadora.","«¿Cuánto me queda?» y recordatorios para el calendario en Trámite.","La app recuerda tu empleo, localidad e IRPF.","Resumen de tu caso para imprimir o guardar en PDF.","Glosario, novedades y código QR en Normativa."]],["1.4",["Botón directo a la Sede Electrónica en Trámite."]],["1.3",["Preguntas frecuentes oficiales del INVIED en la pestaña Preguntas."]],["1.2",["Ajustes según las preguntas frecuentes del INVIED."]],["1.1",["Comprobador de 100 km, primer cobro, lista de documentos, compartir, buscador general y pestaña Anexos."]]];
+const NOV=[["1.6",["Botón «💬 Pregunta»: escribe tu duda y la app te contesta con lo que dice la guía, o con la cuantía si escribes una localidad."]],["1.5",["Asistente «¿Tengo derecho?» paso a paso en Requisitos.","Comparador de dos destinos en la Calculadora.","«¿Cuánto me queda?» y recordatorios para el calendario en Trámite.","La app recuerda tu empleo, localidad e IRPF.","Resumen de tu caso para imprimir o guardar en PDF.","Glosario, novedades y código QR en Normativa."]],["1.4",["Botón directo a la Sede Electrónica en Trámite."]],["1.3",["Preguntas frecuentes oficiales del INVIED en la pestaña Preguntas."]],["1.2",["Ajustes según las preguntas frecuentes del INVIED."]],["1.1",["Comprobador de 100 km, primer cobro, lista de documentos, compartir, buscador general y pestaña Anexos."]]];
 $("novall").innerHTML=NOV.map(([v,l])=>`<details><summary>Versión ${v}</summary><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("");
 $("novc").onclick=()=>$("nov").close();
 try{const vv=localStorage.getItem("ce_ver"),usado=vv||localStorage.getItem("ce_docs")||localStorage.getItem("ce_me");if(usado&&vv!==VERSION){const n=NOV.find(x=>x[0]===VERSION);if(n&&$("nov").showModal){$("novv").textContent=VERSION;$("novl").innerHTML=n[1].map(x=>`<li>${x}</li>`).join("");$("nov").showModal()}}localStorage.setItem("ce_ver",VERSION)}catch(x){}
+// Chat de preguntas (búsqueda local, sin IA)
+const STOP=new Set("cuanto cuanta cuantos a al ante con contra de del desde el en entre es esta este esto ha hay he la las le les lo los me mi mis o para pero por que qué se si sin sobre su sus te tengo tiene un una uno unos unas y ya yo como cómo cual cuál puedo puede pueden debo hacer hago ser estar estoy soy son mas muy tambien también algo eso esa ese mucho cuando donde dónde quien quién".split(" ").map(norm));
+const SYN={padron:"empadronamiento empadron",empadronar:"empadronamiento empadron",dinero:"cuantia cobra",pasta:"cuantia cobra",cobro:"cobra cuantia percib",cobrar:"cobra percib cuantia",pagan:"cobra abona",paga:"cobra abona",euros:"cuantia",casa:"residencia vivienda",piso:"residencia vivienda",domicilio:"residencia",kilometros:"km distancia",lejos:"km distancia",distancia:"km",plazo:"meses resolucion",tarda:"resolucion resolver plazo",tardan:"resolucion resolver plazo",reconocen:"reconocido resolver",pareja:"conyuge",mujer:"conyuge",marido:"conyuge",esposa:"conyuge",soldado:"temporal tropa",tropa:"temporal",alumno:"curso",alumnos:"curso",fuera:"extranjero",requisito:"derecho",requisitos:"derecho",solicito:"solicitud solicitar",pedir:"solicitud solicitar",pido:"solicitud solicitar",notifican:"notifica notificacion",aviso:"notifica",papeles:"documentos documentacion",empiezo:"inicia empieza",acaba:"36 meses",termina:"36 meses",sede:"sede electronica"};
+const tok=s=>norm(s).replace(/[^a-z0-9ñ]+/g," ").split(" ").filter(w=>w&&!STOP.has(w));
+const stem=w=>w.length>4?w.replace(/(es|s)$/,""):w,pre=w=>w.length>=5?w.slice(0,5):w;
+let CIX=null;
+function cIndex(){const it=[];const txt=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode.nodeValue);return a.join(" ").replace(/\s+/g," ").trim()};
+FI.forEach(f=>it.push({k:"faq",t:f[0],x:f[1],w:1.3}));FO.forEach(f=>it.push({k:"faq",t:f[0],x:f[1],w:1.2}));
+document.querySelectorAll("#nor details").forEach(d=>{const s=d.querySelector("summary");if(d.closest("#novall"))return;it.push({k:"card",tab:"nor",el:d,t:"¿Qué es «"+s.textContent+"»?",x:esc(txt(d.querySelector("p")||d)),w:1})});
+["req","tra","pad","esp"].forEach(id=>document.querySelectorAll("#"+id+" .card").forEach(c=>{if(c.id==="wz")return;const h=c.querySelector("b");it.push({k:"card",tab:id,el:c,t:h?h.textContent:id,x:esc(txt(c)),w:.9})}));
+it.forEach(o=>{o.tt=new Set(tok(o.t).map(stem).map(pre));o.tx=new Set(tok(o.t+" "+o.x.replace(/<[^>]+>/g," ")).map(stem).map(pre))});return it}
+function cLocs(q){const n=" "+norm(q).replace(/[^a-z0-9ñ]+/g," ")+" ",out=[];[...LOC].sort((a,b)=>b.n.length-a.n.length).forEach(l=>{const k=" "+norm(l.n).replace(/[^a-z0-9ñ]+/g," ")+" ",i=n.indexOf(k);if(i<0||/^(de|del) /.test(n.slice(i+k.length))||out.some(o=>norm(o.l.n).includes(norm(l.n))))return;out.push({l,i})});return out.sort((a,b)=>a.i-b.i).map(o=>o.l).slice(0,2)}
+function cAnswer(q){CIX=CIX||cIndex();const ls=cLocs(q),parts=[];
+if(ls.length===2){const o=$("o").value,d=$("d").value;$("o").value=ls[0].n;$("d").value=ls[1].n;ck();const r=$("ck").innerHTML;$("o").value=o;$("d").value=d;ck();
+parts.push(`<p><b>${esc(ls[0].n)} → ${esc(ls[1].n)}</b></p><p>${r}</p>`)}
+if(ls.length){const l=ls[ls.length-1],a=AM[norm(l.n)];parts.push(`<p><b>${esc(l.n)}</b> es del grupo ${l.g}. Cuantía al mes según el empleo:</p><p>A-1: ${eur(Q[l.g][0])}<br>A-2: ${eur(Q[l.g][1])}<br>C-1: ${eur(Q[l.g][2])}<br>C-2: ${eur(Q[l.g][3])}</p>`+(a!==undefined?`<p class="m">Forma parte del área «${AN[a]}» (Anexo II).</p>`:""))}
+const qt=[];tok(q).forEach(w=>{qt.push(w);if(SYN[w])qt.push(...SYN[w].split(" "))});const qs=[...new Set(qt.map(stem).map(pre))].filter(w=>w.length>1);
+const sc=CIX.map(o=>{let s=0;qs.forEach(w=>{if(o.tt.has(w))s+=3;else if(o.tx.has(w))s+=1});return{o,r:s,s:s*o.w}}).filter(r=>r.r>=(qs.length>1?2:1)).sort((a,b)=>b.s-a.s).slice(0,3);
+if(!parts.length&&!sc.length)return`<p>No encuentro una respuesta para eso en la guía. Prueba con otras palabras (por ejemplo «pabellón», «100 km», «empadronarse») o consulta al INVIED.</p>`;
+let h=parts.join("");const btn=i=>`<button type="button" class="chgo" data-i="${CIX.indexOf(sc[i].o)}">Ver en la guía →</button>`;
+if(sc.length){const b=sc[0].o;h+=`<p><b>${esc(b.t)}</b></p>`+(b.k==="faq"?`<p>${b.x}</p>`:(()=>{const nx=norm(b.x),p=Math.min(...qs.map(w=>{const i=nx.indexOf(w);return i<0?1e9:i}));const a=p<1e9&&p>140?p-120:0;return`<p>${a?"…":""}${b.x.slice(a,a+400)}${b.x.length>a+400?"…":""}</p>`})())+btn(0);
+if(sc.length>1)h+=`<p class="m" style="margin-top:12px">También te puede interesar:</p>`+sc.slice(1).map((r,i)=>`<button type="button" class="chalt" data-i="${CIX.indexOf(r.o)}">${esc(r.o.t)}</button>`).join("")}
+return h+`<p class="m" style="margin-top:10px">Respuesta automática a partir de la guía. Orientativa: la decisión es del INVIED.</p>`}
+function cMsg(h,u){const d=document.createElement("div");d.className="msg "+(u?"u":"b");d.innerHTML=h;$("chl").appendChild(d);d.scrollIntoView({block:"start"})}
+function cOpen(){$("chat").hidden=false;document.body.style.overflow="hidden";if(!$("chl").children.length)cMsg(`<p>Hola. Escribe tu duda sobre la compensación económica y te enseño lo que dice la guía. También puedes escribir una localidad para ver su cuantía.</p><div class="chips">${["¿Tengo que empadronarme?","¿Cuándo se cobra?","Pabellón de cargo","¿Cuánto cobro en Madrid?","Toledo y Guadalajara"].map(x=>`<button type="button" class="chip">${x}</button>`).join("")}</div>`);setTimeout(()=>$("chi").focus(),50)}
+function cClose(){$("chat").hidden=true;document.body.style.overflow=""}
+function cAsk(q){q=q.trim();if(!q)return;cMsg(esc(q),1);cMsg(cAnswer(q));$("chi").value=""}
+$("chb").onclick=cOpen;$("chx").onclick=cClose;$("chf").onsubmit=e=>{e.preventDefault();cAsk($("chi").value)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chat").hidden)cClose()});
+$("chl").onclick=e=>{const c=e.target.closest(".chip");if(c)return cAsk(c.textContent);const a=e.target.closest(".chalt");if(a){const o=CIX[+a.dataset.i];cMsg(esc(o.t),1);cMsg(`<p><b>${esc(o.t)}</b></p><p>${o.k==="faq"?o.x:(o.x.length>420?o.x.slice(0,420)+"…":o.x)}</p><button type="button" class="chgo" data-i="${a.dataset.i}">Ver en la guía →</button>`);return}
+const g=e.target.closest(".chgo");if(!g)return;const o=CIX[+g.dataset.i];cClose();if($("gq").value){$("gq").value="";gsearch()}
+if(o.k==="faq"){go("faq");$("q").value="";faq();const d=[...document.querySelectorAll("#faqs summary")].find(s=>s.textContent===o.t);if(d){d.parentNode.open=true;d.parentNode.scrollIntoView({block:"start"});d.parentNode.classList.add("flash");setTimeout(()=>d.parentNode.classList.remove("flash"),2000)}}
+else{go(o.tab);if(o.el.tagName==="DETAILS")o.el.open=true;o.el.scrollIntoView({block:"start"});o.el.classList.add("flash");setTimeout(()=>o.el.classList.remove("flash"),2000)}};
 </script></body></html>
