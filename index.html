@@ -40,7 +40,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 .ok{color:var(--ok)}.no{color:var(--no)}.pill{display:inline-block;background:var(--a);color:#fff;border-radius:8px;padding:5px 12px;font-size:.85rem;font-weight:900}
 .chk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;margin:0;border-bottom:1px dashed var(--l);color:var(--t);text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:400}.chk input{width:24px;height:24px;margin-top:1px;flex:0 0 auto;accent-color:var(--a)}
 details{border-bottom:1px solid var(--l);padding:10px 0}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 2px;color:var(--m)}
-ol,ul{padding-left:20px}li{margin-bottom:8px}a{color:var(--p)}
+ol,ul{padding-left:20px}li{margin-bottom:8px;overflow-wrap:break-word}a{color:var(--p)}.go-btn{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:14px;border-radius:10px;background:var(--a);color:#fff;font-weight:900;text-decoration:none;padding:12px}
 table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:7px 4px;border-bottom:1px solid var(--l);text-align:right}th{color:var(--p);font-weight:800}th:first-child,td:first-child{text-align:left}
 .sug{max-height:220px;overflow:auto;background:var(--in);border-radius:10px;margin-top:6px}.sug div{padding:12px 14px;cursor:pointer;border-bottom:1px solid var(--l)}.sug div:hover{background:var(--l)}
 footer{max-width:520px;margin:0 auto;padding:6px 16px calc(30px + env(safe-area-inset-bottom));color:var(--m);font-size:.78rem}
@@ -93,6 +93,7 @@ footer{max-width:520px;margin:0 auto;padding:6px 16px calc(30px + env(safe-area-
 <label for="fm" style="margin-top:0">Mes en que presentas la solicitud</label><input type="month" id="fm">
 <div id="fr" class="m" style="margin-top:12px">Elige el mes para ver desde cuándo se reconoce.</div></div>
 <div class="card"><b>Antes de solicitarla, ten preparado</b><div id="docs"></div><p class="m">Las marcas se guardan en este móvil.</p></div>
+<div class="card"><b>Sede Electrónica de Defensa (ACCEDA)</b><p class="m" style="margin-top:0">Ahí están los cuatro procedimientos: Solicitud de Compensación Económica, Modificación de Datos, Recursos de Reposición y Expediente de Reintegro. Entra desde un ordenador: la Sede no está preparada para móviles.</p><a class="go-btn" href="https://sede.defensa.gob.es/acceda/procedimientos" target="_blank" rel="noopener">Ir a la Sede Electrónica →</a></div>
 <div class="card"><b>Trámite paso a paso (obligatoriamente electrónico)</b>
 <ol>
 <li><b>Prepara el acceso:</b> ordenador (no móvil), certificado electrónico o Cl@ve, correo comunicado al INVIED y alta en la DEHU (<span class="m">notificaciones.060.es</span>).</li>
@@ -298,7 +299,7 @@ go(h.id);if(h.el.tagName==="DETAILS")h.el.open=true;
 h.el.scrollIntoView({block:"start"});h.el.classList.add("flash");setTimeout(()=>h.el.classList.remove("flash"),2000)};
 $("gq").oninput=gsearch;
 // Aviso de actualización
-const VERSION='1.3';$("ver").textContent=VERSION;
+const VERSION='1.4';$("ver").textContent=VERSION;
 async function chkV(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
 if(m&&m[1]!==VERSION){$("updt").textContent='Versión '+m[1]+' disponible';$("upd").hidden=false}}catch(e){}}
 $("updb").onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
