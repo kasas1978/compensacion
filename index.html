@@ -1,44 +1,61 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Guía Compensación Económica FAS</title>
+<meta name="theme-color" content="#7e22ce">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Compensación">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--bg:#f4f6fa;--c:#fff;--t:#1b2433;--m:#5b6678;--a:#1f4e8c;--a2:#e8f0fb;--ok:#1d7a46;--no:#b3261e;--b:#d9dfe9}
-@media(prefers-color-scheme:dark){:root{--bg:#10141b;--c:#1a212c;--t:#e8ecf3;--m:#9aa6b8;--a:#6aa3ee;--a2:#1f2b3f;--ok:#5ed08e;--no:#ff8a80;--b:#2c3646}}
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--t)}
-header{background:var(--a);color:#fff;padding:16px}header h1{margin:0;font-size:1.25rem}header p{margin:2px 0 0;font-size:.85rem;opacity:.9}
-nav{display:flex;overflow-x:auto;background:var(--c);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:5}
-nav button{flex:1 0 auto;padding:12px 14px;border:0;background:none;color:var(--m);font:inherit;font-weight:600;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
-nav button.on{color:var(--a);border-color:var(--a)}
-main{max-width:760px;margin:0 auto;padding:14px}section{display:none}section.on{display:block}
-.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:12px}
-label{display:block;font-weight:600;margin:10px 0 4px}select,input[type=text],input[type=number]{width:100%;padding:11px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);font:inherit}
-.big{font-size:2rem;font-weight:800;color:var(--a)}.m{color:var(--m);font-size:.88rem}
-.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--b)}
-.ok{color:var(--ok)}.no{color:var(--no)}.pill{display:inline-block;background:var(--a2);color:var(--a);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:700}
-.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--b)}.chk input{width:22px;height:22px;margin-top:2px}
-details{border-bottom:1px solid var(--b);padding:8px 0}summary{cursor:pointer;font-weight:600}details p{margin:6px 0 2px;color:var(--m)}
-ol{padding-left:20px}li{margin-bottom:8px}a{color:var(--a)}
-table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:6px 4px;border-bottom:1px solid var(--b);text-align:right}th:first-child,td:first-child{text-align:left}
-.sug{max-height:200px;overflow:auto;border:1px solid var(--b);border-radius:8px;margin-top:4px}.sug div{padding:9px 11px;cursor:pointer;border-bottom:1px solid var(--b)}.sug div:hover{background:var(--a2)}
-footer{max-width:760px;margin:0 auto;padding:6px 14px 30px;color:var(--m);font-size:.78rem}
+:root{--bg:#111827;--c:#1f2937;--in:#2d3748;--t:#f9fafb;--m:#9ca3af;--a:#f97316;--p:#a78bfa;--a2:#374151;--ok:#22c55e;--no:#ef4444;--b:#4b5563;--l:#374151}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(90deg,#7e22ce,#f97316);text-align:center;padding:calc(env(safe-area-inset-top) + 24px) 16px 20px}
+header h1{margin:0;font-size:1.55rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+header p{margin:6px 0 0;font-weight:700;letter-spacing:.06em;opacity:.9;font-size:.8rem;text-transform:uppercase}
+nav{display:flex;gap:8px;overflow-x:auto;background:var(--bg);padding:12px max(12px,env(safe-area-inset-left));position:sticky;top:0;z-index:4;border-bottom:1px solid var(--l)}
+nav button{flex:0 0 auto;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--b);background:var(--in);color:var(--t);font:inherit;font-weight:800;font-size:.9rem;white-space:nowrap;cursor:pointer}
+nav button.on{background:var(--a);border-color:var(--a);color:#fff}
+main{max-width:520px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}section{display:none}section.on{display:block}
+.card{background:var(--c);border-left:5px solid var(--a);border-radius:14px;padding:18px;margin-bottom:18px}
+.card>b:first-child{display:block;color:var(--p);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;margin-bottom:10px}
+label{display:block;color:var(--p);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.85rem;margin:16px 0 8px}.card>label:first-child{margin-top:0}label .m{text-transform:none;letter-spacing:0;font-weight:400}
+select,input[type=text],input[type=number]{width:100%;padding:14px 16px;border:0;border-radius:10px;background:var(--in);color:var(--t);font:inherit;font-size:1.05rem;outline:none}
+input::placeholder{color:var(--m)}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:none;box-shadow:0 0 0 2px var(--a)}
+.big{font-size:2.2rem;font-weight:900;color:var(--a);margin:6px 0}.m{color:var(--m);font-size:.88rem}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--l)}
+.ok{color:var(--ok)}.no{color:var(--no)}.pill{display:inline-block;background:var(--a);color:#fff;border-radius:8px;padding:5px 12px;font-size:.85rem;font-weight:900}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;margin:0;border-bottom:1px dashed var(--l);color:var(--t);text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:400}.chk input{width:24px;height:24px;margin-top:1px;flex:0 0 auto;accent-color:var(--a)}
+details{border-bottom:1px solid var(--l);padding:10px 0}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 2px;color:var(--m)}
+ol,ul{padding-left:20px}li{margin-bottom:8px}a{color:var(--p)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:7px 4px;border-bottom:1px solid var(--l);text-align:right}th{color:var(--p);font-weight:800}th:first-child,td:first-child{text-align:left}
+.sug{max-height:220px;overflow:auto;background:var(--in);border-radius:10px;margin-top:6px}.sug div{padding:12px 14px;cursor:pointer;border-bottom:1px solid var(--l)}.sug div:hover{background:var(--l)}
+footer{max-width:520px;margin:0 auto;padding:6px 16px calc(30px + env(safe-area-inset-bottom));color:var(--m);font-size:.78rem}
+#upd{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--a);color:#fff;font-weight:800;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}#upd[hidden]{display:none}
+#upd button{background:#fff;color:#7e22ce;border:0;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:900;font-family:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<header><h1>Compensación económica FAS</h1><p>Guía práctica · INVIED · OM 51/2023</p></header>
+<div id="upd" hidden role="status"><span id="updt">Hay una versión nueva</span><button id="updb" type="button">Actualizar</button></div>
+<header><h1>Compensación económica FAS</h1><p>Guía INVIED · OM 51/2023 · v<span id="ver"></span></p></header>
 <nav id="nav"></nav>
 <main>
 <section id="calc" class="on">
-<div class="card"><label>Tu empleo</label><select id="emp">
+<div class="card"><label for="emp">Tu empleo</label><select id="emp">
 <option value="0">A-1 · General de Ejército a Teniente</option>
 <option value="1">A-2 · Alférez y Suboficial Mayor a Sargento</option>
 <option value="2" selected>C-1 · Cabo Mayor a Soldado de carácter permanente</option>
 <option value="3">C-2 · Cabo Primero a Soldado de carácter temporal</option></select>
-<label>Localidad de destino</label><input type="text" id="loc" placeholder="Escribe: Valladolid, Madrid, Cádiz…" autocomplete="off">
+<label for="loc">Localidad de destino</label><input type="text" id="loc" placeholder="Escribe: Valladolid, Madrid, Cádiz…" autocomplete="off">
 <div id="sug" class="sug" hidden></div>
-<label>Retención IRPF (%) <span class="m">opcional</span></label><input type="number" id="irpf" min="0" max="47" value="0"></div>
+<label for="irpf">Retención IRPF (%) <span class="m">opcional</span></label><input type="number" inputmode="decimal" id="irpf" min="0" max="47" value="0"></div>
 <div class="card" id="res"><p class="m">Elige localidad para ver la cuantía.</p></div>
 <div class="card"><b>¿Mi cambio de destino genera derecho? (Anexo II)</b>
-<label>Localidad de origen</label><input type="text" id="o" list="dl" placeholder="Localidad del destino anterior">
-<label>Localidad de destino</label><input type="text" id="d" list="dl" placeholder="Localidad del nuevo destino">
+<label for="o">Localidad de origen</label><input type="text" id="o" list="dl" placeholder="Localidad del destino anterior">
+<label for="d">Localidad de destino</label><input type="text" id="d" list="dl" placeholder="Localidad del nuevo destino">
 <datalist id="dl"></datalist><div id="ck" class="m" style="margin-top:10px"></div></div>
 <div class="card"><b>Tabla de cuantías mensuales (€)</b><table id="tab"></table>
 <p class="m">Localidad no listada: se aplica la de la localidad listada más próxima (si equidista de dos grupos, el de mayor importe). Algunas áreas cuentan como una única localidad (Anexo II). Inca y Formentera figuran en el Anexo II pero no en el Anexo I: se les aplica la cuantía de la localidad del Anexo I más próxima. Esa distancia se mide igual que los 100 km (centroides municipales, IGN; DA 1ª). Listado completo: BOD núm. 251/2023.</p></div>
@@ -100,7 +117,7 @@ footer{max-width:760px;margin:0 auto;padding:6px 14px 30px;color:var(--m);font-s
 </section>
 
 <section id="faq">
-<input type="text" id="q" placeholder="Buscar en preguntas…" style="margin-bottom:10px">
+<label for="q" style="margin-top:0">Buscar</label><input type="text" id="q" placeholder="Buscar en preguntas…" style="margin-bottom:14px">
 <div class="card" id="faqs"></div>
 </section>
 
@@ -191,7 +208,14 @@ function faq(){const v=norm($("q").value);$("faqs").innerHTML=F.filter(f=>norm(f
 $("q").oninput=faq;faq();
 // Nav
 const T=[["calc","Calculadora"],["req","Requisitos"],["tra","Trámite"],["pad","Empadronamiento"],["esp","Casos especiales"],["faq","Preguntas"],["nor","Normativa"]];
-$("nav").innerHTML=T.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join("");
+$("nav").innerHTML=T.map(t=>`<button type="button" data-t="${t[0]}">${t[1]}</button>`).join("");
 function go(t){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));window.scrollTo(0,0)}
 $("nav").onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};go("calc");render();
+// Aviso de actualización
+const VERSION='1.0';$("ver").textContent=VERSION;
+async function chkV(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
+if(m&&m[1]!==VERSION){$("updt").textContent='Versión '+m[1]+' disponible';$("upd").hidden=false}}catch(e){}}
+$("updb").onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkV()});['focus','pageshow'].forEach(e=>addEventListener(e,chkV));setInterval(chkV,300000);chkV();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 </script></body></html>
