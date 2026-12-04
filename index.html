@@ -52,6 +52,7 @@ footer{max-width:520px;margin:0 auto;padding:6px 16px calc(30px + env(safe-area-
 .flash{box-shadow:0 0 0 2px var(--p)}.row b{white-space:nowrap}.title{display:block;color:var(--p);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;margin-bottom:8px}.card,details{scroll-margin-top:84px}
 dialog{background:var(--c);color:var(--t);border:0;border-left:5px solid var(--a);border-radius:14px;max-width:480px;width:calc(100% - 32px);padding:18px}dialog::backdrop{background:rgba(0,0,0,.65)}.wzq{font-size:1.05rem;font-weight:700;margin:4px 0 0}.wzs{color:var(--m);font-size:.8rem;margin:0}.qr{text-align:center}.qr img{background:#fff;border-radius:10px;padding:8px;width:200px;height:200px}#print{display:none}
 @media print{body>*:not(#print){display:none!important}html,body{background:#fff!important;color:#000}#print{display:block!important;color:#000;font:11pt/1.45 system-ui,sans-serif}#print h1{font-size:16pt;margin:0 0 4px}#print h2{font-size:12.5pt;margin:14px 0 4px;color:#7e22ce}#print ul{padding-left:18px;margin:4px 0}#print li{margin:2px 0;list-style:none}}
+.chbzp{margin-top:8px!important;font-size:.9em}.chbz{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:#ff7a00;color:#1b1330;font:inherit;font-weight:800;cursor:pointer}
 #chb{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:4;min-height:52px;padding:0 20px;border:0;border-radius:99px;background:var(--a);color:#fff;font:inherit;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.45);cursor:pointer}
 #chat{position:fixed;inset:0;z-index:6;background:var(--bg);display:flex;flex-direction:column;max-width:520px;margin:0 auto}#chat[hidden]{display:none}
 .chh{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(90deg,#7e22ce,#f97316);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}.chh b{font-weight:900;letter-spacing:.06em;text-transform:uppercase}
@@ -390,14 +391,14 @@ $("prt").onclick=resumen;
 // Compartir la app
 $("shapp").onclick=async()=>{const url="https://compensacion.appsfas.com/",txt="Guía de la compensación económica FAS (INVIED): cuantía, requisitos y trámite.";try{if(navigator.share){await navigator.share({title:"Compensación económica FAS",text:txt,url});return}}catch(x){if(x.name==="AbortError")return}window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+url),"_blank","noopener")};
 // Aviso de actualización
-const VERSION='1.6';$("ver").textContent=VERSION;
+const VERSION='1.7';$("ver").textContent=VERSION;
 async function chkV(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
 if(m&&m[1]!==VERSION){$("updt").textContent='Versión '+m[1]+' disponible';$("upd").hidden=false}}catch(e){}}
 $("updb").onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkV()});['focus','pageshow'].forEach(e=>addEventListener(e,chkV));setInterval(chkV,300000);chkV();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 // Novedades
-const NOV=[["1.6",["Botón «💬 Pregunta»: escribe tu duda y la app te contesta con lo que dice la guía, o con la cuantía si escribes una localidad."]],["1.5",["Asistente «¿Tengo derecho?» paso a paso en Requisitos.","Comparador de dos destinos en la Calculadora.","«¿Cuánto me queda?» y recordatorios para el calendario en Trámite.","La app recuerda tu empleo, localidad e IRPF.","Resumen de tu caso para imprimir o guardar en PDF.","Glosario, novedades y código QR en Normativa."]],["1.4",["Botón directo a la Sede Electrónica en Trámite."]],["1.3",["Preguntas frecuentes oficiales del INVIED en la pestaña Preguntas."]],["1.2",["Ajustes según las preguntas frecuentes del INVIED."]],["1.1",["Comprobador de 100 km, primer cobro, lista de documentos, compartir, buscador general y pestaña Anexos."]]];
+const NOV=[["1.7",["Si el asistente «💬 Pregunta» no te da la respuesta, pulsa «Pregúntanos» y envíanos tu duda: te responderemos."]],["1.6",["Botón «💬 Pregunta»: escribe tu duda y la app te contesta con lo que dice la guía, o con la cuantía si escribes una localidad."]],["1.5",["Asistente «¿Tengo derecho?» paso a paso en Requisitos.","Comparador de dos destinos en la Calculadora.","«¿Cuánto me queda?» y recordatorios para el calendario en Trámite.","La app recuerda tu empleo, localidad e IRPF.","Resumen de tu caso para imprimir o guardar en PDF.","Glosario, novedades y código QR en Normativa."]],["1.4",["Botón directo a la Sede Electrónica en Trámite."]],["1.3",["Preguntas frecuentes oficiales del INVIED en la pestaña Preguntas."]],["1.2",["Ajustes según las preguntas frecuentes del INVIED."]],["1.1",["Comprobador de 100 km, primer cobro, lista de documentos, compartir, buscador general y pestaña Anexos."]]];
 $("novall").innerHTML=NOV.map(([v,l])=>`<details><summary>Versión ${v}</summary><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("");
 $("novc").onclick=()=>$("nov").close();
 try{const vv=localStorage.getItem("ce_ver"),usado=vv||localStorage.getItem("ce_docs")||localStorage.getItem("ce_me");if(usado&&vv!==VERSION){const n=NOV.find(x=>x[0]===VERSION);if(n&&$("nov").showModal){$("novv").textContent=VERSION;$("novl").innerHTML=n[1].map(x=>`<li>${x}</li>`).join("");$("nov").showModal()}}localStorage.setItem("ce_ver",VERSION)}catch(x){}
@@ -427,11 +428,78 @@ return h+`<p class="m" style="margin-top:10px">Respuesta automática a partir de
 function cMsg(h,u){const d=document.createElement("div");d.className="msg "+(u?"u":"b");d.innerHTML=h;$("chl").appendChild(d);d.scrollIntoView({block:"start"})}
 function cOpen(){$("chat").hidden=false;document.body.style.overflow="hidden";if(!$("chl").children.length)cMsg(`<p>Hola. Escribe tu duda sobre la compensación económica y te enseño lo que dice la guía. También puedes escribir una localidad para ver su cuantía.</p><div class="chips">${["¿Tengo que empadronarme?","¿Cuándo se cobra?","Pabellón de cargo","¿Cuánto cobro en Madrid?","Toledo y Guadalajara"].map(x=>`<button type="button" class="chip">${x}</button>`).join("")}</div>`);setTimeout(()=>$("chi").focus(),50)}
 function cClose(){$("chat").hidden=true;document.body.style.overflow=""}
-function cAsk(q){q=q.trim();if(!q)return;cMsg(esc(q),1);cMsg(cAnswer(q));$("chi").value=""}
+let cLastQ="";function cAsk(q){q=q.trim();if(!q)return;cLastQ=q;cMsg(esc(q),1);cMsg(cAnswer(q)+`<p class="chbzp">¿No es lo que buscabas? <button type="button" class="chbz">Pregúntanos</button></p>`);$("chi").value=""}
 $("chb").onclick=cOpen;$("chx").onclick=cClose;$("chf").onsubmit=e=>{e.preventDefault();cAsk($("chi").value)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chat").hidden)cClose()});
-$("chl").onclick=e=>{const c=e.target.closest(".chip");if(c)return cAsk(c.textContent);const a=e.target.closest(".chalt");if(a){const o=CIX[+a.dataset.i];cMsg(esc(o.t),1);cMsg(`<p><b>${esc(o.t)}</b></p><p>${o.k==="faq"?o.x:(o.x.length>420?o.x.slice(0,420)+"…":o.x)}</p><button type="button" class="chgo" data-i="${a.dataset.i}">Ver en la guía →</button>`);return}
+$("chl").onclick=e=>{if(e.target.closest(".chbz")){cClose();if(window.abrirBuzon)abrirBuzon(cLastQ);return}const c=e.target.closest(".chip");if(c)return cAsk(c.textContent);const a=e.target.closest(".chalt");if(a){const o=CIX[+a.dataset.i];cMsg(esc(o.t),1);cMsg(`<p><b>${esc(o.t)}</b></p><p>${o.k==="faq"?o.x:(o.x.length>420?o.x.slice(0,420)+"…":o.x)}</p><button type="button" class="chgo" data-i="${a.dataset.i}">Ver en la guía →</button>`);return}
 const g=e.target.closest(".chgo");if(!g)return;const o=CIX[+g.dataset.i];cClose();if($("gq").value){$("gq").value="";gsearch()}
 if(o.k==="faq"){go("faq");$("q").value="";faq();const d=[...document.querySelectorAll("#faqs summary")].find(s=>s.textContent===o.t);if(d){d.parentNode.open=true;d.parentNode.scrollIntoView({block:"start"});d.parentNode.classList.add("flash");setTimeout(()=>d.parentNode.classList.remove("flash"),2000)}}
 else{go(o.tab);if(o.el.tagName==="DETAILS")o.el.open=true;o.el.scrollIntoView({block:"start"});o.el.classList.add("flash");setTimeout(()=>o.el.classList.remove("flash"),2000)}};
-</script></body></html>
+</script><!-- buzón «Pregúntanos» (común a las apps de appsfas.com): envía la duda al formulario de Google «Buzón de preguntas · Apps FAS» -->
+<style>
+.bzaj-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;min-height:48px;padding:0 18px;border:0;border-radius:99px;background:#ff7a00;color:#1b1330;font:800 15px system-ui,-apple-system,Roboto,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:pointer}
+.bzaj-ov{position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.78);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.bzaj-ov[hidden]{display:none}
+.bzaj-box{background:#1f2937;color:#fff;border:2px solid #f97316;border-radius:16px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:16px;font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;gap:10px;text-align:left}
+.bzaj-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bzaj-hd h2{margin:0;font-size:20px;color:#fff}
+.bzaj-x{width:44px;height:44px;border:0;border-radius:10px;background:#374151;color:#fff;font-size:20px;cursor:pointer;flex:none}
+.bzaj-box p{margin:0}
+.bzaj-box label.bzaj-l{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#c4b5fd}
+.bzaj-box textarea,.bzaj-box input[type=email]{font:inherit;font-size:16px;color:#fff;background:#111827;border:1px solid #4b5563;border-radius:12px;padding:12px;width:100%;box-sizing:border-box}
+.bzaj-box textarea{min-height:7rem;resize:vertical}
+.bzaj-ck{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}
+.bzaj-ck input{width:22px;height:22px;flex:none;accent-color:#ff7a00}
+.bzaj-note{font-size:13px;color:#d1d5db}
+.bzaj-send{min-height:48px;border:0;border-radius:12px;background:#ff7a00;color:#1b1330;font:800 16px system-ui,-apple-system,Roboto,sans-serif;cursor:pointer}
+.bzaj-send:disabled{opacity:.6}
+.bzaj-msg{font-size:14px;font-weight:700;min-height:1em}
+.bzaj-msg.ok{color:#5fd0a0}.bzaj-msg.err{color:#ff8fa3}
+.bzaj-box label,.bzaj-box span,.bzaj-box p{text-transform:none!important;letter-spacing:normal!important}
+.bzaj-ck span{color:#fff!important;font-weight:400!important;font-size:14px!important}
+.bzaj-box textarea,.bzaj-box input[type=email]{font-weight:400!important}
+.bzaj-box label.bzaj-l{color:#c4b5fd!important;font-size:13px!important}
+</style>
+<script>
+/* buzón: window.abrirBuzon(texto) abre la ventana; el botón flotante se crea si BZAJ_FAB es true */
+(function(){
+  var BZAJ_APP='Compensación económica FAS', BZAJ_FAB=false;
+  var URL_F='https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse';
+  var ov=document.createElement('div');ov.className='bzaj-ov';ov.hidden=true;
+  ov.innerHTML='<form class="bzaj-box" role="dialog" aria-modal="true" aria-labelledby="bzaj-t" novalidate>'+
+    '<div class="bzaj-hd"><h2 id="bzaj-t">💬 Pregúntanos</h2><button type="button" class="bzaj-x" aria-label="Cerrar">✕</button></div>'+
+    '<p>¿No encuentras lo que buscas? Escríbenos tu duda y te responderemos lo antes posible. Las preguntas que se repitan las añadiremos a la app.</p>'+
+    '<label class="bzaj-l">Tu pregunta<textarea id="bzaj-q" maxlength="1500" required placeholder="Escribe tu duda con tus palabras"></textarea></label>'+
+    '<label class="bzaj-l">Correo para contestarte (opcional)<input id="bzaj-m" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tucorreo@ejemplo.com"></label>'+
+    '<label class="bzaj-ck"><input type="checkbox" id="bzaj-ok"><span>He leído el aviso de abajo.</span></label>'+
+    '<p class="bzaj-note">No pongas datos personales en la pregunta (DNI, salud, unidad…). Si dejas tu correo, solo se usará para contestarte y se borrará después. Tu pregunta se envía a un formulario de Google de los responsables de la app. Es una app informativa y no oficial.</p>'+
+    '<button type="submit" class="bzaj-send">Enviar pregunta</button><p class="bzaj-msg" role="status" aria-live="polite"></p></form>';
+  function q(s){return ov.querySelector(s);}
+  function cerrar(){ov.hidden=true;document.body.style.overflow='';}
+  window.abrirBuzon=function(t){ov.hidden=false;document.body.style.overflow='hidden';var a=q('#bzaj-q');if(t&&!a.value.trim()){a.value=t;}q('.bzaj-msg').textContent='';q('.bzaj-msg').className='bzaj-msg';setTimeout(function(){a.focus();},50);};
+  function init(){
+    document.body.appendChild(ov);
+    if(BZAJ_FAB){var b=document.createElement('button');b.type='button';b.className='bzaj-fab';b.textContent='💬 Pregúntanos';b.setAttribute('aria-label','Pregúntanos: envía tu duda');b.onclick=function(){window.abrirBuzon();};document.body.appendChild(b);}
+    q('.bzaj-x').onclick=cerrar;
+    ov.addEventListener('click',function(e){if(e.target===ov){cerrar();}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden){cerrar();}});
+    q('form').addEventListener('submit',function(e){
+      e.preventDefault();
+      var t=q('#bzaj-q').value.trim(),m=q('#bzaj-m').value.trim(),msg=q('.bzaj-msg'),btn=q('.bzaj-send');
+      function err(x){msg.className='bzaj-msg err';msg.textContent=x;}
+      if(t.length<5){err('Escribe tu pregunta.');return;}
+      if(m&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){err('Revisa el correo o déjalo vacío.');return;}
+      if(!q('#bzaj-ok').checked){err('Marca la casilla del aviso para enviar.');return;}
+      if(!navigator.onLine){err('No tienes conexión. Tu pregunta sigue escrita: envíala cuando tengas cobertura.');return;}
+      var body=new URLSearchParams();body.append('entry.372053091',BZAJ_APP);body.append('entry.2126165734',t);body.append('entry.192458388',m);
+      btn.disabled=true;msg.className='bzaj-msg';msg.textContent='Enviando…';
+      fetch(URL_F,{method:'POST',mode:'no-cors',body:body}).then(function(){
+        msg.className='bzaj-msg ok';msg.textContent='Recibido, gracias. '+(m?'Te contestaremos a tu correo.':'Si se repite, añadiremos la respuesta a la app.');
+        q('#bzaj-q').value='';q('#bzaj-m').value='';q('#bzaj-ok').checked=false;
+      },function(){err('No se ha podido enviar. Tu pregunta sigue escrita: inténtalo de nuevo en un rato.');}).then(function(){btn.disabled=false;});
+    });
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
+</body></html>
