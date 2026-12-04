@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía Compensación Económica FAS</title>
+<style>
+:root{--bg:#f4f6fa;--c:#fff;--t:#1b2433;--m:#5b6678;--a:#1f4e8c;--a2:#e8f0fb;--ok:#1d7a46;--no:#b3261e;--b:#d9dfe9}
+@media(prefers-color-scheme:dark){:root{--bg:#10141b;--c:#1a212c;--t:#e8ecf3;--m:#9aa6b8;--a:#6aa3ee;--a2:#1f2b3f;--ok:#5ed08e;--no:#ff8a80;--b:#2c3646}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--t)}
+header{background:var(--a);color:#fff;padding:16px}header h1{margin:0;font-size:1.25rem}header p{margin:2px 0 0;font-size:.85rem;opacity:.9}
+nav{display:flex;overflow-x:auto;background:var(--c);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:5}
+nav button{flex:1 0 auto;padding:12px 14px;border:0;background:none;color:var(--m);font:inherit;font-weight:600;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--a);border-color:var(--a)}
+main{max-width:760px;margin:0 auto;padding:14px}section{display:none}section.on{display:block}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-weight:600;margin:10px 0 4px}select,input[type=text],input[type=number]{width:100%;padding:11px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);font:inherit}
+.big{font-size:2rem;font-weight:800;color:var(--a)}.m{color:var(--m);font-size:.88rem}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--b)}
+.ok{color:var(--ok)}.no{color:var(--no)}.pill{display:inline-block;background:var(--a2);color:var(--a);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--b)}.chk input{width:22px;height:22px;margin-top:2px}
+details{border-bottom:1px solid var(--b);padding:8px 0}summary{cursor:pointer;font-weight:600}details p{margin:6px 0 2px;color:var(--m)}
+ol{padding-left:20px}li{margin-bottom:8px}a{color:var(--a)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:6px 4px;border-bottom:1px solid var(--b);text-align:right}th:first-child,td:first-child{text-align:left}
+.sug{max-height:200px;overflow:auto;border:1px solid var(--b);border-radius:8px;margin-top:4px}.sug div{padding:9px 11px;cursor:pointer;border-bottom:1px solid var(--b)}.sug div:hover{background:var(--a2)}
+footer{max-width:760px;margin:0 auto;padding:6px 14px 30px;color:var(--m);font-size:.78rem}
+</style></head><body>
+<header><h1>Compensación económica FAS</h1><p>Guía práctica · INVIED · OM 51/2023</p></header>
+<nav id="nav"></nav>
+<main>
+<section id="calc" class="on">
+<div class="card"><label>Tu empleo</label><select id="emp">
+<option value="0">A-1 · General de Ejército a Teniente</option>
+<option value="1">A-2 · Alférez y Suboficial Mayor a Sargento</option>
+<option value="2" selected>C-1 · Cabo Mayor a Soldado de carácter permanente</option>
+<option value="3">C-2 · Cabo Primero a Soldado de carácter temporal</option></select>
+<label>Localidad de destino</label><input type="text" id="loc" placeholder="Escribe: Valladolid, Madrid, Cádiz…" autocomplete="off">
+<div id="sug" class="sug" hidden></div>
+<label>Retención IRPF (%) <span class="m">opcional</span></label><input type="number" id="irpf" min="0" max="47" value="0"></div>
+<div class="card" id="res"><p class="m">Elige localidad para ver la cuantía.</p></div>
+<div class="card"><b>¿Mi cambio de destino genera derecho? (Anexo II)</b>
+<label>Localidad de origen</label><input type="text" id="o" list="dl" placeholder="Localidad del destino anterior">
+<label>Localidad de destino</label><input type="text" id="d" list="dl" placeholder="Localidad del nuevo destino">
+<datalist id="dl"></datalist><div id="ck" class="m" style="margin-top:10px"></div></div>
+<div class="card"><b>Tabla de cuantías mensuales (€)</b><table id="tab"></table>
+<p class="m">Localidad no listada: se aplica la de la localidad listada más próxima (si equidista de dos grupos, el de mayor importe). Algunas áreas cuentan como una única localidad (Anexo II). Inca y Formentera figuran en el Anexo II pero no en el Anexo I: se les aplica la cuantía de la localidad del Anexo I más próxima. Esa distancia se mide igual que los 100 km (centroides municipales, IGN; DA 1ª). Listado completo: BOD núm. 251/2023.</p></div>
+</section>
+
+<section id="req">
+<div class="card"><b>¿Tengo derecho? Marca lo que cumples</b>
+<div id="chks"></div><div id="verd" style="margin-top:12px;font-weight:700"></div></div>
+<div class="card"><b>Quién puede pedirla</b><p>Militares de carrera en activo o reserva con destino; y militares de complemento, tropa y marinería con relación temporal, en activo y con 3 años de servicios cumplidos. Si ambos cónyuges son militares, cada uno puede solicitarla por separado.</p></div>
+<div class="card"><b>Duración y cobro</b><ul><li>Máximo 36 meses por localidad o área, mientras estés destinado de forma continuada en ella.</li><li>Se reconoce desde el mes siguiente a la solicitud en la Sede Electrónica.</li><li>Se abona por meses vencidos, según tu situación el primer día hábil del mes, con retención de IRPF.</li><li>Para volver a empezar, necesitas un nuevo cambio de destino con cambio de localidad/área y de residencia.</li></ul></div>
+</section>
+
+<section id="tra">
+<div class="card"><b>Trámite paso a paso (obligatoriamente electrónico)</b>
+<ol>
+<li><b>Prepara el acceso:</b> ordenador (no móvil), certificado electrónico o Cl@ve, correo comunicado al INVIED y alta en la DEHU (<span class="m">notificaciones.060.es</span>).</li>
+<li><b>Entra en la Sede:</b> sede.defensa.gob.es/acceda/procedimientos → «Vivienda, Infraestructura y Equipamiento de la Defensa».</li>
+<li><b>Rellena la solicitud</b> con declaración responsable de residencia de origen y nueva. Acepta la cláusula de verificación (si no, deberás aportar empadronamiento mensual).</li>
+<li><b>Firma y envía.</b> Recibirás correo de apertura de expediente.</li>
+<li><b>Comprueba la lista de perceptores</b> en la Intranet antes del día 25 de cada mes. El reconocimiento no se notifica individualmente; inadmisiones y exclusiones sí.</li>
+<li><b>Revisa la Sede con frecuencia:</b> las notificaciones se consideran rechazadas a los 10 días naturales.</li></ol>
+<p class="m">Plazo de resolución: 6 meses desde la entrada en registro; si se aprueba, se pagan atrasos desde el mes siguiente a la solicitud.</p></div>
+<div class="card"><b>Otros trámites en la Sede</b><ul><li><b>Modificación de datos:</b> cambiar IBAN, % de IRPF o aportar documentación.</li><li><b>Expediente de reintegro / recurso de reposición:</b> solo si el INVIED te lo ha comunicado antes.</li><li>Cambio de residencia con cambio de localidad: comunícalo en menos de 15 días.</li><li>No se recepciona nada enviado al buzón de correo del INVIED.</li></ul></div>
+<div class="card"><b>Residencia: reglas de los 100 km</b><ul><li>Nueva residencia: en la localidad de destino o a 100 km o menos, y mantenerla mientras cobres.</li><li>Residencia de origen: a más de 100 km del destino (salvo áreas distintas a menos de 100 km).</li><li>No puedes volver a la residencia de origen mientras cobres.</li><li>El alta en la nueva residencia debe ser posterior a la efectividad del destino (se admite hasta 1 año antes).</li><li>Si vienes del extranjero: certificado de baja consular.</li><li>Distancias: entre centroides municipales (IGN).</li></ul></div>
+<div class="card"><b>Si el INVIED te pide justificar</b><p class="m">Si no justificas la residencia en un mes, se suspende el pago y puede iniciarse reintegro; ese periodo cuenta para los 36 meses. Prescripción: 4 años desde la última percepción. Documentos admisibles: padrón histórico, contrato de alquiler y fianza, escritura, recibos de suministros, DNI, certificado del administrador de fincas, etc.</p></div>
+</section>
+
+<section id="pad">
+<div class="card"><b>¿Es obligatorio estar empadronado?</b>
+<p>La OM 51/2023 (art. 4) <b>no impone el empadronamiento como requisito</b>. Exige un cambio real de residencia habitual, que se acredita con la publicación en el BOD de las resoluciones del destino nuevo y del anterior, más la declaración responsable de la solicitud. El padrón es <b>una prueba posible</b> entre otras que la Administración puede requerir.</p>
+<p class="m">El art. 4 cita el RD 523/2006, que <b>suprime la exigencia de aportar certificado de empadronamiento</b> como prueba de domicilio en los procedimientos de la Administración General del Estado. En la práctica: si autorizas la consulta de residencia (SVDR) el INVIED la comprueba por su cuenta. Si no la autorizas, la guía de tramitación indica que debes presentar certificado de empadronamiento mensual. Empadronarte en el destino (o a 100 km o menos) es la vía más sencilla de acreditarlo.</p></div>
+<div class="card"><b>1. Cómo se acredita el cambio (art. 4.1)</b>
+<ul><li>Publicación en el BOD de las resoluciones del nuevo destino y del de origen.</li><li>Debe implicar cambio de <b>localidad o área geográfica</b> de los anexos.</li><li>La Administración puede requerir más documentación <b>durante el reconocimiento del derecho y durante la percepción</b>, en especial sobre el cambio de residencia (también art. 69.1 Ley 39/2015).</li></ul>
+<b>Documentos que pueden pedirte</b> <span class="m">(el texto dice «como pueden ser»: la lista no es cerrada)</span>
+<ol type="a"><li>Certificaciones históricas de padrones municipales de la residencia de origen o la nueva, con procedencias y fechas de alta.</li><li>Certificado del Jefe de la Unidad que autorice residir en un municipio distinto del destino (Orden DEF/2096/2015).</li><li>Contrato de alquiler, certificado del depósito de fianza en organismo oficial y/o recibos de pago.</li><li>Escritura notarial.</li><li>Certificado de la Residencia Militar, si resides en ella.</li><li>Recibos de luz, teléfono o agua.</li><li>Domicilio que figure en el DNI.</li><li>Correspondencia bancaria.</li><li>Certificado del administrador de fincas que confirme la residencia efectiva.</li></ol></div>
+<div class="card"><b>2. Solicitud, declaración responsable y SVDR</b>
+<ul><li>Se presenta en la Sede Electrónica con <b>declaración responsable</b> de localidad de origen y localidad de la nueva residencia habitual.</li><li>Puedes dar consentimiento para que el INVIED consulte tus datos de residencia mediante el <b>SVDR</b> (RD 523/2006), <b>durante la percepción y hasta que prescriba el derecho a reintegros</b>.</li><li>Sin esa autorización, la guía de tramitación exige certificado de empadronamiento mensual.</li><li>Debes tener un <b>correo electrónico actualizado</b> para los avisos de la Sede o de la DEHU.</li></ul></div>
+<div class="card"><b>3. Fechas y distancias</b>
+<ul><li>El alta en la nueva residencia debe ser <b>posterior a la efectividad del destino</b>; vale la hecha hasta <b>un año antes</b>.</li><li>Un cambio de residencia hecho por <b>comisión de servicio</b> es válido si luego se asigna el destino.</li><li>Nueva residencia: en la localidad de destino o a <b>100 km o menos</b>, y debe mantenerse mientras cobres. Debes precisar el emplazamiento de la residencia de origen que motiva el cambio.</li><li>Residencia de origen: a <b>más de 100 km</b> del destino, salvo cambio entre localidades de áreas distintas situadas a menos de 100 km.</li><li>Mientras cobres, <b>no puedes volver a la residencia de origen</b>.</li><li>Destino anterior en el extranjero: certificado de <b>baja consular</b>.</li><li>Km: entre centroides municipales (UTM ETRS89, datos del IGN); el INVIED publica en su web lo necesario para calcularlo (DA 1ª).</li></ul></div>
+<div class="card"><b>4. Durante la percepción</b>
+<ul><li>Si cambias de residencia a otra localidad <b>sin cambiar de destino</b>, comunícalo en <b>menos de 15 días</b>. En el mismo plazo, facilita tu nuevo correo si cambia.</li><li>El INVIED puede exigirte justificar la residencia en <b>cualquier periodo</b> de la percepción.</li><li>Si pasa <b>un mes</b> desde el requerimiento sin acreditar, puede iniciar el <b>reintegro</b> y <b>suspender el pago</b> hasta que lo justifiques.</li><li>El periodo sin acreditar <b>cuenta para los 36 meses</b>, salvo que la falta o el retraso se deban a causas ajenas a tu voluntad (por acción u omisión).</li><li>Reintegro: Título II de la Ley 38/2003 y Reglamento General de Recaudación (RD 939/2005). <b>Prescripción: 4 años desde que finaliza la percepción</b>.</li></ul>
+<p class="m">Los certificados de empadronamiento pedidos por distancia superior a 100 km se envían por «Modificación de datos» en la Sede (guía de tramitación).</p></div>
+</section>
+
+<section id="esp">
+<div class="card"><b>Áreas geográficas (art. 2)</b>
+<ul><li>Las áreas del Anexo II cuentan como <b>una única localidad</b> para la compensación y la vivienda militar no enajenable en arrendamiento especial.</li><li>Un cambio de destino <b>dentro de la misma área no abre un nuevo periodo</b>.</li><li>Excepciones en el área Guadalajara–Madrid–Segovia–Toledo (sí hay derecho): Toledo↔Guadalajara, Toledo↔Segovia, Segovia↔Guadalajara, Villatobas↔Segovia, Madrid↔Segovia, Madrid↔Guadalajara y cualquier localidad a más de 20 km de Hoyo de Manzanares ↔ Hoyo de Manzanares.</li><li>Según la calculadora de distancias del INVIED, a 20 km o menos de Hoyo solo quedan Colmenar Viejo (12,479 km), Guadarrama (16,239), Tres Cantos (17,245) y Cercedilla (18,391). El resto de localidades del área está a más de 20 km.</li></ul>
+<p class="m">Usa el comprobador de la pestaña Calculadora.</p></div>
+<div class="card"><b>Cambio forzoso con vivienda militar (art. 2.2 y 2.3)</b>
+<ul><li>Si debes dejar una vivienda militar vinculada al destino por un cambio forzoso <b>dentro de la misma localidad o área</b>, puedes pedir compensación y vivienda militar, si cumples el resto de requisitos.</li><li>La compensación se limita a <b>36 meses menos</b> el tiempo ocupando vivienda militar y el ya compensado en esa localidad o área.</li><li>Quienes estén en la primera o segunda lista de vivienda en arrendamiento especial conservan su posición si cambian de destino dentro de la misma localidad o área.</li></ul></div>
+<div class="card"><b>Pabellón de cargo (art. 4.3)</b>
+<ul><li>Si se solicita por la misma localidad, se aprueba si cumples requisitos, pero el derecho queda <b>en suspenso mientras ocupes el pabellón</b>.</li><li>Puede reactivarse si continúas en el mismo destino, si cesas y cambias a otro destino en la misma localidad, o si pasas a servicio activo pendiente de destino.</li><li>Si no se solicita por esa localidad, no habrá derecho posterior en esos supuestos.</li></ul></div>
+<div class="card"><b>Cursos (art. 4.4 y DA 3ª)</b>
+<ul><li>En cursos de enseñanza militar solo cuenta como destino la localidad del art. 59.1.b del Estatuto, cuando cesas en tu destino de origen o no lo tenías.</li><li>Cualquier otro curso en el que no cesas en el destino de origen <b>no es destino</b>, aunque sus fases duren más de 30 días.</li><li>Si cobras indemnización por residencia eventual en esa localidad y la solicitas por ella, se aprueba pero queda <b>en suspenso hasta terminar el curso o fase</b>. Se reactiva si obtienes destino en la misma localidad o quedas disponible pendiente de destino.</li><li>Si no la solicitas, no habrá derecho posterior en esos supuestos.</li></ul></div>
+<div class="card"><b>Otros supuestos</b>
+<ul><li><b>CNI (art. 6):</b> el personal estatutario militar de carrera conserva los derechos, siempre que el cambio de destino sea posterior al 5 de abril de 2013 (RD 240/2013). Los datos profesionales se acreditan por gestión coordinada CNI–INVIED.</li><li><b>Suspensión de la actividad presencial (art. 7):</b> si ya tenías la compensación reconocida antes de la suspensión por crisis sanitaria u otra causa, la sigues percibiendo.</li><li><b>Localidad no listada:</b> se aplica la cuantía de la localidad del Anexo I más próxima; si equidista de grupos distintos, el de mayor importe.</li><li><b>Coliving (OM 25/2026):</b> proyecto piloto de alojamiento en la Comunidad de Madrid. No modifica la OM 51/2023 ni es incompatible con la compensación, pero quien la cobra paga un 50 % más sobre los precios base (antes de la reducción por categoría). Si deja de tener derecho a la compensación, el recargo deja de aplicarse.</li><li><b>Cánones (DA 2ª):</b> los grupos también se aplican a cánones de viviendas militares y aparcamiento adjudicados desde la entrada en vigor; los grupos 0 y 1 usan la cuantía del grupo 1.</li></ul></div>
+<div class="card"><b>Vigencia y régimen transitorio</b>
+<ul><li>La OM 51/2023 se publicó el 29/12/2023 y entró en vigor y surtió efectos económicos el <b>1 de enero de 2024</b>. Deroga la OM 6/2022.</li><li>La cuantía se fija <b>cada año</b> por orden del Ministro, según el alquiler y la equivalencia de empleos.</li><li><b>Transitoria:</b> si ya cumplías los requisitos del art. 4.1 de la OM 6/2022 antes de la entrada en vigor, puede reconocerse hasta 36 meses; en los demás casos, desde el mes siguiente a la solicitud hasta completar 36 meses desde la efectividad del destino.</li><li>El Director Gerente del INVIED puede dictar resoluciones de desarrollo (DF 1ª).</li></ul></div>
+</section>
+
+<section id="faq">
+<input type="text" id="q" placeholder="Buscar en preguntas…" style="margin-bottom:10px">
+<div class="card" id="faqs"></div>
+</section>
+
+<section id="nor">
+<div class="card"><b>Normativa</b><ul>
+<li>Ley 26/1999, de 9 de julio, de medidas de apoyo a la movilidad geográfica de los miembros de las FAS.</li>
+<li>Estatuto del INVIED (RD 1080/2017), arts. 57 a 66.</li>
+<li>OM 51/2023, de 22 de diciembre: cuantías, grupos y áreas (vigente desde 01/01/2024; deroga la OM 6/2022).</li>
+<li>OM 25/2026, de 15 de junio (BOD núm. 116, 17/06/2026): coliving como medida de apoyo a la movilidad. No modifica la OM 51/2023.</li>
+<li>Guía de tramitación electrónica del INVIED.</li></ul></div>
+<div class="card"><b>Enlaces oficiales</b><ul>
+<li><a href="https://www.defensa.gob.es/invied/04-prestaciones/compensacion-economica/" target="_blank" rel="noopener">Página de compensación económica (INVIED)</a></li>
+<li><a href="https://www.defensa.gob.es/invied/04-prestaciones/compensacion-economica/compensacion-preguntas.html" target="_blank" rel="noopener">Preguntas frecuentes oficiales</a></li>
+<li><a href="https://www.defensa.gob.es/invied/04-prestaciones/compensacion-economica/Documentacion/guia_tramitacion_compensacion.pdf" target="_blank" rel="noopener">Guía de tramitación electrónica (PDF)</a></li>
+<li><a href="https://www.defensa.gob.es/invied/Galerias/ficheros/normativa/OM_51-2023_COMPENSACION_ECONOMICA.pdf" target="_blank" rel="noopener">OM 51/2023 (PDF)</a></li>
+<li><a href="https://www.defensa.gob.es/invied/Galerias/ficheros/general/OM_25_26_Solucion_habitacional_coliving.pdf" target="_blank" rel="noopener">OM 25/2026, coliving (PDF)</a></li>
+<li><a href="https://sede.defensa.gob.es/acceda/procedimientos" target="_blank" rel="noopener">Sede Electrónica ACCEDA</a></li></ul></div>
+</section>
+</main>
+<footer>Herramienta orientativa elaborada a partir de documentos oficiales del INVIED. Las cuantías se fijan por orden ministerial y pueden cambiar: confirma siempre en la web oficial. Última comprobación: diciembre de 2026.</footer>
+<script>
+const Q=[[783.94,695.43,602.48,518.74],[735.50,629.71,525.78,452.62],[626.97,534.50,446.17,383.95],[554.10,472.31,394.13,339.13],[481.26,410.07,342.13,294.29],[408.39,347.90,290.11,249.45],[335.51,285.67,238.09,204.57],[262.68,223.53,186.07,159.77]];
+const L=[
+"Barcelona,El Prat de Llobregat,Gavá,Sant Andreu de la Barca,Sant Boi de Llobregat,Basauri,Bilbao,San Sebastián,Eivissa (Ibiza),Mahón,Palma de Mallorca,Pollença,Sant Antoni de Portmany,Soller,Haria,San Bartolomé de Lanzarote,San Bartolomé de Tirajana,Teguise,Madrid,Pozuelo de Alarcón,Tres Cantos,Villaviciosa de Odón,Hoyo de Manzanares",
+"Vitoria,Fuenterrabía,Irún,Las Palmas de Gran Canaria,Tías,Getafe,Leganés,Málaga,Pamplona,Santa Cruz de Tenerife,Sevilla",
+"A Coruña,Burgos,Castrillo del Val,Ibeas de Juarros,Cádiz,Santander,Figueres,Girona,Olot,Roses,Sant Climent Sescebes,Ayamonte,Jaca,Es Castell,Arrecife,Pájara,Alcalá de Henares,Colmenar Viejo,Paracuellos del Jarama,Torrejón de Ardoz,Berrioplano,Berriozar,San Cristóbal de la Laguna,Écija,San Juan de Aznalfarache,Munguía",
+"Santiago de Compostela,Alicante,Guardamar del Segura,Gijón,Oviedo,La Línea de la Concepción,Rota,Tarifa,Ceuta,Córdoba,Granada,Guadalajara,Huelva,Mazagón,Moguer,Logroño,Arucas,Puerto del Rosario,Telde,Vega de San Mateo,Vielha e Mijaran,Aranjuez,Cercedilla,Guadarrama,San Martín de la Vega,Valdemoro,Melilla,Cartagena,Murcia,Ablitas,Elizondo,Tudela,Breña Baja,San Sebastián de la Gomera,Santa Cruz de la Palma,Valverde del Hierro,Salamanca,Alcalá de Guadaira,Dos Hermanas,Soria,Reus,Tarragona,Toledo,Valencia,Valladolid,La Muela,Zaragoza",
+"Ferrol,Albacete,Almería,Badajoz,Espinosa de los Monteros,Algeciras,Barbate,Chiclana de la Frontera,El Puerto de Santa María,Jerez de la Frontera,San Fernando,Santoña,Castellón de la Plana,Ciudad Real,Benasque,Huesca,Jaén,León,La Seu d'Urgell,Lleida,Talarn,Tremp,Lugo,Santorcaz,Valdilecha,Ourense,Pontevedra,Vigo,Segovia,Bétera,Godella,Manises,Mislata,Paterna,Torrent,Cabezón de Pisuerga,Medina del Campo,Santibañez de Valcorba,Santovenia de Pisuerga,Villanubla,Zamora",
+"Noia,Chinchilla de Monte-Aragón,Viator,Pola de Siero,Ávila,Mérida,Cáceres,Alcalá de los Gazules,Los Barrios,Puerto Real,San Roque,Mazcuerras,Villaviciosa de Córdoba,Cuenca,Armilla,Motril,Aisa,Baeza,Agoncillo,San Andrés de Rabanedo,Valverde de la Virgen,Antequera,Ronda,Alcantarilla,Archena,Lorca,Los Alcázares,San Javier,Santiago de la Ribera,Totana,Palencia,Villamuriel de Cerrato,Marín,Tui,El Espinar,Lora del Río,Morón de la Frontera,Utrera,Teruel,Talavera de la Reina,Bonrepòs i Mirambell,Marines,Quart de Poblet,Calatayud",
+"Narón,Alcoy,Almagro,Manzanares,Astorga,Cuadros,A Guarda,Arbo,Constantina,Villatobas,Macastre,Castejón de Valdejasa,El Frasno",
+"Viso del Marqués,Guitiriz"];
+const LOC=[];L.forEach((s,g)=>s.split(",").forEach(n=>LOC.push({n,g})));
+LOC.push({n:"Inca",g:0,x:"Palma de Mallorca, Pollença o Soller"},{n:"Formentera",g:0,x:"Eivissa (Ibiza) o Sant Antoni de Portmany"});
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const $=id=>document.getElementById(id);const eur=v=>v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €";
+let sel=null;
+function render(){const e=+$("emp").value;
+$("tab").innerHTML="<tr><th>Grupo</th><th>A-1</th><th>A-2</th><th>C-1</th><th>C-2</th></tr>"+Q.map((r,i)=>`<tr${sel&&sel.g==i?' style="background:var(--a2);font-weight:700"':''}><td>${i}</td>${r.map(v=>`<td>${eur(v).replace(" €","")}</td>`).join("")}</tr>`).join("");
+if(!sel){$("res").innerHTML='<p class="m">Elige localidad para ver la cuantía.</p>';return}
+const m=Q[sel.g][e],r=+$("irpf").value||0,neto=m*(1-r/100);
+$("res").innerHTML=`<span class="pill">${sel.n} · Grupo ${sel.g}</span><div class="big">${eur(m)}<span class="m"> /mes</span></div>
+<div class="row"><span>Máximo 36 meses (bruto)</span><b>${eur(m*36)}</b></div>
+<div class="row"><span>Al año (12 meses, bruto)</span><b>${eur(m*12)}</b></div>
+${r?`<div class="row"><span>Neto mensual (IRPF ${r}%)</span><b>${eur(neto)}</b></div><div class="row"><span>Neto 36 meses</span><b>${eur(neto*36)}</b></div>`:""}
+${sel.x?`<p class="m">No figura en el Anexo I: se aplica la cuantía de la localidad del Anexo I más próxima (art. 3.2). Las candidatas (${sel.x}) son todas del grupo 0.</p>`:""}<p class="m">Cuantía según OM 51/2023. Si tu localidad pertenece a un área del Anexo II, puede no haber nuevo derecho al moverte dentro de ella.</p>`}
+$("loc").addEventListener("input",()=>{const v=norm($("loc").value.trim());const s=$("sug");if(!v){s.hidden=true;return}
+const r=LOC.filter(x=>norm(x.n).includes(v)).slice(0,30);
+s.innerHTML=r.length?"":'<div class="m">No listada: se aplica la localidad listada más próxima (Anexo I).</div>';
+r.forEach(x=>{const d=document.createElement("div");d.textContent=`${x.n} (grupo ${x.g})`;d.onclick=()=>{sel=x;$("loc").value=x.n;s.hidden=true;render()};s.appendChild(d)});s.hidden=false});
+$("emp").onchange=render;$("irpf").oninput=render;
+
+const AR=["A Coruña:A Coruña,Ferrol,Narón","A Coruña–Pontevedra:Noia,Santiago de Compostela,Marín,Pontevedra,Vigo","Albacete:Albacete,Chinchilla de Monte-Aragón","Alicante:Alcoy,Alicante,Guardamar del Segura","Almería:Almería,Viator","Asturias:Gijón,Pola de Siero,Oviedo","Badajoz:Badajoz,Mérida","Barcelona:Barcelona,El Prat de Llobregat,Gavá,Sant Andreu de la Barca,Sant Boi de Llobregat","Bizkaia:Basauri,Bilbao,Munguía","Burgos:Burgos,Castrillo del Val,Ibeas de Juarros","Cádiz 1:Cádiz,Barbate,Chiclana de la Frontera,El Puerto de Santa María,Jerez de la Frontera,Puerto Real,Rota,San Fernando","Cádiz 2:Alcalá de los Gazules,Algeciras,Los Barrios,La Línea de la Concepción,San Roque,Tarifa","Cantabria:Mazcuerras,Santander,Santoña","Córdoba–Sevilla:Córdoba,Villaviciosa de Córdoba,Écija","Ciudad Real:Almagro,Ciudad Real,Manzanares,Viso del Marqués","Girona:Figueres,Girona,Olot,Roses,Sant Climent Sescebes","Guadalajara–Madrid–Segovia–Toledo:Guadalajara,Alcalá de Henares,Aranjuez,Cercedilla,Colmenar Viejo,Getafe,Guadarrama,Hoyo de Manzanares,Leganés,Madrid,Paracuellos del Jarama,Pozuelo de Alarcón,San Martín de la Vega,Santorcaz,Torrejón de Ardoz,Tres Cantos,Valdemoro,Valdilecha,Villaviciosa de Odón,El Espinar,Segovia,Villatobas,Toledo","Gipuzkoa:Fuenterrabía,San Sebastián,Irún","Granada:Armilla,Granada,Motril","Huesca:Aisa,Huesca,Jaca","Huelva–Sevilla:Ayamonte,Huelva,Mazagón,Moguer,Alcalá de Guadaira,Dos Hermanas,Morón de la Frontera,San Juan de Aznalfarache,Sevilla,Utrera","Baleares 1 (Formentera):Formentera","Baleares 2:Eivissa (Ibiza),Sant Antoni de Portmany","Baleares 3:Es Castell,Mahón","Baleares 4:Inca,Palma de Mallorca,Pollença,Soller","Jaén:Baeza,Jaén","La Rioja–Navarra:Agoncillo,Logroño,Pamplona,Berrioplano,Berriozar","Las Palmas 1 (Gran Canaria):Arucas,Las Palmas de Gran Canaria,San Bartolomé de Tirajana,Telde,Vega de San Mateo","Las Palmas 2 (Lanzarote):Arrecife,Haria,San Bartolomé de Lanzarote,Teguise,Tías","Las Palmas 3 (Fuerteventura):Pájara,Puerto del Rosario","León:Astorga,Cuadros,León,San Andrés de Rabanedo,Valverde de la Virgen","Lleida:Talarn,Tremp","Lugo:Guitiriz,Lugo","Málaga:Málaga,Antequera","Murcia:San Javier,Los Alcázares,Cartagena,Santiago de la Ribera,Archena,Alcantarilla,Murcia,Lorca,Totana","Navarra–Zaragoza:Ablitas,Tudela,Calatayud,Castejón de Valdejasa,El Frasno,La Muela,Zaragoza","Palencia–Valladolid:Palencia,Villamuriel de Cerrato,Cabezón de Pisuerga,Medina del Campo,Santibañez de Valcorba,Santovenia de Pisuerga,Valladolid,Villanubla","Pontevedra:A Guarda,Tui,Arbo","Salamanca–Zamora:Salamanca,Zamora","Tenerife 1:San Cristóbal de la Laguna,Santa Cruz de Tenerife","El Hierro:Valverde del Hierro","La Gomera:San Sebastián de la Gomera","La Palma:Breña Baja,Santa Cruz de la Palma","Tarragona:Reus,Tarragona","Valencia:Bétera,Bonrepòs i Mirambell,Godella,Macastre,Manises,Marines,Mislata,Paterna,Quart de Poblet,Torrent,Valencia"];
+const AM={},AN=[];AR.forEach((a,i)=>{const[n,l]=a.split(":");AN.push(n);l.split(",").forEach(x=>{AM[norm(x)]=i})});
+AM["tuy"]=AM["tui"];["sant francesc xavier","sant ferran de ses roques","el pilar de la mola","la savina","es pujols","es calo"].forEach(x=>AM[x]=AM["formentera"]);$("dl").innerHTML=[...new Set([...LOC.map(x=>x.n),"Formentera","Inca"])].sort().map(n=>`<option value="${n}">`).join("");
+const HOYO={"guadalajara":62.993,"alcala de henares":48.166,"aranjuez":70.292,"cercedilla":18.391,"colmenar viejo":12.479,"getafe":38.405,"guadarrama":16.239,"leganes":34.381,"madrid":30.147,"paracuellos del jarama":34.342,"pozuelo de alarcon":22.082,"san martin de la vega":54.173,"santorcaz":59.275,"torrejon de ardoz":40.504,"tres cantos":17.245,"valdemoro":51.859,"valdilecha":62.728,"villaviciosa de odon":29.399,"el espinar":30.702,"segovia":40.765,"villatobas":94.268,"toledo":85.529};
+const EXC=[["toledo","guadalajara"],["toledo","segovia"],["segovia","guadalajara"],["villatobas","segovia"],["madrid","segovia"],["madrid","guadalajara"]];
+function ck(){const o=norm($("o").value.trim()),d=norm($("d").value.trim()),r=$("ck");
+if(!o||!d){r.innerHTML="Indica origen y destino.";return}
+if(o==d){r.innerHTML='<span class="no">Misma localidad: no hay cambio de localidad. Solo cabe derecho en un cambio forzoso con vivienda militar (art. 2.2).</span>';return}
+const a=AM[o],b=AM[d];
+if(a!==undefined&&a==b){const ex=EXC.some(e=>(e[0]==o&&e[1]==d)||(e[0]==d&&e[1]==o));const hoyo=(o=="hoyo de manzanares"||d=="hoyo de manzanares");
+r.innerHTML=ex?`<span class="ok">Ambas están en el área «${AN[a]}», pero este cambio es una <b>excepción</b> del Anexo II: sí genera derecho (si cumples el resto de requisitos).</span>`:hoyo&&a==16?(k=>{const n=(o=="hoyo de manzanares"?$("d"):$("o")).value.trim(),t=k===undefined?"":k.toFixed(3).replace(".",",")+" km";return k===undefined?'<span class="m">Hoyo de Manzanares: hay derecho si la otra localidad está a más de 20 km de Hoyo (calculadora de distancias del INVIED).</span>':k>20?`<span class="ok">${n} está a ${t} de Hoyo de Manzanares (más de 20 km): es una <b>excepción</b> del Anexo II, sí genera derecho (si cumples el resto de requisitos).</span>`:`<span class="no">${n} está a ${t} de Hoyo de Manzanares (20 km o menos): ambas cuentan como una única localidad, <b>no abre nuevo periodo</b>.</span>`})(HOYO[o=="hoyo de manzanares"?d:o]):`<span class="no">Ambas pertenecen al área «${AN[a]}», que cuenta como una única localidad: <b>no abre nuevo periodo</b> (art. 2.1.a).</span>`;return}
+r.innerHTML=`<span class="ok">Hay cambio de localidad o área${a!==undefined?` (origen en «${AN[a]}»)`:""}. Cumples este requisito; faltan el cambio de residencia habitual (nueva en el destino o a ≤100 km, anterior a más de 100 km) y demás requisitos.</span>`+(a===undefined||b===undefined?'<br><span class="m">Alguna localidad no figura en el Anexo II: se trata como localidad independiente.</span>':"")}
+$("o").oninput=ck;$("d").oninput=ck;ck();
+// Requisitos
+const C=["Soy militar de carrera (activo/reserva con destino) o temporal en activo con 3 años de servicios","Tengo un nuevo destino publicado en el BOD con cambio de localidad o área geográfica (Anexo II)","He cambiado de residencia habitual (alta posterior a la efectividad del destino, hasta 1 año antes)","Mi nueva residencia está en la localidad de destino o a 100 km o menos","Mi residencia de origen estaba a más de 100 km del destino (o áreas distintas a menos de 100 km)","No ocupo vivienda militar ni pabellón de cargo en esa localidad","No tengo ayuda de compra de vivienda ISFAS posterior al 11/07/1999 ni vivienda propia incompatible (art. 12 Ley 26/1999)"];
+$("chks").innerHTML=C.map((t,i)=>`<label class="chk"><input type="checkbox" data-i="${i}"><span style="font-weight:400">${t}</span></label>`).join("");
+$("chks").onchange=()=>{const n=[...document.querySelectorAll("#chks input")].filter(x=>x.checked).length;
+$("verd").innerHTML=n==C.length?'<span class="ok">✔ Cumples los requisitos básicos. Solicítala en la Sede Electrónica.</span>':`<span class="${n?'no':'m'}">Cumples ${n} de ${C.length}. Revisa los que faltan.</span>`};
+// FAQ
+const F=[["¿Tengo derecho al cumplir 3 años con relación temporal?","No por sí solo. Hace falta cumplir 3 años de servicio, que el BOD publique el destino como primer destino, y después un cambio de destino con cambio de localidad/área y de residencia."],
+["¿Desde cuándo puedo solicitarla?","Desde la fecha de efectividad del nuevo destino publicada en el BOD, siempre que haya cambio de localidad o área y de residencia."],
+["¿Cuándo empieza el derecho?","Desde el mes siguiente a la presentación, mientras estés destinado de forma continuada en la localidad o área (máx. 36 meses) y cumplas los requisitos el primer día laborable de cada mes."],
+["¿Cómo sé si está reconocida?","Antes del día 25 de cada mes se publican en la Intranet las listas de perceptores, inadmitidos o excluidos, altas y bajas. No se notifica individualmente el reconocimiento (sí las inadmisiones o exclusiones, con recurso). Plazo de resolución: 6 meses."],
+["¿Cuándo se cobra?","Por meses vencidos, según la situación el primer día hábil de cada mes."],
+["Destino a 130 km sin cambiar de vivienda","No hay derecho si no cambias la residencia habitual. La nueva residencia debe estar en el destino o a 100 km como máximo."],
+["Cambio entre localidades de la misma área","No genera nuevo periodo, salvo las excepciones del Anexo II de la OM 51/2023 (p. ej., Toledo–Guadalajara, Madrid–Segovia, Madrid–Guadalajara)."],
+["¿Compensación y vivienda militar a la vez?","Puedes pedir ambas, pero son incompatibles a la vez. Si renuncias a la vivienda al elegir, mantienes la compensación 36 meses y no puedes pedir vivienda mientras sigas destinado allí. Si aceptas vivienda, dejas de cobrar la compensación."],
+["Alumnos de cursos","Ser nombrado alumno de un curso cuenta como destino si cesas en el anterior o no tenías. Si cobras residencia eventual, la solicitud puede aprobarse pero el derecho queda en suspenso hasta acabar el curso; si no la presentas, lo pierdes."],
+["Pabellón de cargo","Puedes solicitarla pero no se cobra mientras ocupes el pabellón. Si cesas en el destino que da derecho al pabellón y sigues en la misma localidad o área, puedes reanudar el cobro hasta completar 36 meses."],
+["Matrimonio con ambos cónyuges militares","Cada uno puede solicitarla por separado."],
+["¿Se puede volver a empezar tras 36 meses?","Sí, con un nuevo cambio de destino que implique cambio de localidad o área y de residencia."],
+["Vivienda Invifas comprada antes de 1999","Si la compra fue anterior a la Ley 26/1999 (11/07/1999) y la vivienda está en localidad distinta del destino, hay derecho si cumples el resto de requisitos."],
+["Ayuda de 600 € del ISFAS","Si la ayuda es posterior al 11/07/1999 no se puede solicitar la compensación. Las presentadas hasta el 30/06/2005 podrían devolverse renunciando ante el ISFAS (Res. 148, 13/09/2005)."],
+["¿Es obligatorio empadronarse?","La OM 51/2023 no lo exige como requisito: exige cambio real de residencia habitual (declaración responsable + BOD). El padrón es una prueba posible, junto con alquiler, escrituras, suministros, DNI, etc. Si no autorizas la consulta SVDR, la guía exige certificado de empadronamiento mensual."],
+["Vengo del extranjero","Debes aportar el certificado de baja consular."]];
+function faq(){const v=norm($("q").value);$("faqs").innerHTML=F.filter(f=>norm(f[0]+f[1]).includes(v)).map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")||'<p class="m">Sin resultados.</p>'}
+$("q").oninput=faq;faq();
+// Nav
+const T=[["calc","Calculadora"],["req","Requisitos"],["tra","Trámite"],["pad","Empadronamiento"],["esp","Casos especiales"],["faq","Preguntas"],["nor","Normativa"]];
+$("nav").innerHTML=T.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join("");
+function go(t){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));window.scrollTo(0,0)}
+$("nav").onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};go("calc");render();
+</script></body></html>
