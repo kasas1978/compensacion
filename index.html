@@ -3,6 +3,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Guía Compensación Económica FAS</title>
 <meta name="theme-color" content="#7e22ce">
+<meta name="description" content="Calcula la compensación económica por cambio de destino (INVIED, OM 51/2023): cuantía por empleo y localidad, requisitos, trámite y áreas geográficas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://compensacion.appsfas.com/">
+<meta property="og:title" content="Compensación económica FAS">
+<meta property="og:description" content="Cuantía por empleo y localidad, requisitos, trámite y áreas geográficas (OM 51/2023).">
+<meta property="og:image" content="https://compensacion.appsfas.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Compensación">
@@ -37,12 +46,17 @@ table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:7px 4px
 footer{max-width:520px;margin:0 auto;padding:6px 16px calc(30px + env(safe-area-inset-bottom));color:var(--m);font-size:.78rem}
 #upd{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--a);color:#fff;font-weight:800;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}#upd[hidden]{display:none}
 #upd button{background:#fff;color:#7e22ce;border:0;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:900;font-family:inherit}
+.btns{display:flex;gap:12px;margin-top:16px}.btns button{flex:1;min-height:48px;border-radius:10px;padding:12px 8px;font:inherit;font-weight:800;cursor:pointer;background:var(--in);color:var(--t);border:1px solid var(--b)}.btns button:active{background:var(--a);border-color:var(--a)}
+#gs{margin-bottom:16px}#gs input{font-size:1rem;padding:12px 14px}main.srch section{display:none!important}
+.hit{display:block;width:100%;text-align:left;background:var(--c);color:var(--t);border:0;border-left:5px solid var(--p);border-radius:12px;padding:12px 14px;margin-bottom:10px;font:inherit;cursor:pointer;min-height:48px}.hit b{display:block;margin:6px 0 2px}.hit mark{background:var(--a);color:#fff;border-radius:3px;padding:0 2px}
+.flash{box-shadow:0 0 0 2px var(--p)}.row b{white-space:nowrap}.card,details{scroll-margin-top:84px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div id="upd" hidden role="status"><span id="updt">Hay una versión nueva</span><button id="updb" type="button">Actualizar</button></div>
 <header><h1>Compensación económica FAS</h1><p>Guía INVIED · OM 51/2023 · v<span id="ver"></span></p></header>
 <nav id="nav"></nav>
 <main>
+<div id="gs"><label for="gq" style="margin-top:0">Buscar en toda la guía</label><input type="text" id="gq" placeholder="Ej.: pabellón, extranjero, padrón…" autocomplete="off"><div id="gr" role="region" aria-live="polite"></div></div>
 <section id="calc" class="on">
 <div class="card"><label for="emp">Tu empleo</label><select id="emp">
 <option value="0">A-1 · General de Ejército a Teniente</option>
@@ -65,10 +79,20 @@ footer{max-width:520px;margin:0 auto;padding:6px 16px calc(30px + env(safe-area-
 <div class="card"><b>¿Tengo derecho? Marca lo que cumples</b>
 <div id="chks"></div><div id="verd" style="margin-top:12px;font-weight:700"></div></div>
 <div class="card"><b>Quién puede pedirla</b><p>Militares de carrera en activo o reserva con destino; y militares de complemento, tropa y marinería con relación temporal, en activo y con 3 años de servicios cumplidos. Si ambos cónyuges son militares, cada uno puede solicitarla por separado.</p></div>
-<div class="card"><b>Duración y cobro</b><ul><li>Máximo 36 meses por localidad o área, mientras estés destinado de forma continuada en ella.</li><li>Se reconoce desde el mes siguiente a la solicitud en la Sede Electrónica.</li><li>Se abona por meses vencidos, según tu situación el primer día hábil del mes, con retención de IRPF.</li><li>Para volver a empezar, necesitas un nuevo cambio de destino con cambio de localidad/área y de residencia.</li></ul></div>
+<div class="card"><b>¿Cumplo los 100 km?</b>
+<p class="m" style="margin-top:0">Mete los km de la calculadora de distancias del INVIED (Intranet de Defensa), que mide entre centroides municipales. Si vives en la propia localidad de destino, pon 0.</p>
+<label for="k1">Residencia de origen → nuevo destino (km)</label><input type="text" inputmode="decimal" id="k1" placeholder="Ej.: 185,4" autocomplete="off">
+<label for="k2">Nueva residencia → nuevo destino (km)</label><input type="text" inputmode="decimal" id="k2" placeholder="Ej.: 12,5" autocomplete="off">
+<div id="kr" class="m" style="margin-top:12px"></div></div>
+<div class="card"><b>Duración y cobro</b><ul><li>Máximo 36 meses por localidad o área, mientras estés destinado de forma continuada en ella.</li><li>Se reconoce desde el mes siguiente a la solicitud en la Sede Electrónica.</li><li>Se abona por meses vencidos, según tu situación el primer día hábil del mes, con retención de IRPF.</li><li>Para volver a empezar, necesitas un nuevo cambio de destino con cambio de localidad/área y de residencia.</li><li>Plazo de resolución: 6 meses desde la entrada en los registros del INVIED (Estatuto, art. 61.3).</li><li><b>Solicítala cuanto antes:</b> el derecho se reconoce a partir del mes siguiente a la solicitud. Si se pierden meses por solicitarla tarde no lo aclaran ni el Estatuto ni la guía: consulta al INVIED.</li></ul></div>
+<div class="card"><b>Cuándo no hay derecho (Estatuto INVIED)</b><ul><li><b>Destinos en el extranjero:</b> no generan compensación (art. 59.3).</li><li><b>Comisiones de servicio:</b> no son destino (art. 59.2).</li><li><b>Vivienda militar o pabellón de cargo:</b> no se cobra mientras se ocupa (art. 64.2).</li><li><b>Vivienda comprada a Defensa</b> por concurso, adjudicación directa o como socio de cooperativa (art. 64.5), o <b>vivienda militar enajenable</b> mientras se ocupa (art. 65).</li><li><b>Ayuda o subvención para vivienda</b> ya recibida (art. 64.6).</li><li><b>Propietarios anteriores a la Ley 26/1999</b> de viviendas enajenadas por Defensa: solo en localidad distinta de la de esa vivienda (art. 66).</li></ul></div>
 </section>
 
 <section id="tra">
+<div class="card"><b>¿Desde cuándo cobro?</b>
+<label for="fm" style="margin-top:0">Mes en que presentas la solicitud</label><input type="month" id="fm">
+<div id="fr" class="m" style="margin-top:12px">Elige el mes para ver desde cuándo se reconoce.</div></div>
+<div class="card"><b>Antes de solicitarla, ten preparado</b><div id="docs"></div><p class="m">Las marcas se guardan en este móvil.</p></div>
 <div class="card"><b>Trámite paso a paso (obligatoriamente electrónico)</b>
 <ol>
 <li><b>Prepara el acceso:</b> ordenador (no móvil), certificado electrónico o Cl@ve, correo comunicado al INVIED y alta en la DEHU (<span class="m">notificaciones.060.es</span>).</li>
@@ -111,7 +135,7 @@ footer{max-width:520px;margin:0 auto;padding:6px 16px calc(30px + env(safe-area-
 <div class="card"><b>Cursos (art. 4.4 y DA 3ª)</b>
 <ul><li>En cursos de enseñanza militar solo cuenta como destino la localidad del art. 59.1.b del Estatuto, cuando cesas en tu destino de origen o no lo tenías.</li><li>Cualquier otro curso en el que no cesas en el destino de origen <b>no es destino</b>, aunque sus fases duren más de 30 días.</li><li>Si cobras indemnización por residencia eventual en esa localidad y la solicitas por ella, se aprueba pero queda <b>en suspenso hasta terminar el curso o fase</b>. Se reactiva si obtienes destino en la misma localidad o quedas disponible pendiente de destino.</li><li>Si no la solicitas, no habrá derecho posterior en esos supuestos.</li></ul></div>
 <div class="card"><b>Otros supuestos</b>
-<ul><li><b>CNI (art. 6):</b> el personal estatutario militar de carrera conserva los derechos, siempre que el cambio de destino sea posterior al 5 de abril de 2013 (RD 240/2013). Los datos profesionales se acreditan por gestión coordinada CNI–INVIED.</li><li><b>Suspensión de la actividad presencial (art. 7):</b> si ya tenías la compensación reconocida antes de la suspensión por crisis sanitaria u otra causa, la sigues percibiendo.</li><li><b>Localidad no listada:</b> se aplica la cuantía de la localidad del Anexo I más próxima; si equidista de grupos distintos, el de mayor importe.</li><li><b>Coliving (OM 25/2026):</b> proyecto piloto de alojamiento en la Comunidad de Madrid. No modifica la OM 51/2023 ni es incompatible con la compensación, pero quien la cobra paga un 50 % más sobre los precios base (antes de la reducción por categoría). Si deja de tener derecho a la compensación, el recargo deja de aplicarse.</li><li><b>Cánones (DA 2ª):</b> los grupos también se aplican a cánones de viviendas militares y aparcamiento adjudicados desde la entrada en vigor; los grupos 0 y 1 usan la cuantía del grupo 1.</li></ul></div>
+<ul><li><b>Pendiente de asignación de destino:</b> en servicio activo pendiente de destino puedes seguir cobrándola hasta los 36 meses. Si el nuevo destino es en la misma localidad, ese tiempo se suma (Estatuto, art. 60.2).</li><li><b>Vuelta de reserva, excedencia o suspensión:</b> solo hay derecho si el nuevo destino está en una localidad distinta de la del último destino en activo o reserva (Estatuto, art. 60.6).</li><li><b>Naturaleza:</b> no es una retribución; si se cobra indebidamente, hay que devolverla (Estatuto, art. 62.2).</li><li><b>CNI (art. 6):</b> el personal estatutario militar de carrera conserva los derechos, siempre que el cambio de destino sea posterior al 5 de abril de 2013 (RD 240/2013). Los datos profesionales se acreditan por gestión coordinada CNI–INVIED.</li><li><b>Suspensión de la actividad presencial (art. 7):</b> si ya tenías la compensación reconocida antes de la suspensión por crisis sanitaria u otra causa, la sigues percibiendo.</li><li><b>Localidad no listada:</b> se aplica la cuantía de la localidad del Anexo I más próxima; si equidista de grupos distintos, el de mayor importe.</li><li><b>Coliving (OM 25/2026):</b> proyecto piloto de alojamiento en la Comunidad de Madrid. No modifica la OM 51/2023 ni es incompatible con la compensación, pero quien la cobra paga un 50 % más sobre los precios base (antes de la reducción por categoría). Si deja de tener derecho a la compensación, el recargo deja de aplicarse.</li><li><b>Cánones (DA 2ª):</b> los grupos también se aplican a cánones de viviendas militares y aparcamiento adjudicados desde la entrada en vigor; los grupos 0 y 1 usan la cuantía del grupo 1.</li></ul></div>
 <div class="card"><b>Vigencia y régimen transitorio</b>
 <ul><li>La OM 51/2023 se publicó el 29/12/2023 y entró en vigor y surtió efectos económicos el <b>1 de enero de 2024</b>. Deroga la OM 6/2022.</li><li>La cuantía se fija <b>cada año</b> por orden del Ministro, según el alquiler y la equivalencia de empleos.</li><li><b>Transitoria:</b> si ya cumplías los requisitos del art. 4.1 de la OM 6/2022 antes de la entrada en vigor, puede reconocerse hasta 36 meses; en los demás casos, desde el mes siguiente a la solicitud hasta completar 36 meses desde la efectividad del destino.</li><li>El Director Gerente del INVIED puede dictar resoluciones de desarrollo (DF 1ª).</li></ul></div>
 </section>
@@ -119,6 +143,12 @@ footer{max-width:520px;margin:0 auto;padding:6px 16px calc(30px + env(safe-area-
 <section id="faq">
 <label for="q" style="margin-top:0">Buscar</label><input type="text" id="q" placeholder="Buscar en preguntas…" style="margin-bottom:14px">
 <div class="card" id="faqs"></div>
+</section>
+
+<section id="anx">
+<div class="card"><b>Anexo I · Grupos de localidades</b><p class="m" style="margin-top:0">La cuantía de cada grupo está en la Calculadora. Si tu localidad no aparece, se aplica la del Anexo I más próxima (art. 3.2).</p>
+<label for="af">Filtrar por localidad</label><input type="text" id="af" placeholder="Escribe una localidad…" autocomplete="off"><div id="a1" style="margin-top:8px"></div></div>
+<div class="card"><b>Anexo II · Áreas que cuentan como una única localidad</b><div id="a2"></div></div>
 </section>
 
 <section id="nor">
@@ -159,10 +189,14 @@ $("tab").innerHTML="<tr><th>Grupo</th><th>A-1</th><th>A-2</th><th>C-1</th><th>C-
 if(!sel){$("res").innerHTML='<p class="m">Elige localidad para ver la cuantía.</p>';return}
 const m=Q[sel.g][e],r=+$("irpf").value||0,neto=m*(1-r/100);
 $("res").innerHTML=`<span class="pill">${sel.n} · Grupo ${sel.g}</span><div class="big">${eur(m)}<span class="m"> /mes</span></div>
-<div class="row"><span>Máximo 36 meses (bruto)</span><b>${eur(m*36)}</b></div>
+<div class="row"><span>Máximo 36 meses (bruto, estimación)</span><b>${eur(m*36)}</b></div>
 <div class="row"><span>Al año (12 meses, bruto)</span><b>${eur(m*12)}</b></div>
 ${r?`<div class="row"><span>Neto mensual (IRPF ${r}%)</span><b>${eur(neto)}</b></div><div class="row"><span>Neto 36 meses</span><b>${eur(neto*36)}</b></div>`:""}
-${sel.x?`<p class="m">No figura en el Anexo I: se aplica la cuantía de la localidad del Anexo I más próxima (art. 3.2). Las candidatas (${sel.x}) son todas del grupo 0.</p>`:""}<p class="m">Cuantía según OM 51/2023. Si tu localidad pertenece a un área del Anexo II, puede no haber nuevo derecho al moverte dentro de ella.</p>`}
+${sel.x?`<p class="m">No figura en el Anexo I: se aplica la cuantía de la localidad del Anexo I más próxima (art. 3.2). Las candidatas (${sel.x}) son todas del grupo 0.</p>`:""}<p class="m">Cuantía según OM 51/2023. Se fija cada año por orden ministerial (Estatuto INVIED, art. 62.1), así que el total de 36 meses es una estimación con la cuantía actual. Si tu localidad pertenece a un área del Anexo II, puede no haber nuevo derecho al moverte dentro de ella.</p><div class="btns"><button type="button" id="shr">Compartir resultado</button></div>`}
+async function share(){const e=$("emp"),url="https://compensacion.appsfas.com/",txt=`Compensación económica FAS: ${sel.n} (grupo ${sel.g}), ${e.options[e.selectedIndex].text.split(" · ")[0]}: ${eur(Q[sel.g][+e.value])} al mes según la OM 51/2023.`;
+try{if(navigator.share){await navigator.share({title:"Compensación económica FAS",text:txt,url});return}}catch(x){if(x.name==="AbortError")return}
+window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+url),"_blank","noopener")}
+$("res").onclick=e=>{if(e.target.id==="shr")share()};
 $("loc").addEventListener("input",()=>{const v=norm($("loc").value.trim());const s=$("sug");if(!v){s.hidden=true;return}
 const r=LOC.filter(x=>norm(x.n).includes(v)).slice(0,30);
 s.innerHTML=r.length?"":'<div class="m">No listada: se aplica la localidad listada más próxima (Anexo I).</div>';
@@ -183,7 +217,7 @@ r.innerHTML=ex?`<span class="ok">Ambas están en el área «${AN[a]}», pero est
 r.innerHTML=`<span class="ok">Hay cambio de localidad o área${a!==undefined?` (origen en «${AN[a]}»)`:""}. Cumples este requisito; faltan el cambio de residencia habitual (nueva en el destino o a ≤100 km, anterior a más de 100 km) y demás requisitos.</span>`+(a===undefined||b===undefined?'<br><span class="m">Alguna localidad no figura en el Anexo II: se trata como localidad independiente.</span>':"")}
 $("o").oninput=ck;$("d").oninput=ck;ck();
 // Requisitos
-const C=["Soy militar de carrera (activo/reserva con destino) o temporal en activo con 3 años de servicios","Tengo un nuevo destino publicado en el BOD con cambio de localidad o área geográfica (Anexo II)","He cambiado de residencia habitual (alta posterior a la efectividad del destino, hasta 1 año antes)","Mi nueva residencia está en la localidad de destino o a 100 km o menos","Mi residencia de origen estaba a más de 100 km del destino (o áreas distintas a menos de 100 km)","No ocupo vivienda militar ni pabellón de cargo en esa localidad","No tengo ayuda de compra de vivienda ISFAS posterior al 11/07/1999 ni vivienda propia incompatible (art. 12 Ley 26/1999)"];
+const C=["Soy militar de carrera (activo/reserva con destino) o temporal en activo con 3 años de servicios","Tengo un nuevo destino publicado en el BOD con cambio de localidad o área geográfica (Anexo II)","He cambiado de residencia habitual (alta posterior a la efectividad del destino, hasta 1 año antes)","Mi nueva residencia está en la localidad de destino o a 100 km o menos","Mi residencia de origen estaba a más de 100 km del destino (o áreas distintas a menos de 100 km)","No ocupo vivienda militar ni pabellón de cargo en esa localidad","No he comprado vivienda a Defensa por concurso, adjudicación directa o cooperativa, ni ocupo vivienda militar enajenable (Estatuto INVIED, arts. 64.5 y 65)","No he recibido ayuda o subvención para vivienda, como la ayuda ISFAS posterior al 11/07/1999 (art. 64.6)"];
 $("chks").innerHTML=C.map((t,i)=>`<label class="chk"><input type="checkbox" data-i="${i}"><span style="font-weight:400">${t}</span></label>`).join("");
 $("chks").onchange=()=>{const n=[...document.querySelectorAll("#chks input")].filter(x=>x.checked).length;
 $("verd").innerHTML=n==C.length?'<span class="ok">✔ Cumples los requisitos básicos. Solicítala en la Sede Electrónica.</span>':`<span class="${n?'no':'m'}">Cumples ${n} de ${C.length}. Revisa los que faltan.</span>`};
@@ -203,16 +237,59 @@ const F=[["¿Tengo derecho al cumplir 3 años con relación temporal?","No por s
 ["Vivienda Invifas comprada antes de 1999","Si la compra fue anterior a la Ley 26/1999 (11/07/1999) y la vivienda está en localidad distinta del destino, hay derecho si cumples el resto de requisitos."],
 ["Ayuda de 600 € del ISFAS","Si la ayuda es posterior al 11/07/1999 no se puede solicitar la compensación. Las presentadas hasta el 30/06/2005 podrían devolverse renunciando ante el ISFAS (Res. 148, 13/09/2005)."],
 ["¿Es obligatorio empadronarse?","La OM 51/2023 no lo exige como requisito: exige cambio real de residencia habitual (declaración responsable + BOD). El padrón es una prueba posible, junto con alquiler, escrituras, suministros, DNI, etc. Si no autorizas la consulta SVDR, la guía exige certificado de empadronamiento mensual."],
-["Vengo del extranjero","Debes aportar el certificado de baja consular."]];
+["Vengo del extranjero","Debes aportar el certificado de baja consular."],
+["¿Un destino en el extranjero da derecho?","No. Los destinos en el extranjero no generan compensación (Estatuto INVIED, art. 59.3)."],
+["¿Una comisión de servicio cuenta como destino?","No (Estatuto INVIED, art. 59.2). Eso sí, el cambio de residencia hecho durante la comisión vale si después se asigna el destino."],
+["Me quedo pendiente de asignación de destino","En servicio activo pendiente de destino puedes seguir cobrándola hasta los 36 meses. Si luego te destinan a la misma localidad, ese tiempo se suma (art. 60.2)."],
+["¿Pierdo meses si la pido tarde?","Se reconoce a partir del mes siguiente a la solicitud. El Estatuto y la guía no aclaran si se pierden meses: consulta al INVIED y solicítala cuanto antes."]];
 function faq(){const v=norm($("q").value);$("faqs").innerHTML=F.filter(f=>norm(f[0]+f[1]).includes(v)).map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")||'<p class="m">Sin resultados.</p>'}
 $("q").oninput=faq;faq();
 // Nav
-const T=[["calc","Calculadora"],["req","Requisitos"],["tra","Trámite"],["pad","Empadronamiento"],["esp","Casos especiales"],["faq","Preguntas"],["nor","Normativa"]];
+const T=[["calc","Calculadora"],["req","Requisitos"],["tra","Trámite"],["pad","Empadronamiento"],["esp","Casos especiales"],["faq","Preguntas"],["anx","Anexos"],["nor","Normativa"]];
 $("nav").innerHTML=T.map(t=>`<button type="button" data-t="${t[0]}">${t[1]}</button>`).join("");
 function go(t){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));window.scrollTo(0,0)}
-$("nav").onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};go("calc");render();
+$("nav").onclick=e=>{if(e.target.dataset.t){if($("gq").value){$("gq").value="";gsearch()}go(e.target.dataset.t)}};go("calc");render();
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// 100 km
+const num=v=>{v=v.trim().replace(",",".");return v===""||isNaN(+v)?null:+v};
+function km(){const a=num($("k1").value),b=num($("k2").value),r=[];
+if(a!==null)r.push(a>100?'<span class="ok">✔ Residencia de origen a más de 100 km del destino: cumple.</span>':'<span class="no">✘ Residencia de origen a 100 km o menos del destino: no cumple, salvo cambio entre localidades de áreas distintas del Anexo II situadas a menos de 100 km.</span>');
+if(b!==null)r.push(b<=100?'<span class="ok">✔ Nueva residencia a 100 km o menos del destino: cumple.</span>':'<span class="no">✘ Nueva residencia a más de 100 km del destino: no cumple.</span>');
+$("kr").innerHTML=r.length?r.join("<br>"):"Mete al menos una de las dos distancias."}
+$("k1").oninput=km;$("k2").oninput=km;km();
+// Desde cuándo
+const mes=(y,m)=>new Date(y,m,1).toLocaleDateString("es-ES",{month:"long",year:"numeric"});
+function fc(){const v=$("fm").value.match(/^(\d{4})-(\d{2})$/);if(!v){$("fr").textContent="Elige el mes para ver desde cuándo se reconoce.";return}
+const y=+v[1],m=+v[2]-1;
+$("fr").innerHTML=`<div class="row"><span>Se reconoce desde</span><b>${mes(y,m+1)}</b></div><div class="row"><span>Última mensualidad posible</span><b>${mes(y,m+36)}</b></div><p>Se abona por meses vencidos: cada mensualidad se paga cuando termina el mes. La última fecha supone 36 meses seguidos destinado en la misma localidad o área, sin haber cobrado antes por ella. Si se pierden meses por solicitarla tarde, consulta al INVIED.</p>`}
+$("fm").oninput=fc;$("fm").onchange=fc;
+// Documentos
+const DOC=["Ordenador con Internet o con la Intranet de Defensa (la Sede no está preparada para móviles)","Certificado electrónico o Cl@ve","Correo electrónico actualizado","Alta en la DEHU (notificaciones.060.es)","Datos del BOD de tu nuevo destino y del anterior","Localidad de tu residencia de origen y de la nueva (para la declaración responsable)","IBAN de la cuenta donde quieres cobrar","Si no autorizas la consulta de residencia: certificado de empadronamiento de cada mes","Si vienes de un destino en el extranjero: certificado de baja consular"];
+let dk=[];try{dk=JSON.parse(localStorage.getItem("ce_docs")||"[]")}catch(e){}
+$("docs").innerHTML=DOC.map((t,i)=>`<label class="chk"><input type="checkbox" data-i="${i}"${dk.includes(i)?" checked":""}><span>${t}</span></label>`).join("");
+$("docs").onchange=()=>{dk=[...document.querySelectorAll("#docs input:checked")].map(x=>+x.dataset.i);try{localStorage.setItem("ce_docs",JSON.stringify(dk))}catch(e){}};
+// Anexos
+function anx(){const f=norm($("af").value.trim());
+$("a1").innerHTML=L.map((s,g)=>{const ls=s.split(","),v=f?ls.filter(n=>norm(n).includes(f)):ls;if(!v.length)return"";return`<details${f?" open":""}><summary>Grupo ${g} · ${ls.length} localidades</summary><p>${v.join(", ")}</p></details>`}).join("")||'<p class="m">Ninguna localidad del Anexo I coincide. Si la tuya no está, se aplica la más próxima.</p>';
+$("a2").innerHTML=AR.map((a,i)=>{const[n,l]=a.split(":"),ls=l.split(","),v=f?ls.filter(x=>norm(x).includes(f)):ls;if(f&&!v.length)return"";return`<details${f?" open":""}><summary>${n}</summary><p>${ls.join(", ")}${i==16?'<br><br><b>Excepciones (sí hay derecho):</b> Toledo↔Guadalajara, Toledo↔Segovia, Segovia↔Guadalajara, Villatobas↔Segovia, Madrid↔Segovia, Madrid↔Guadalajara, y Hoyo de Manzanares↔cualquier localidad a más de 20 km (todas las del área salvo Colmenar Viejo, Guadarrama, Tres Cantos y Cercedilla).':''}${n.startsWith("Baleares 1")?'<br>Todas las localidades de la isla de Formentera.':''}</p></details>`}).join("")||'<p class="m">Ninguna área del Anexo II incluye esa localidad: se trata como localidad independiente.</p>'}
+$("af").oninput=anx;anx();
+// Buscador general
+function gsearch(){const q=norm($("gq").value.trim()),gr=$("gr"),mn=document.querySelector("main");
+if(q.length<3){gr.innerHTML="";mn.classList.remove("srch");return}
+if($("q").value){$("q").value="";faq()}
+mn.classList.add("srch");const hits=[];
+T.forEach(([id,name])=>document.querySelectorAll("#"+id+" .card").forEach(c=>{if(c.id==="res")return;
+(c.id==="faqs"?[...c.querySelectorAll("details")]:[c]).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ps=[];while(w.nextNode())ps.push(w.currentNode.nodeValue);const tx=ps.join(" ").replace(/\s+/g," ").replace(/ ([.,:;)])/g,"$1").trim(),p=norm(tx).indexOf(q);if(p<0)return;
+const t=(el.querySelector("summary,b")||{}).textContent||name,a=Math.max(0,p-50);
+hits.push({id,name,el,t,sn:(a?"…":"")+esc(tx.slice(a,p))+"<mark>"+esc(tx.substr(p,q.length))+"</mark>"+esc(tx.slice(p+q.length,p+q.length+90))+"…"})})}));
+gr._h=hits;gr.innerHTML=hits.length?`<p class="m">${hits.length} resultado${hits.length>1?"s":""}</p>`+hits.slice(0,30).map((h,i)=>`<button type="button" class="hit" data-i="${i}"><span class="pill">${h.name}</span><b>${esc(h.t)}</b><span class="m">${h.sn}</span></button>`).join(""):'<p class="m">Sin resultados.</p>'}
+$("gr").onclick=e=>{const b=e.target.closest(".hit");if(!b)return;const h=$("gr")._h[+b.dataset.i],v=$("gq").value;$("gq").value="";gsearch();
+if(h.id==="anx"){$("af").value=v;anx()}
+go(h.id);if(h.el.tagName==="DETAILS")h.el.open=true;
+h.el.scrollIntoView({block:"start"});h.el.classList.add("flash");setTimeout(()=>h.el.classList.remove("flash"),2000)};
+$("gq").oninput=gsearch;
 // Aviso de actualización
-const VERSION='1.0';$("ver").textContent=VERSION;
+const VERSION='1.1';$("ver").textContent=VERSION;
 async function chkV(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
 if(m&&m[1]!==VERSION){$("updt").textContent='Versión '+m[1]+' disponible';$("upd").hidden=false}}catch(e){}}
 $("updb").onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
