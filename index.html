@@ -50,6 +50,8 @@ footer{max-width:520px;margin:0 auto;padding:6px 16px calc(30px + env(safe-area-
 #gs{margin-bottom:16px}#gs input{font-size:1rem;padding:12px 14px}main.srch section{display:none!important}
 .hit{display:block;width:100%;text-align:left;background:var(--c);color:var(--t);border:0;border-left:5px solid var(--p);border-radius:12px;padding:12px 14px;margin-bottom:10px;font:inherit;cursor:pointer;min-height:48px}.hit b{display:block;margin:6px 0 2px}.hit mark{background:var(--a);color:#fff;border-radius:3px;padding:0 2px}
 .flash{box-shadow:0 0 0 2px var(--p)}.row b{white-space:nowrap}.title{display:block;color:var(--p);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;margin-bottom:8px}.card,details{scroll-margin-top:84px}
+dialog{background:var(--c);color:var(--t);border:0;border-left:5px solid var(--a);border-radius:14px;max-width:480px;width:calc(100% - 32px);padding:18px}dialog::backdrop{background:rgba(0,0,0,.65)}.wzq{font-size:1.05rem;font-weight:700;margin:4px 0 0}.wzs{color:var(--m);font-size:.8rem;margin:0}.qr{text-align:center}.qr img{background:#fff;border-radius:10px;padding:8px;width:200px;height:200px}#print{display:none}
+@media print{body>*:not(#print){display:none!important}html,body{background:#fff!important;color:#000}#print{display:block!important;color:#000;font:11pt/1.45 system-ui,sans-serif}#print h1{font-size:16pt;margin:0 0 4px}#print h2{font-size:12.5pt;margin:14px 0 4px;color:#7e22ce}#print ul{padding-left:18px;margin:4px 0}#print li{margin:2px 0;list-style:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div id="upd" hidden role="status"><span id="updt">Hay una versión nueva</span><button id="updb" type="button">Actualizar</button></div>
@@ -65,18 +67,24 @@ footer{max-width:520px;margin:0 auto;padding:6px 16px calc(30px + env(safe-area-
 <option value="3">C-2 · Cabo Primero a Soldado de carácter temporal</option></select>
 <label for="loc">Localidad de destino</label><input type="text" id="loc" placeholder="Escribe: Valladolid, Madrid, Cádiz…" autocomplete="off">
 <div id="sug" class="sug" hidden></div>
-<label for="irpf">Retención IRPF (%) <span class="m">opcional</span></label><input type="number" inputmode="decimal" id="irpf" min="0" max="47" value="0"></div>
+<label for="irpf">Retención IRPF (%) <span class="m">opcional</span></label><input type="number" inputmode="decimal" id="irpf" min="0" max="47" value="0"><p class="m">Tu empleo, localidad e IRPF se guardan solo en este móvil.</p></div>
 <div class="card" id="res"><p class="m">Elige localidad para ver la cuantía.</p></div>
 <div class="card"><b>¿Mi cambio de destino genera derecho? (Anexo II)</b>
 <label for="o">Localidad de origen</label><input type="text" id="o" list="dl" placeholder="Localidad del destino anterior">
 <label for="d">Localidad de destino</label><input type="text" id="d" list="dl" placeholder="Localidad del nuevo destino">
 <datalist id="dl"></datalist><div id="ck" class="m" style="margin-top:10px"></div></div>
+<div class="card"><b>Comparar dos destinos</b><p class="m" style="margin-top:0">Con el empleo que has elegido arriba.</p>
+<label for="c1">Destino A</label><input type="text" id="c1" list="dl" placeholder="Ej.: Zaragoza" autocomplete="off">
+<label for="c2">Destino B</label><input type="text" id="c2" list="dl" placeholder="Ej.: Valencia" autocomplete="off">
+<div id="cr" class="m" style="margin-top:12px"></div></div>
 <div class="card"><b>Tabla de cuantías mensuales (€)</b><table id="tab"></table>
 <p class="m">Localidad no listada: se aplica la de la localidad listada más próxima (si equidista de dos grupos, el de mayor importe). Algunas áreas cuentan como una única localidad (Anexo II). Inca y Formentera figuran en el Anexo II pero no en el Anexo I: se les aplica la cuantía de la localidad del Anexo I más próxima. Esa distancia se mide igual que los 100 km (centroides municipales, IGN; DA 1ª). Listado completo: BOD núm. 251/2023.</p></div>
+<div class="card"><b>Resumen de mi caso</b><p class="m" style="margin-top:0">Junta tu cuantía, distancias, fechas, requisitos marcados y documentos en una hoja para imprimir o guardar en PDF.</p><div class="btns"><button type="button" id="prt">Ver resumen e imprimir</button></div><div class="btns"><button type="button" id="del">Borrar mis datos de este móvil</button></div></div>
 </section>
 
 <section id="req">
-<div class="card"><b>¿Tengo derecho? Marca lo que cumples</b>
+<div class="card" id="wz"><b>¿Tengo derecho? Paso a paso</b><div id="wzb"></div></div>
+<div class="card"><b>Lista de requisitos: marca lo que cumples</b>
 <div id="chks"></div><div id="verd" style="margin-top:12px;font-weight:700"></div></div>
 <div class="card"><b>Quién puede pedirla</b><p>Militares de carrera en activo o reserva con destino; y militares de complemento, tropa y marinería con relación temporal, en activo y con 3 años de servicios cumplidos. En ambos casos, sin estar en ninguna incompatibilidad del art. 12 de la Ley 26/1999 ni de los arts. 64, 65 y 66 del Estatuto del INVIED. Si ambos cónyuges son militares, cada uno puede solicitarla por separado.</p></div>
 <div class="card"><b>¿Cumplo los 100 km?</b>
@@ -92,6 +100,7 @@ footer{max-width:520px;margin:0 auto;padding:6px 16px calc(30px + env(safe-area-
 <div class="card"><b>¿Desde cuándo cobro?</b>
 <label for="fm" style="margin-top:0">Mes en que presentas la solicitud</label><input type="month" id="fm">
 <div id="fr" class="m" style="margin-top:12px">Elige el mes para ver desde cuándo se reconoce.</div></div>
+<div class="card"><b>¿Cuánto me queda?</b><label for="im" style="margin-top:0">Primer mes que te reconocieron</label><input type="month" id="im"><div id="ir" class="m" style="margin-top:12px">Elige el mes para ver tus mensualidades.</div><div class="btns"><button type="button" id="ics">Añadir recordatorios al calendario</button></div><p class="m">Un aviso el día 25 de cada mes para revisar la lista de perceptores y, si has puesto el primer mes, otro 3 meses antes del final y otro en la última mensualidad.</p></div>
 <div class="card"><b>Antes de solicitarla, ten preparado</b><div id="docs"></div><p class="m">Las marcas se guardan en este móvil.</p></div>
 <div class="card"><b>Sede Electrónica de Defensa (ACCEDA)</b><p class="m" style="margin-top:0">Ahí están los cuatro procedimientos: Solicitud de Compensación Económica, Modificación de Datos, Recursos de Reposición y Expediente de Reintegro. Entra desde un ordenador: la Sede no está preparada para móviles.</p><a class="go-btn" href="https://sede.defensa.gob.es/acceda/procedimientos" target="_blank" rel="noopener">Ir a la Sede Electrónica →</a></div>
 <div class="card"><b>Trámite paso a paso (obligatoriamente electrónico)</b>
@@ -166,8 +175,13 @@ footer{max-width:520px;margin:0 auto;padding:6px 16px calc(30px + env(safe-area-
 <li><a href="https://www.defensa.gob.es/invied/Galerias/ficheros/normativa/OM_51-2023_COMPENSACION_ECONOMICA.pdf" target="_blank" rel="noopener">OM 51/2023 (PDF)</a></li>
 <li><a href="https://www.defensa.gob.es/invied/Galerias/ficheros/general/OM_25_26_Solucion_habitacional_coliving.pdf" target="_blank" rel="noopener">OM 25/2026, coliving (PDF)</a></li>
 <li><a href="https://sede.defensa.gob.es/acceda/procedimientos" target="_blank" rel="noopener">Sede Electrónica ACCEDA</a></li></ul></div>
+<div class="card"><b>Glosario</b><details><summary>BOD</summary><p>Boletín Oficial del Ministerio de Defensa. Publica los destinos y su fecha de efectividad, que sirven para acreditar el cambio de destino.</p></details><details><summary>Efectividad del destino</summary><p>Fecha desde la que el destino surte efecto según el BOD. Desde ese día puedes solicitar la compensación.</p></details><details><summary>Sede Electrónica ACCEDA</summary><p>Plataforma de Defensa donde se presenta la solicitud y el resto de trámites. Se entra con certificado electrónico o Cl@ve, desde un ordenador.</p></details><details><summary>Cl@ve y certificado electrónico</summary><p>Sistemas para identificarte en la Sede Electrónica.</p></details><details><summary>DEHU</summary><p>Dirección Electrónica Habilitada única (notificaciones.060.es). Ahí recibes las notificaciones: si no la abres en 10 días naturales, se entiende rechazada.</p></details><details><summary>SVDR</summary><p>Sistema de Verificación de Datos de Residencia. Si lo autorizas, el INVIED comprueba tu residencia sin que tengas que aportar el padrón.</p></details><details><summary>Área geográfica</summary><p>Conjunto de localidades del Anexo II de la OM 51/2023 que cuentan como una sola. Cambiar de destino dentro de ella no abre un nuevo periodo, salvo excepciones.</p></details><details><summary>Grupo de localidad</summary><p>Cada uno de los 8 grupos (0 a 7) del Anexo I. Marca la cuantía según tu empleo.</p></details><details><summary>Grupo de personal (A-1, A-2, C-1, C-2)</summary><p>Equivalencia de los empleos militares con los subgrupos de funcionarios. Con el grupo de localidad fija la cuantía (Anexo III).</p></details><details><summary>Centroide municipal</summary><p>Punto central de cada municipio (coordenadas UTM ETRS89 del IGN). Las distancias de 100 km y 20 km se miden entre centroides.</p></details><details><summary>Residencia de origen</summary><p>Localidad donde tenías tu residencia habitual justo antes de la nueva residencia por la que pides la compensación.</p></details><details><summary>Primer destino</summary><p>Para los militares temporales, el destino en que cumplen 3 años de servicios, cuando así se publica en el BOD (art. 59.6 del Estatuto).</p></details><details><summary>Meses vencidos</summary><p>Cada mensualidad se paga cuando ha terminado el mes, según tu situación el primer día hábil de ese mes.</p></details><details><summary>Pabellón de cargo</summary><p>Vivienda ligada a un puesto concreto. Mientras se ocupa no se cobra la compensación.</p></details><details><summary>Reintegro</summary><p>Devolución de lo cobrado indebidamente. Prescribe a los 4 años desde que acaba la percepción.</p></details></div>
+<div class="card"><b>Compartir la app</b><div class="qr"><img src="qr.png" alt="Código QR de compensacion.appsfas.com" width="200" height="200"></div><p class="m" style="text-align:center">compensacion.appsfas.com</p><div class="btns"><button type="button" id="shapp">Compartir enlace</button></div><a class="go-btn" href="qr.png" download="qr-compensacion.png">Descargar QR</a></div>
+<div class="card"><b>Novedades</b><div id="novall"></div></div>
 </section>
 </main>
+<dialog id="nov"><span class="title">Novedades de la versión <span id="novv"></span></span><ul id="novl"></ul><div class="btns"><button type="button" id="novc">Entendido</button></div></dialog>
+<div id="print"></div>
 <footer>Herramienta orientativa elaborada a partir de documentos oficiales del INVIED. Las cuantías se fijan por orden ministerial y pueden cambiar: confirma siempre en la web oficial. Última comprobación: diciembre de 2026.</footer>
 <script>
 const Q=[[783.94,695.43,602.48,518.74],[735.50,629.71,525.78,452.62],[626.97,534.50,446.17,383.95],[554.10,472.31,394.13,339.13],[481.26,410.07,342.13,294.29],[408.39,347.90,290.11,249.45],[335.51,285.67,238.09,204.57],[262.68,223.53,186.07,159.77]];
@@ -298,11 +312,78 @@ if(h.id==="anx"){$("af").value=v;anx()}
 go(h.id);if(h.el.tagName==="DETAILS")h.el.open=true;
 h.el.scrollIntoView({block:"start"});h.el.classList.add("flash");setTimeout(()=>h.el.classList.remove("flash"),2000)};
 $("gq").oninput=gsearch;
+// Asistente ¿Tengo derecho?
+const WZ={
+a:{q:"¿Eres militar de carrera en servicio activo o en reserva con destino?",si:"c",no:"b"},
+b:{q:"¿Eres militar de complemento o de tropa y marinería con relación temporal, en servicio activo, con 3 años de servicios y tu primer destino publicado en el BOD?",si:"c",no:"!No tienes derecho: solo pueden pedirla los militares de carrera en activo o reserva con destino y los temporales en activo con 3 años de servicios y primer destino publicado en el BOD (Estatuto, arts. 59.6 y 60.1)."},
+c:{q:"¿Tienes un nuevo destino en España publicado en el BOD? (una comisión de servicio no cuenta)",si:"d",no:"!No tienes derecho: los destinos en el extranjero no generan compensación y las comisiones de servicio no son destino (Estatuto, art. 59)."},
+d:{q:"¿El nuevo destino supone cambio de localidad o de área geográfica respecto al anterior? Puedes comprobarlo en la Calculadora.",si:"e",no:"!No tienes derecho: un cambio dentro de la misma localidad o área no abre periodo, salvo las excepciones del Anexo II. Si tuviste que dejar una vivienda militar por un cambio forzoso, mira «Casos especiales»."},
+e:{q:"¿Has cambiado tu residencia habitual? (después de la efectividad del destino, o como mucho 1 año antes)",si:"f",no:"!No tienes derecho: hace falta cambiar de residencia habitual. Ir y volver cada día desde tu casa no da derecho."},
+f:{q:"¿Tu nueva residencia está en la localidad de destino o a 100 km o menos de ella?",si:"g",no:"!No tienes derecho: la nueva residencia debe estar en la localidad de destino o a 100 km o menos, y mantenerse mientras cobres."},
+g:{q:"¿Tu residencia de origen estaba a más de 100 km del nuevo destino?",si:"i",no:"h"},
+h:{q:"¿El cambio de destino es entre localidades de áreas geográficas distintas situadas a menos de 100 km?",si:"i",no:"!No tienes derecho: la residencia de origen debe estar a más de 100 km del nuevo destino, salvo cambio entre localidades de áreas distintas a menos de 100 km."},
+i:{q:"¿Has comprado una vivienda a Defensa por concurso, adjudicación directa o como socio de cooperativa?",si:"j",no:"j2"},
+j:{q:"¿La compraste antes del 11/07/1999 y está en una localidad distinta de la de tu destino?",si:"j2",no:"!No tienes derecho por haber comprado vivienda a Defensa (Estatuto, art. 64.5)."},
+j2:{q:"¿Ocupas una vivienda militar enajenable?",si:"!No tienes derecho mientras la ocupes (Estatuto, art. 65).",no:"k"},
+k:{q:"¿Has recibido alguna ayuda o subvención para vivienda, como la ayuda del ISFAS posterior al 11/07/1999?",si:"!No puedes solicitarla (art. 12 Ley 26/1999 y art. 64.6 del Estatuto). Si es la ayuda ISFAS solicitada hasta el 30/06/2005, podrías renunciar a ella y devolverla ante el ISFAS (Res. 148/2005): consulta al ISFAS y al INVIED.",no:"l"},
+l:{q:"¿Vas a ocupar vivienda militar o pabellón de cargo en esa localidad?",si:"=Cumples los requisitos básicos. Solicítala ya en la Sede, aunque no se cobra mientras ocupes la vivienda militar o el pabellón (Estatuto, art. 64.2).",no:"=Cumples los requisitos básicos. Solicítala cuanto antes en la Sede Electrónica: se reconoce desde el mes siguiente a la solicitud."}};
+let wzh=["a"];
+function wz(){const k=wzh[wzh.length-1],b=$("wzb");
+if(k[0]==="!"||k[0]==="="){const ok=k[0]==="=";b.innerHTML=`<p class="${ok?"ok":"no"}" style="font-weight:700">${ok?"✔ ":"✘ "}${k.slice(1)}</p><p class="m">Orientativo: la decisión corresponde al INVIED.</p>${ok?'<a class="go-btn" href="https://sede.defensa.gob.es/acceda/procedimientos" target="_blank" rel="noopener">Ir a la Sede Electrónica →</a>':''}<div class="btns"><button type="button" data-w="back">Atrás</button><button type="button" data-w="reset">Empezar de nuevo</button></div>`;return}
+b.innerHTML=`<p class="wzs">Pregunta ${wzh.length}</p><p class="wzq">${WZ[k].q}</p><div class="btns"><button type="button" data-w="si">Sí</button><button type="button" data-w="no">No</button></div>${wzh.length>1?'<div class="btns"><button type="button" data-w="back">Atrás</button></div>':''}`}
+$("wzb").onclick=e=>{const w=e.target.dataset.w;if(!w)return;
+if(w==="back"){if(wzh.length>1)wzh.pop()}else if(w==="reset")wzh=["a"];else wzh.push(WZ[wzh[wzh.length-1]][w]);wz()};wz();
+// Comparar destinos
+const findL=n=>{const v=norm(n.trim());return LOC.find(x=>norm(x.n)===v)};
+function cmp(){const A=$("c1").value,B=$("c2").value,e=+$("emp").value;if(!A.trim()||!B.trim()){$("cr").textContent="Escribe las dos localidades.";return}
+const la=findL(A),lb=findL(B),row=(l,n)=>l?`<td>${esc(l.n)}</td><td>${l.g}</td><td>${eur(Q[l.g][e])}</td>`:`<td>${esc(n)}</td><td colspan="2">No figura en el Anexo I</td>`;
+let h=`<table><tr><th>Localidad</th><th>Grupo</th><th>€/mes</th></tr><tr>${row(la,A)}</tr><tr>${row(lb,B)}</tr></table>`;
+if(la&&lb){const d=Q[la.g][e]-Q[lb.g][e];h+=`<div class="row"><span>Diferencia al mes</span><b>${eur(Math.abs(d))}</b></div><div class="row"><span>Diferencia en 36 meses</span><b>${eur(Math.abs(d)*36)}</b></div>`+(d?`<p>Se cobra más en <b>${esc(d>0?la.n:lb.n)}</b>.</p>`:'<p>Las dos tienen la misma cuantía.</p>')}
+else h+='<p>Si una localidad no figura en el Anexo I, se aplica la del Anexo I más próxima.</p>';
+const a=AM[norm(A.trim())],b=AM[norm(B.trim())];if(a!==undefined&&a===b)h+=`<p class="no">Las dos están en el área «${AN[a]}»: moverte entre ellas no abre un nuevo periodo, salvo las excepciones del Anexo II (compruébalo en «¿Mi cambio de destino genera derecho?»).</p>`;
+$("cr").innerHTML=h}
+["c1","c2"].forEach(i=>$(i).oninput=cmp);$("emp").addEventListener("change",cmp);cmp();
+// ¿Cuánto me queda?
+function im(){const v=$("im").value.match(/^(\d{4})-(\d{2})$/);if(!v){$("ir").textContent="Elige el mes para ver tus mensualidades.";return null}
+const y=+v[1],m=+v[2]-1,n=new Date(),k=(n.getFullYear()-y)*12+(n.getMonth()-m)+1,dev=Math.max(0,Math.min(36,k));
+$("ir").innerHTML=`<div class="row"><span>Mensualidades hasta este mes</span><b>${dev} de 36</b></div><div class="row"><span>Te quedan</span><b>${36-dev}</b></div><div class="row"><span>Última mensualidad</span><b>${mes(y,m+35)}</b></div><p>Supone 36 meses seguidos sin suspensiones (pabellón, cursos…) y destinado de forma continuada en la misma localidad o área.</p>`;return{y,m,dev}}
+$("im").oninput=im;$("im").onchange=im;
+// Recordatorios (.ics)
+function ics(){const p=im(),n=new Date(),pad=x=>String(x).padStart(2,"0"),fd=t=>t.getFullYear()+pad(t.getMonth()+1)+pad(t.getDate()),st=n.toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",
+ev=(id,t,sum,desc,rr)=>{const t2=new Date(t);t2.setDate(t2.getDate()+1);return["BEGIN:VEVENT","UID:"+id+"-"+fd(t)+"@compensacion.appsfas.com","DTSTAMP:"+st,"DTSTART;VALUE=DATE:"+fd(t),"DTEND;VALUE=DATE:"+fd(t2),"SUMMARY:"+sum,"DESCRIPTION:"+desc,rr,"BEGIN:VALARM","TRIGGER:PT9H","ACTION:DISPLAY","DESCRIPTION:"+sum,"END:VALARM","END:VEVENT"].filter(Boolean).join("\r\n")};
+const f25=n.getDate()<=25?new Date(n.getFullYear(),n.getMonth(),25):new Date(n.getFullYear(),n.getMonth()+1,25),L=[];
+let rr="RRULE:FREQ=MONTHLY;COUNT=36";
+if(p){const last=new Date(p.y,p.m+35,1);rr="RRULE:FREQ=MONTHLY;UNTIL="+fd(new Date(p.y,p.m+35,25));
+if(new Date(p.y,p.m+33,1)>n)L.push(ev("ce-fin3",new Date(p.y,p.m+33,1),"Compensación económica: faltan 3 meses","Quedan 3 mensualidades de compensación económica. compensacion.appsfas.com",""));
+if(last>n)L.push(ev("ce-fin",last,"Compensación económica: última mensualidad","Este es el último mes de compensación económica por este destino. compensacion.appsfas.com",""))}
+L.unshift(ev("ce-lista",f25,"Compensación económica: revisa la lista de perceptores","Antes del día 25 el INVIED publica en la Intranet las listas de perceptores. compensacion.appsfas.com",rr));
+const txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//appsfas//Compensacion economica//ES","CALSCALE:GREGORIAN",...L,"END:VCALENDAR"].join("\r\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/calendar"}));a.download="compensacion-recordatorios.ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+$("ics").onclick=ics;
+// Recordar mis datos
+function saveMe(){try{localStorage.setItem("ce_me",JSON.stringify({e:$("emp").value,l:sel?sel.n:"",i:$("irpf").value,f:$("fm").value,m:$("im").value,c1:$("c1").value,c2:$("c2").value}))}catch(x){}}
+["emp","fm","im"].forEach(i=>$(i).addEventListener("change",saveMe));["irpf","fm","im","c1","c2"].forEach(i=>$(i).addEventListener("input",saveMe));$("sug").addEventListener("click",()=>setTimeout(saveMe));
+try{const me=JSON.parse(localStorage.getItem("ce_me")||"null");if(me){if(me.e)$("emp").value=me.e;const l=me.l&&LOC.find(x=>x.n===me.l);if(l){sel=l;$("loc").value=l.n}$("irpf").value=me.i||0;if(me.f){$("fm").value=me.f;fc()}if(me.m){$("im").value=me.m;im()}$("c1").value=me.c1||"";$("c2").value=me.c2||"";render();cmp()}}catch(x){}
+$("del").onclick=()=>{if(!confirm("¿Borrar tus datos guardados en este móvil?"))return;try{["ce_me","ce_docs"].forEach(k=>localStorage.removeItem(k))}catch(x){}location.reload()};
+// Resumen imprimible
+function resumen(){const e=$("emp"),em=e.options[e.selectedIndex].text,r=+$("irpf").value||0,t=x=>{const r=[...x.querySelectorAll(".row")].map(y=>esc(y.children[0].textContent)+": <b>"+esc(y.children[1].textContent)+"</b>"),q=[...x.querySelectorAll("p")].map(y=>esc(y.textContent));return r.length||q.length?[...r,...q].join("<br>"):esc(x.textContent)},v=sel?Q[sel.g][+e.value]:0;
+let h=`<h1>Compensación económica FAS · resumen de mi caso</h1><p>${new Date().toLocaleDateString("es-ES")} · versión ${VERSION} · compensacion.appsfas.com</p><h2>Cuantía</h2>`;
+h+=sel?`<p>Empleo: ${esc(em)}<br>Localidad de destino: ${esc(sel.n)} (grupo ${sel.g})<br>Cuantía mensual: <b>${eur(v)}</b>${r?` · neta con IRPF ${r} %: ${eur(v*(1-r/100))}`:""}<br>36 meses (estimación con la cuantía actual): ${eur(v*36)}</p>`:"<p>No has elegido localidad en la Calculadora.</p>";
+h+=`<h2>Distancias</h2><p>${$("kr").innerHTML}</p><h2>Fechas</h2><p>${t($("fr"))}</p><p>${t($("ir"))}</p><h2>Requisitos marcados</h2><ul>${[...document.querySelectorAll("#chks input")].map((x,i)=>`<li>${x.checked?"☑":"☐"} ${C[i]}</li>`).join("")}</ul><h2>Documentos preparados</h2><ul>${DOC.map((x,i)=>`<li>${dk.includes(i)?"☑":"☐"} ${x}</li>`).join("")}</ul><p><i>Herramienta orientativa basada en la OM 51/2023, el Estatuto del INVIED y sus preguntas frecuentes. La decisión corresponde al INVIED.</i></p>`;
+$("print").innerHTML=h;window.print()}
+$("prt").onclick=resumen;
+// Compartir la app
+$("shapp").onclick=async()=>{const url="https://compensacion.appsfas.com/",txt="Guía de la compensación económica FAS (INVIED): cuantía, requisitos y trámite.";try{if(navigator.share){await navigator.share({title:"Compensación económica FAS",text:txt,url});return}}catch(x){if(x.name==="AbortError")return}window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+url),"_blank","noopener")};
 // Aviso de actualización
-const VERSION='1.4';$("ver").textContent=VERSION;
+const VERSION='1.5';$("ver").textContent=VERSION;
 async function chkV(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
 if(m&&m[1]!==VERSION){$("updt").textContent='Versión '+m[1]+' disponible';$("upd").hidden=false}}catch(e){}}
 $("updb").onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkV()});['focus','pageshow'].forEach(e=>addEventListener(e,chkV));setInterval(chkV,300000);chkV();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+// Novedades
+const NOV=[["1.5",["Asistente «¿Tengo derecho?» paso a paso en Requisitos.","Comparador de dos destinos en la Calculadora.","«¿Cuánto me queda?» y recordatorios para el calendario en Trámite.","La app recuerda tu empleo, localidad e IRPF.","Resumen de tu caso para imprimir o guardar en PDF.","Glosario, novedades y código QR en Normativa."]],["1.4",["Botón directo a la Sede Electrónica en Trámite."]],["1.3",["Preguntas frecuentes oficiales del INVIED en la pestaña Preguntas."]],["1.2",["Ajustes según las preguntas frecuentes del INVIED."]],["1.1",["Comprobador de 100 km, primer cobro, lista de documentos, compartir, buscador general y pestaña Anexos."]]];
+$("novall").innerHTML=NOV.map(([v,l])=>`<details><summary>Versión ${v}</summary><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("");
+$("novc").onclick=()=>$("nov").close();
+try{const vv=localStorage.getItem("ce_ver"),usado=vv||localStorage.getItem("ce_docs")||localStorage.getItem("ce_me");if(usado&&vv!==VERSION){const n=NOV.find(x=>x[0]===VERSION);if(n&&$("nov").showModal){$("novv").textContent=VERSION;$("novl").innerHTML=n[1].map(x=>`<li>${x}</li>`).join("");$("nov").showModal()}}localStorage.setItem("ce_ver",VERSION)}catch(x){}
 </script></body></html>
