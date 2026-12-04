@@ -391,14 +391,14 @@ $("prt").onclick=resumen;
 // Compartir la app
 $("shapp").onclick=async()=>{const url="https://compensacion.appsfas.com/",txt="Guía de la compensación económica FAS (INVIED): cuantía, requisitos y trámite.";try{if(navigator.share){await navigator.share({title:"Compensación económica FAS",text:txt,url});return}}catch(x){if(x.name==="AbortError")return}window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+url),"_blank","noopener")};
 // Aviso de actualización
-const VERSION='1.7';$("ver").textContent=VERSION;
+const VERSION='1.8';$("ver").textContent=VERSION;
 async function chkV(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
 if(m&&m[1]!==VERSION){$("updt").textContent='Versión '+m[1]+' disponible';$("upd").hidden=false}}catch(e){}}
 $("updb").onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkV()});['focus','pageshow'].forEach(e=>addEventListener(e,chkV));setInterval(chkV,300000);chkV();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 // Novedades
-const NOV=[["1.7",["Si el asistente «💬 Pregunta» no te da la respuesta, pulsa «Pregúntanos» y envíanos tu duda: te responderemos."]],["1.6",["Botón «💬 Pregunta»: escribe tu duda y la app te contesta con lo que dice la guía, o con la cuantía si escribes una localidad."]],["1.5",["Asistente «¿Tengo derecho?» paso a paso en Requisitos.","Comparador de dos destinos en la Calculadora.","«¿Cuánto me queda?» y recordatorios para el calendario en Trámite.","La app recuerda tu empleo, localidad e IRPF.","Resumen de tu caso para imprimir o guardar en PDF.","Glosario, novedades y código QR en Normativa."]],["1.4",["Botón directo a la Sede Electrónica en Trámite."]],["1.3",["Preguntas frecuentes oficiales del INVIED en la pestaña Preguntas."]],["1.2",["Ajustes según las preguntas frecuentes del INVIED."]],["1.1",["Comprobador de 100 km, primer cobro, lista de documentos, compartir, buscador general y pestaña Anexos."]]];
+const NOV=[["1.8",["Nuevo botón «💬 Pregúntanos», encima del de «Pregunta»: envíanos tu duda directamente."]],["1.7",["Si el asistente «💬 Pregunta» no te da la respuesta, pulsa «Pregúntanos» y envíanos tu duda: te responderemos."]],["1.6",["Botón «💬 Pregunta»: escribe tu duda y la app te contesta con lo que dice la guía, o con la cuantía si escribes una localidad."]],["1.5",["Asistente «¿Tengo derecho?» paso a paso en Requisitos.","Comparador de dos destinos en la Calculadora.","«¿Cuánto me queda?» y recordatorios para el calendario en Trámite.","La app recuerda tu empleo, localidad e IRPF.","Resumen de tu caso para imprimir o guardar en PDF.","Glosario, novedades y código QR en Normativa."]],["1.4",["Botón directo a la Sede Electrónica en Trámite."]],["1.3",["Preguntas frecuentes oficiales del INVIED en la pestaña Preguntas."]],["1.2",["Ajustes según las preguntas frecuentes del INVIED."]],["1.1",["Comprobador de 100 km, primer cobro, lista de documentos, compartir, buscador general y pestaña Anexos."]]];
 $("novall").innerHTML=NOV.map(([v,l])=>`<details><summary>Versión ${v}</summary><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("");
 $("novc").onclick=()=>$("nov").close();
 try{const vv=localStorage.getItem("ce_ver"),usado=vv||localStorage.getItem("ce_docs")||localStorage.getItem("ce_me");if(usado&&vv!==VERSION){const n=NOV.find(x=>x[0]===VERSION);if(n&&$("nov").showModal){$("novv").textContent=VERSION;$("novl").innerHTML=n[1].map(x=>`<li>${x}</li>`).join("");$("nov").showModal()}}localStorage.setItem("ce_ver",VERSION)}catch(x){}
@@ -437,7 +437,7 @@ if(o.k==="faq"){go("faq");$("q").value="";faq();const d=[...document.querySelect
 else{go(o.tab);if(o.el.tagName==="DETAILS")o.el.open=true;o.el.scrollIntoView({block:"start"});o.el.classList.add("flash");setTimeout(()=>o.el.classList.remove("flash"),2000)}};
 </script><!-- buzón «Pregúntanos» (común a las apps de appsfas.com): envía la duda al formulario de Google «Buzón de preguntas · Apps FAS» -->
 <style>
-.bzaj-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;min-height:48px;padding:0 18px;border:0;border-radius:99px;background:#ff7a00;color:#1b1330;font:800 15px system-ui,-apple-system,Roboto,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:pointer}
+.bzaj-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(80px + env(safe-area-inset-bottom));z-index:60;min-height:48px;padding:0 18px;border:0;border-radius:99px;background:#ff7a00;color:#1b1330;font:800 15px system-ui,-apple-system,Roboto,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:pointer}
 .bzaj-ov{position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.78);display:flex;align-items:flex-end;justify-content:center;padding:12px}
 .bzaj-ov[hidden]{display:none}
 .bzaj-box{background:#1f2937;color:#fff;border:2px solid #f97316;border-radius:16px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:16px;font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;gap:10px;text-align:left}
@@ -463,7 +463,7 @@ else{go(o.tab);if(o.el.tagName==="DETAILS")o.el.open=true;o.el.scrollIntoView({b
 <script>
 /* buzón: window.abrirBuzon(texto) abre la ventana; el botón flotante se crea si BZAJ_FAB es true */
 (function(){
-  var BZAJ_APP='Compensación económica FAS', BZAJ_FAB=false;
+  var BZAJ_APP='Compensación económica FAS', BZAJ_FAB=true;
   var URL_F='https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse';
   var ov=document.createElement('div');ov.className='bzaj-ov';ov.hidden=true;
   ov.innerHTML='<form class="bzaj-box" role="dialog" aria-modal="true" aria-labelledby="bzaj-t" novalidate>'+

@@ -13,8 +13,8 @@ PWA estática en GitHub Pages: se publica sola al subir a `main`. Basada en la g
 2. Añadir la versión al principio de `const NOV=[["1.x",[...]],...]`.
 3. Probar y pedir confirmación antes de publicar.
 
-## Buzón «Pregúntanos» (04/12/2026, versión 1.7)
-Sin botón flotante (ya existe el asistente «💬 Pregunta», `#chb`): tras cada respuesta del asistente sale
+## Buzón «Pregúntanos» (04/12/2026, versión 1.7; botón aparte desde la 1.8)
+Botón flotante «💬 Pregúntanos» encima del asistente «💬 Pregunta» (`#chb`). Además, tras cada respuesta del asistente sale
 «¿No es lo que buscabas? Pregúntanos» (`.chbz`), que cierra el asistente y abre el buzón con la última pregunta (`cLastQ`).
 Bloque del buzón al final de index.html (clases `bzaj-`, `window.abrirBuzon(texto)`). Envía por fetch no-cors al formulario de Google
 común a las apps (cuenta de Gmail aparte del propietario):
