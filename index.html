@@ -47,7 +47,7 @@ footer{max-width:520px;margin:0 auto;padding:6px 16px calc(30px + env(safe-area-
 #upd{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--a);color:#fff;font-weight:800;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}#upd[hidden]{display:none}
 #upd button{background:#fff;color:#7e22ce;border:0;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:900;font-family:inherit}
 .btns{display:flex;gap:12px;margin-top:16px}.btns button{flex:1;min-height:48px;border-radius:10px;padding:12px 8px;font:inherit;font-weight:800;cursor:pointer;background:var(--in);color:var(--t);border:1px solid var(--b)}.btns button:active{background:var(--a);border-color:var(--a)}
-#gs{margin-bottom:16px}#gs input{font-size:1rem;padding:12px 14px}main.srch section{display:none!important}
+.sbr{display:flex;gap:8px;scroll-margin-top:70px}.sbr input{flex:1;min-width:0}.sgo{flex:none;min-height:48px;padding:0 16px;border:0;border-radius:10px;background:var(--a);color:#111827;font:inherit;font-weight:800;cursor:pointer}#gs{margin-bottom:16px;scroll-margin-top:70px}#gs input{font-size:1rem;padding:12px 14px}main.srch section{display:none!important}
 .hit{display:block;width:100%;text-align:left;background:var(--c);color:var(--t);border:0;border-left:5px solid var(--p);border-radius:12px;padding:12px 14px;margin-bottom:10px;font:inherit;cursor:pointer;min-height:48px}.hit b{display:block;margin:6px 0 2px}.hit mark{background:var(--a);color:#fff;border-radius:3px;padding:0 2px}
 .flash{box-shadow:0 0 0 2px var(--p)}.row b{white-space:nowrap}.title{display:block;color:var(--p);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;margin-bottom:8px}.card,details{scroll-margin-top:84px}
 dialog{background:var(--c);color:var(--t);border:0;border-left:5px solid var(--a);border-radius:14px;max-width:480px;width:calc(100% - 32px);padding:18px}dialog::backdrop{background:rgba(0,0,0,.65)}.wzq{font-size:1.05rem;font-weight:700;margin:4px 0 0}.wzs{color:var(--m);font-size:.8rem;margin:0}.qr{text-align:center}.qr img{background:#fff;border-radius:10px;padding:8px;width:200px;height:200px}#print{display:none}
@@ -72,7 +72,7 @@ dialog{background:var(--c);color:var(--t);border:0;border-left:5px solid var(--a
 <header><h1>Compensación económica FAS</h1><p>Guía INVIED · OM 51/2023 · v<span id="ver"></span></p></header>
 <nav id="nav"></nav>
 <main>
-<div id="gs"><label for="gq" style="margin-top:0">Buscar en toda la guía</label><input type="text" id="gq" placeholder="Ej.: pabellón, extranjero, padrón…" autocomplete="off"><div id="gr" role="region" aria-live="polite"></div></div>
+<div id="gs"><label for="gq" style="margin-top:0">Buscar en toda la guía</label><div class="sbr"><input type="text" id="gq" placeholder="Ej.: pabellón, extranjero, padrón…" autocomplete="off" enterkeyhint="search"><button type="button" class="sgo" id="gqgo">Buscar</button></div><div id="gr" role="region" aria-live="polite"></div></div>
 <section id="calc" class="on">
 <div class="card"><label for="emp">Tu empleo</label><select id="emp">
 <option value="0">A-1 · General de Ejército a Teniente</option>
@@ -182,7 +182,7 @@ dialog{background:var(--c);color:var(--t);border:0;border-left:5px solid var(--a
 </section>
 
 <section id="faq">
-<label for="q" style="margin-top:0">Buscar solo en preguntas</label><input type="text" id="q" placeholder="Buscar en preguntas…" style="margin-bottom:14px">
+<label for="q" style="margin-top:0">Buscar solo en preguntas</label><div class="sbr" id="qbr" style="margin-bottom:14px"><input type="text" id="q" placeholder="Buscar en preguntas…" enterkeyhint="search"><button type="button" class="sgo" id="qgo">Buscar</button></div>
 <div class="card" id="faqs"></div>
 </section>
 
@@ -347,6 +347,10 @@ if(h.id==="anx"){$("af").value=v;anx()}
 go(h.id);if(h.el.tagName==="DETAILS")h.el.open=true;
 h.el.scrollIntoView({block:"start"});h.el.classList.add("flash");setTimeout(()=>h.el.classList.remove("flash"),2000)};
 $("gq").oninput=gsearch;
+// Botón «Buscar» (o Intro): quita el teclado y deja la búsqueda a la vista
+function buscarYa(inp,el){inp.blur();setTimeout(()=>el.scrollIntoView({block:"start",behavior:"smooth"}),250)}
+$("gqgo").onclick=()=>buscarYa($("gq"),$("gs"));$("gq").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();buscarYa($("gq"),$("gs"))}};
+$("qgo").onclick=()=>buscarYa($("q"),$("qbr"));$("q").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();buscarYa($("q"),$("qbr"))}};
 // Asistente ¿Tengo derecho?
 const WZ={
 a:{q:"¿Eres militar de carrera en servicio activo o en reserva con destino?",si:"c",no:"b"},
@@ -414,14 +418,14 @@ $("prt").onclick=resumen;
 // Compartir la app
 $("shapp").onclick=async()=>{const url="https://compensacion.appsfas.com/",txt="Guía de la compensación económica FAS (INVIED): cuantía, requisitos y trámite.";try{if(navigator.share){await navigator.share({title:"Compensación económica FAS",text:txt,url});return}}catch(x){if(x.name==="AbortError")return}window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+url),"_blank","noopener")};
 // Aviso de actualización
-const VERSION='1.10';$("ver").textContent=VERSION;
+const VERSION='1.11';$("ver").textContent=VERSION;
 async function chkV(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
 if(m&&m[1]!==VERSION){$("updt").textContent='Versión '+m[1]+' disponible';$("upd").hidden=false}}catch(e){}}
 $("updb").onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkV()});['focus','pageshow'].forEach(e=>addEventListener(e,chkV));setInterval(chkV,300000);chkV();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 // Novedades
-const NOV=[["1.10",["IRPF: la compensación tributa en la renta, pero normalmente el INVIED no retiene nada. Te explicamos cómo pedir retención.","Nueva tabla de plazos y silencio administrativo en Trámite.","Más casos del Estatuto: sin condiciones psicofísicas temporalmente, recuperar el derecho tras suspensión, elecciones o excedencia, y cursos de menos de 30 días.","Los temporales deben comunicar sus ampliaciones de compromiso.","Revisión completa con la Ley 26/1999, el Estatuto del INVIED y la guía de tramitación."]],["1.9",["Nueva tarjeta «Coliving en Madrid» (OM 25/2026) en Casos especiales, con calculadora del precio según habitación, categoría y si cobras la compensación.","El botón «Pregúntanos» ya no tapa el asistente.","Si preguntas cuánto se cobra en una localidad, el asistente te da directamente la cuantía.","Revisión completa con la OM 51/2023 y la OM 25/2026."]],["1.8",["Nuevo botón «💬 Pregúntanos», encima del de «Pregunta»: envíanos tu duda directamente."]],["1.7",["Si el asistente «💬 Pregunta» no te da la respuesta, pulsa «Pregúntanos» y envíanos tu duda: te responderemos."]],["1.6",["Botón «💬 Pregunta»: escribe tu duda y la app te contesta con lo que dice la guía, o con la cuantía si escribes una localidad."]],["1.5",["Asistente «¿Tengo derecho?» paso a paso en Requisitos.","Comparador de dos destinos en la Calculadora.","«¿Cuánto me queda?» y recordatorios para el calendario en Trámite.","La app recuerda tu empleo, localidad e IRPF.","Resumen de tu caso para imprimir o guardar en PDF.","Glosario, novedades y código QR en Normativa."]],["1.4",["Botón directo a la Sede Electrónica en Trámite."]],["1.3",["Preguntas frecuentes oficiales del INVIED en la pestaña Preguntas."]],["1.2",["Ajustes según las preguntas frecuentes del INVIED."]],["1.1",["Comprobador de 100 km, primer cobro, lista de documentos, compartir, buscador general y pestaña Anexos."]]];
+const NOV=[["1.11",["Las barras de búsqueda tienen ahora un botón «Buscar»: al pulsarlo se quita el teclado y ves los resultados con claridad."]],["1.10",["IRPF: la compensación tributa en la renta, pero normalmente el INVIED no retiene nada. Te explicamos cómo pedir retención.","Nueva tabla de plazos y silencio administrativo en Trámite.","Más casos del Estatuto: sin condiciones psicofísicas temporalmente, recuperar el derecho tras suspensión, elecciones o excedencia, y cursos de menos de 30 días.","Los temporales deben comunicar sus ampliaciones de compromiso.","Revisión completa con la Ley 26/1999, el Estatuto del INVIED y la guía de tramitación."]],["1.9",["Nueva tarjeta «Coliving en Madrid» (OM 25/2026) en Casos especiales, con calculadora del precio según habitación, categoría y si cobras la compensación.","El botón «Pregúntanos» ya no tapa el asistente.","Si preguntas cuánto se cobra en una localidad, el asistente te da directamente la cuantía.","Revisión completa con la OM 51/2023 y la OM 25/2026."]],["1.8",["Nuevo botón «💬 Pregúntanos», encima del de «Pregunta»: envíanos tu duda directamente."]],["1.7",["Si el asistente «💬 Pregunta» no te da la respuesta, pulsa «Pregúntanos» y envíanos tu duda: te responderemos."]],["1.6",["Botón «💬 Pregunta»: escribe tu duda y la app te contesta con lo que dice la guía, o con la cuantía si escribes una localidad."]],["1.5",["Asistente «¿Tengo derecho?» paso a paso en Requisitos.","Comparador de dos destinos en la Calculadora.","«¿Cuánto me queda?» y recordatorios para el calendario en Trámite.","La app recuerda tu empleo, localidad e IRPF.","Resumen de tu caso para imprimir o guardar en PDF.","Glosario, novedades y código QR en Normativa."]],["1.4",["Botón directo a la Sede Electrónica en Trámite."]],["1.3",["Preguntas frecuentes oficiales del INVIED en la pestaña Preguntas."]],["1.2",["Ajustes según las preguntas frecuentes del INVIED."]],["1.1",["Comprobador de 100 km, primer cobro, lista de documentos, compartir, buscador general y pestaña Anexos."]]];
 $("novall").innerHTML=NOV.map(([v,l])=>`<details><summary>Versión ${v}</summary><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("");
 $("novc").onclick=()=>$("nov").close();
 try{const vv=localStorage.getItem("ce_ver"),usado=vv||localStorage.getItem("ce_docs")||localStorage.getItem("ce_me");if(usado&&vv!==VERSION){const n=NOV.find(x=>x[0]===VERSION);if(n&&$("nov").showModal){$("novv").textContent=VERSION;$("novl").innerHTML=n[1].map(x=>`<li>${x}</li>`).join("");$("nov").showModal()}}localStorage.setItem("ce_ver",VERSION)}catch(x){}
