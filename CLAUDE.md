@@ -20,3 +20,10 @@ Bloque del buzón al final de index.html (clases `bzaj-`, `window.abrirBuzon(tex
 común a las apps (cuenta de Gmail aparte del propietario):
 `https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse`
 con `entry.372053091` = «Compensación económica FAS», `entry.2126165734` = pregunta, `entry.192458388` = correo opcional.
+
+## Asistente «💬 Pregunta» (búsqueda local, sin IA; revisado en la versión 1.22, 07/12/2026)
+- Busca en las preguntas frecuentes (`FI`, `FO`) y en las tarjetas de las pestañas req, tra, pad, esp y del glosario (nor). Función `cAnswer(q)`.
+- `const CINT=[[/expresión/,"Título exacto"],...]`, justo antes de `cAnswer`, es una lista de expresiones típicas («cuánto cobra», «cómo se pide», «IBAN», «comisión de servicio»…). Se comprueban en orden y la primera que encaja pone esa respuesta arriba. El título tiene que coincidir exactamente con el de la pregunta frecuente o tarjeta. Las preguntas «¿Qué es…?» van directas al glosario, y las que nombran localidades no usan `CINT`.
+- `SYN` (sinónimos) y `STOP` (palabras ignoradas) afinan la búsqueda general. Tocarlos puede cambiar muchas respuestas a la vez: mejor añadir una regla en `CINT`.
+- Para corregir una respuesta: probar antes y después con una batería de preguntas (en la 1.22 se usaron 145) y comprobar que no empeora ninguna.
+- Sin fuente fiable (no añadido): ascenso, reserva o retiro de quien ya cobra, indemnización por traslado o dietas, residencia logística, renuncia, matrimonio o divorcio.
