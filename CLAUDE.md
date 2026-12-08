@@ -22,6 +22,9 @@ común a las apps (cuenta de Gmail aparte del propietario):
 con `entry.372053091` = «Compensación económica FAS», `entry.2126165734` = pregunta, `entry.192458388` = correo opcional.
 Cola de reenvío (versión 1.24): si no hay conexión o falla el envío, la pregunta se guarda en `localStorage` (`bzajCola`, máximo 20) y se envía sola al volver la conexión.
 
+## Autocompletado de localidades (versión 1.26)
+Los campos `o`, `d`, `c1` y `c2` (origen, destino y comparador) tienen una lista propia (`.sug`, bloque tras `$("o").oninput=ck`) que ignora tildes y pone primero las localidades que empiezan por lo escrito; se maneja con teclado (flechas, Intro, Esc) y con un toque. Ya no usan el `<datalist id="dl">` del navegador (se les quitó `list="dl"`). El campo `loc` de la calculadora conserva su lista aparte.
+
 ## Asistente «💬 Pregunta» (búsqueda local, sin IA; revisado en la versión 1.22, 07/12/2026)
 - Busca en las preguntas frecuentes (`FI`, `FO`) y en las tarjetas de las pestañas req, tra, pad, esp y del glosario (nor). Función `cAnswer(q)`.
 - `const CINT=[[/expresión/,"Título exacto"],...]`, justo antes de `cAnswer`, es una lista de expresiones típicas («cuánto cobra», «cómo se pide», «IBAN», «comisión de servicio»…). Se comprueban en orden y la primera que encaja pone esa respuesta arriba. El título tiene que coincidir exactamente con el de la pregunta frecuente o tarjeta. Las preguntas «¿Qué es…?» van directas al glosario, y las que nombran localidades no usan `CINT`.
