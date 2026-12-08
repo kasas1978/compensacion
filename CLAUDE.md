@@ -35,3 +35,6 @@ Texto oscuro (`#1b1330`) sobre naranja y sobre el morado del índice; el rojo de
 - `SYN` (sinónimos) y `STOP` (palabras ignoradas) afinan la búsqueda general. Tocarlos puede cambiar muchas respuestas a la vez: mejor añadir una regla en `CINT`.
 - Para corregir una respuesta: probar antes y después con una batería de preguntas (en la 1.22 se usaron 145) y comprobar que no empeora ninguna.
 - Sin fuente fiable (no añadido): ascenso, reserva o retiro de quien ya cobra, indemnización por traslado o dietas, residencia logística, renuncia, matrimonio o divorcio.
+
+## Estilo de respuesta
+- No narres lo que vas haciendo durante la tarea: da solo el resultado final.
