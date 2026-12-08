@@ -1,4 +1,4 @@
-const C='compensacion-v32',F=['./','index.html','manifest.json','favicon.png','lib/minisearch.min.js','lib/notyf/notyf.min.js','lib/notyf/notyf.min.css'];
+const C='compensacion-v33',F=['./','index.html','manifest.json','favicon.png','lib/minisearch.min.js','lib/notyf/notyf.min.js','lib/notyf/notyf.min.css'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
