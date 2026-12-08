@@ -424,14 +424,14 @@ $("prt").onclick=resumen;
 // Compartir la app
 $("shapp").onclick=async()=>{const url="https://compensacion.appsfas.com/",txt="Guía de la compensación económica FAS (INVIED): cuantía, requisitos y trámite.";try{if(navigator.share){await navigator.share({title:"Compensación económica FAS",text:txt,url});return}}catch(x){if(x.name==="AbortError")return}window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+url),"_blank","noopener")};
 // Aviso de actualización
-const VERSION='1.23';$("ver").textContent=VERSION;
+const VERSION='1.24';$("ver").textContent=VERSION;
 async function chkV(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
 if(m&&m[1]!==VERSION){$("updt").textContent='Versión '+m[1]+' disponible';$("upd").hidden=false}}catch(e){}}
 $("updb").onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkV()});['focus','pageshow'].forEach(e=>addEventListener(e,chkV));setInterval(chkV,300000);chkV();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 // Novedades
-const NOV=[["1.23",["Nueva pregunta frecuente «¿Cómo contacto con el INVIED?», con su teléfono gratuito, correo y dirección. El asistente «Pregunta» también la da."]],["1.22",["El asistente «Pregunta» entiende mejor las preguntas más habituales: cuánto se cobra, cómo y desde cuándo se pide, distancias, IBAN, cursos, comisiones de servicio, empleos, atrasos, empadronamiento y más."]],["1.21",["El ejemplo de solicitud tardía sale también en el resumen para imprimir, en el apartado «Fechas».","El asistente «Pregunta» responde mejor si no apareces en las listas, si te la deniegan o excluyen, si te piden justificar la residencia o si te dan pabellón de cargo."]],["1.20",["El ejemplo de solicitud tardía sale también en el resultado del asistente paso a paso para quien va a ocupar vivienda militar o pabellón de cargo."]],["1.19",["Ejemplo de solicitud tardía también al final del asistente «¿Tengo derecho? Paso a paso»."]],["1.18",["El asistente «Pregunta» responde mejor a las dudas sobre plazos: cuánto tarda el INVIED en contestar, recursos y prescripción."]],["1.17",["El asistente «Pregunta» responde con el ejemplo de solicitud tardía cuando preguntas por el plazo para pedirla o si pierdes meses por pedirla tarde."]],["1.16",["Ejemplo de solicitud tardía también en la calculadora «¿Desde cuándo cobro?»."]],["1.15",["Ejemplo en «¿Pierdo meses si la pido tarde?»: qué pasa si pides la compensación unos meses después de publicarse el destino."]],["1.14",["Contador de visitas anónimo (sin cookies ni datos personales) para saber cuánta gente usa la app."]],["1.13",["El botón «📑 Índice de contenidos» es ahora más grande y de color, para verlo a la primera."]],["1.12",["Nuevo «📑 Índice de contenidos» bajo el buscador: pulsa un tema y te lleva directo a ese apartado."]],["1.11",["Las barras de búsqueda tienen ahora un botón «Buscar»: al pulsarlo se quita el teclado y ves los resultados con claridad."]],["1.10",["IRPF: la compensación tributa en la renta, pero normalmente el INVIED no retiene nada. Te explicamos cómo pedir retención.","Nueva tabla de plazos y silencio administrativo en Trámite.","Más casos del Estatuto: sin condiciones psicofísicas temporalmente, recuperar el derecho tras suspensión, elecciones o excedencia, y cursos de menos de 30 días.","Los temporales deben comunicar sus ampliaciones de compromiso.","Revisión completa con la Ley 26/1999, el Estatuto del INVIED y la guía de tramitación."]],["1.9",["Nueva tarjeta «Coliving en Madrid» (OM 25/2026) en Casos especiales, con calculadora del precio según habitación, categoría y si cobras la compensación.","El botón «Pregúntanos» ya no tapa el asistente.","Si preguntas cuánto se cobra en una localidad, el asistente te da directamente la cuantía.","Revisión completa con la OM 51/2023 y la OM 25/2026."]],["1.8",["Nuevo botón «💬 Pregúntanos», encima del de «Pregunta»: envíanos tu duda directamente."]],["1.7",["Si el asistente «💬 Pregunta» no te da la respuesta, pulsa «Pregúntanos» y envíanos tu duda: te responderemos."]],["1.6",["Botón «💬 Pregunta»: escribe tu duda y la app te contesta con lo que dice la guía, o con la cuantía si escribes una localidad."]],["1.5",["Asistente «¿Tengo derecho?» paso a paso en Requisitos.","Comparador de dos destinos en la Calculadora.","«¿Cuánto me queda?» y recordatorios para el calendario en Trámite.","La app recuerda tu empleo, localidad e IRPF.","Resumen de tu caso para imprimir o guardar en PDF.","Glosario, novedades y código QR en Normativa."]],["1.4",["Botón directo a la Sede Electrónica en Trámite."]],["1.3",["Preguntas frecuentes oficiales del INVIED en la pestaña Preguntas."]],["1.2",["Ajustes según las preguntas frecuentes del INVIED."]],["1.1",["Comprobador de 100 km, primer cobro, lista de documentos, compartir, buscador general y pestaña Anexos."]]];
+const NOV=[["1.24",["«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión."]],["1.23",["Nueva pregunta frecuente «¿Cómo contacto con el INVIED?», con su teléfono gratuito, correo y dirección. El asistente «Pregunta» también la da."]],["1.22",["El asistente «Pregunta» entiende mejor las preguntas más habituales: cuánto se cobra, cómo y desde cuándo se pide, distancias, IBAN, cursos, comisiones de servicio, empleos, atrasos, empadronamiento y más."]],["1.21",["El ejemplo de solicitud tardía sale también en el resumen para imprimir, en el apartado «Fechas».","El asistente «Pregunta» responde mejor si no apareces en las listas, si te la deniegan o excluyen, si te piden justificar la residencia o si te dan pabellón de cargo."]],["1.20",["El ejemplo de solicitud tardía sale también en el resultado del asistente paso a paso para quien va a ocupar vivienda militar o pabellón de cargo."]],["1.19",["Ejemplo de solicitud tardía también al final del asistente «¿Tengo derecho? Paso a paso»."]],["1.18",["El asistente «Pregunta» responde mejor a las dudas sobre plazos: cuánto tarda el INVIED en contestar, recursos y prescripción."]],["1.17",["El asistente «Pregunta» responde con el ejemplo de solicitud tardía cuando preguntas por el plazo para pedirla o si pierdes meses por pedirla tarde."]],["1.16",["Ejemplo de solicitud tardía también en la calculadora «¿Desde cuándo cobro?»."]],["1.15",["Ejemplo en «¿Pierdo meses si la pido tarde?»: qué pasa si pides la compensación unos meses después de publicarse el destino."]],["1.14",["Contador de visitas anónimo (sin cookies ni datos personales) para saber cuánta gente usa la app."]],["1.13",["El botón «📑 Índice de contenidos» es ahora más grande y de color, para verlo a la primera."]],["1.12",["Nuevo «📑 Índice de contenidos» bajo el buscador: pulsa un tema y te lleva directo a ese apartado."]],["1.11",["Las barras de búsqueda tienen ahora un botón «Buscar»: al pulsarlo se quita el teclado y ves los resultados con claridad."]],["1.10",["IRPF: la compensación tributa en la renta, pero normalmente el INVIED no retiene nada. Te explicamos cómo pedir retención.","Nueva tabla de plazos y silencio administrativo en Trámite.","Más casos del Estatuto: sin condiciones psicofísicas temporalmente, recuperar el derecho tras suspensión, elecciones o excedencia, y cursos de menos de 30 días.","Los temporales deben comunicar sus ampliaciones de compromiso.","Revisión completa con la Ley 26/1999, el Estatuto del INVIED y la guía de tramitación."]],["1.9",["Nueva tarjeta «Coliving en Madrid» (OM 25/2026) en Casos especiales, con calculadora del precio según habitación, categoría y si cobras la compensación.","El botón «Pregúntanos» ya no tapa el asistente.","Si preguntas cuánto se cobra en una localidad, el asistente te da directamente la cuantía.","Revisión completa con la OM 51/2023 y la OM 25/2026."]],["1.8",["Nuevo botón «💬 Pregúntanos», encima del de «Pregunta»: envíanos tu duda directamente."]],["1.7",["Si el asistente «💬 Pregunta» no te da la respuesta, pulsa «Pregúntanos» y envíanos tu duda: te responderemos."]],["1.6",["Botón «💬 Pregunta»: escribe tu duda y la app te contesta con lo que dice la guía, o con la cuantía si escribes una localidad."]],["1.5",["Asistente «¿Tengo derecho?» paso a paso en Requisitos.","Comparador de dos destinos en la Calculadora.","«¿Cuánto me queda?» y recordatorios para el calendario en Trámite.","La app recuerda tu empleo, localidad e IRPF.","Resumen de tu caso para imprimir o guardar en PDF.","Glosario, novedades y código QR en Normativa."]],["1.4",["Botón directo a la Sede Electrónica en Trámite."]],["1.3",["Preguntas frecuentes oficiales del INVIED en la pestaña Preguntas."]],["1.2",["Ajustes según las preguntas frecuentes del INVIED."]],["1.1",["Comprobador de 100 km, primer cobro, lista de documentos, compartir, buscador general y pestaña Anexos."]]];
 $("novall").innerHTML=NOV.map(([v,l])=>`<details><summary>Versión ${v}</summary><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("");
 $("novc").onclick=()=>$("nov").close();
 try{const vv=localStorage.getItem("ce_ver"),usado=vv||localStorage.getItem("ce_docs")||localStorage.getItem("ce_me");if(usado&&vv!==VERSION){const n=NOV.find(x=>x[0]===VERSION);if(n&&$("nov").showModal){$("novv").textContent=VERSION;$("novl").innerHTML=n[1].map(x=>`<li>${x}</li>`).join("");$("nov").showModal()}}localStorage.setItem("ce_ver",VERSION)}catch(x){}
@@ -551,9 +551,27 @@ body.chop .bzaj-fab{display:none}
     '<label class="bzaj-l">Tu pregunta<textarea id="bzaj-q" maxlength="1500" required placeholder="Escribe tu duda con tus palabras"></textarea></label>'+
     '<label class="bzaj-l">Correo para contestarte (opcional)<input id="bzaj-m" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tucorreo@ejemplo.com"></label>'+
     '<label class="bzaj-ck"><input type="checkbox" id="bzaj-ok"><span>He leído el aviso de abajo.</span></label>'+
-    '<p class="bzaj-note">No pongas datos personales en la pregunta (DNI, salud, unidad…). Si dejas tu correo, solo se usará para contestarte y se borrará después. Tu pregunta se envía a un formulario de Google de los responsables de la app. Es una app informativa y no oficial.</p>'+
+    '<p class="bzaj-note">No pongas datos personales en la pregunta (DNI, salud, unidad…). Si dejas tu correo, solo se usará para contestarte y se borrará después. Tu pregunta se envía a un formulario de Google de los responsables de la app; si no hay cobertura, se guarda en tu móvil hasta poder enviarla. Es una app informativa y no oficial.</p>'+
     '<button type="submit" class="bzaj-send">Enviar pregunta</button><p class="bzaj-msg" role="status" aria-live="polite"></p></form>';
   function q(s){return ov.querySelector(s);}
+  /* cola de reenvío: las preguntas que no salen (sin conexión) se guardan en el móvil y se envían solas al volver la cobertura */
+  var KCOLA='bzajCola',enVuelo=false;
+  function leerCola(){try{var x=JSON.parse(localStorage.getItem(KCOLA)||'[]');return Array.isArray(x)?x:[];}catch(e){return [];}}
+  function escribirCola(x){try{if(x.length){localStorage.setItem(KCOLA,JSON.stringify(x));}else{localStorage.removeItem(KCOLA);}return true;}catch(e){return false;}}
+  function encolar(it){var c=leerCola();if(c.length>=20){c.shift();}c.push({t:it.t,m:it.m,f:Date.now()});return escribirCola(c);}
+  function enviar(it){
+    var body=new URLSearchParams();body.append('entry.372053091',BZAJ_APP);body.append('entry.2126165734',it.t);body.append('entry.192458388',it.m||'');
+    return fetch(URL_F,{method:'POST',mode:'no-cors',body:body});
+  }
+  function vaciar(){
+    if(enVuelo||!navigator.onLine){return;}
+    var c=leerCola();if(!c.length){return;}
+    enVuelo=true;
+    (function sig(){
+      var c=leerCola();if(!c.length){enVuelo=false;return;}
+      enviar(c[0]).then(function(){var r=leerCola();r.shift();escribirCola(r);sig();},function(){enVuelo=false;});
+    })();
+  }
   function cerrar(){ov.hidden=true;document.body.style.overflow='';}
   window.abrirBuzon=function(t){ov.hidden=false;document.body.style.overflow='hidden';var a=q('#bzaj-q');if(t&&!a.value.trim()){a.value=t;}q('.bzaj-msg').textContent='';q('.bzaj-msg').className='bzaj-msg';setTimeout(function(){a.focus();},50);};
   function init(){
@@ -569,14 +587,21 @@ body.chop .bzaj-fab{display:none}
       if(t.length<5){err('Escribe tu pregunta.');return;}
       if(m&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){err('Revisa el correo o déjalo vacío.');return;}
       if(!q('#bzaj-ok').checked){err('Marca la casilla del aviso para enviar.');return;}
-      if(!navigator.onLine){err('No tienes conexión. Tu pregunta sigue escrita: envíala cuando tengas cobertura.');return;}
-      var body=new URLSearchParams();body.append('entry.372053091',BZAJ_APP);body.append('entry.2126165734',t);body.append('entry.192458388',m);
+      function limpiar(){q('#bzaj-q').value='';q('#bzaj-m').value='';q('#bzaj-ok').checked=false;}
+      function guardar(){
+        if(!encolar({t:t,m:m})){err('No se ha podido guardar en el móvil. Tu pregunta sigue escrita: inténtalo de nuevo en un rato.');return;}
+        msg.className='bzaj-msg ok';msg.textContent='Sin conexión: tu pregunta queda guardada en este móvil y se enviará sola cuando vuelva la cobertura.';limpiar();
+      }
+      if(!navigator.onLine){guardar();return;}
       btn.disabled=true;msg.className='bzaj-msg';msg.textContent='Enviando…';
-      fetch(URL_F,{method:'POST',mode:'no-cors',body:body}).then(function(){
+      enviar({t:t,m:m}).then(function(){
         msg.className='bzaj-msg ok';msg.textContent='Recibido, gracias. '+(m?'Te contestaremos a tu correo.':'Si se repite, añadiremos la respuesta a la app.');
-        q('#bzaj-q').value='';q('#bzaj-m').value='';q('#bzaj-ok').checked=false;
-      },function(){err('No se ha podido enviar. Tu pregunta sigue escrita: inténtalo de nuevo en un rato.');}).then(function(){btn.disabled=false;});
+        limpiar();vaciar();
+      },guardar).then(function(){btn.disabled=false;});
     });
+    vaciar();
+    window.addEventListener('online',vaciar);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden){vaciar();}});
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();
