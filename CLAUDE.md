@@ -19,8 +19,8 @@ Botón flotante «💬 Pregúntanos» encima del asistente «💬 Pregunta» (`#
 Bloque del buzón al final de index.html (clases `bzaj-`, `window.abrirBuzon(texto)`). Envía por fetch no-cors al formulario de Google
 común a las apps (cuenta de Gmail aparte del propietario):
 `https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse`
-Cola de reenvío (versión 1.24): si no hay conexión o falla el envío, la pregunta se guarda en `localStorage` (`bzajCola`, máximo 20) y se envía sola al volver la conexión.
 con `entry.372053091` = «Compensación económica FAS», `entry.2126165734` = pregunta, `entry.192458388` = correo opcional.
+Cola de reenvío (versión 1.24): si no hay conexión o falla el envío, la pregunta se guarda en `localStorage` (`bzajCola`, máximo 20) y se envía sola al volver la conexión.
 
 ## Asistente «💬 Pregunta» (búsqueda local, sin IA; revisado en la versión 1.22, 07/12/2026)
 - Busca en las preguntas frecuentes (`FI`, `FO`) y en las tarjetas de las pestañas req, tra, pad, esp y del glosario (nor). Función `cAnswer(q)`.
