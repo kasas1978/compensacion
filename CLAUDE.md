@@ -38,3 +38,6 @@ Texto oscuro (`#1b1330`) sobre naranja y sobre el morado del índice; el rojo de
 
 ## Contador GoatCounter (1.29)
 `kasas1978.goatcounter.com`: visitas `/compensacion` y evento `instalacion-compensacion` (una vez, `localStorage` `gcInstalada`). No cuenta los dispositivos con `noContar`.
+
+## Contadores visibles (1.30)
+Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalaciones» leyendo `kasas1978.goatcounter.com/counter/<ruta>.json` (visitas = la ruta de la app; instalaciones = el evento `instalacion-<app>`). Necesita activar en GoatCounter > Settings «Allow adding visitor counts on your website». Los últimos números se guardan en `localStorage` (`gcVisitas`, `gcInst`) y no se muestra nada si falla. Leer el contador no suma visitas, así que la exclusión `noContar` no cambia.
