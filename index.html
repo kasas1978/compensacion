@@ -241,6 +241,10 @@ const L=[
 const LOC=[];L.forEach((s,g)=>s.split(",").forEach(n=>LOC.push({n,g})));
 LOC.push({n:"Inca",g:0,x:"Palma de Mallorca, Pollença o Soller"},{n:"Formentera",g:0,x:"Eivissa (Ibiza) o Sant Antoni de Portmany"});
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const tkn=s=>norm(s).split(/\s+/).filter(Boolean),todas=(t,k)=>k.every(w=>t.includes(w));
+function buscar(L,f,q){const tk=tkn(q);if(!tk.length)return L;const r=L.filter(x=>todas(norm(f(x)),tk));if(r.length||!window.MiniSearch)return r;
+const ix=new MiniSearch({fields:["t"],processTerm:s=>norm(s)||null});ix.addAll(L.map((x,i)=>({id:i,t:f(x)})));
+const ok=new Set(ix.search(q,{prefix:true,fuzzy:s=>s.length>=5?0.2:false,combineWith:"AND"}).map(h=>h.id));return L.filter((x,i)=>ok.has(i))}
 const $=id=>document.getElementById(id);const eur=v=>v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €";
 let sel=null;const irpfV=()=>Math.min(100,Math.max(0,+$("irpf").value||0));
 function render(){const e=+$("emp").value;
@@ -257,7 +261,7 @@ try{if(navigator.share){await navigator.share({title:"Compensación económica F
 window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+url),"_blank","noopener")}
 $("res").onclick=e=>{if(e.target.id==="shr")share()};
 $("loc").addEventListener("input",()=>{const v=norm($("loc").value.trim());const s=$("sug");if(!v){s.hidden=true;return}
-const r=LOC.filter(x=>norm(x.n).includes(v)).slice(0,30);
+const r=buscar(LOC,x=>x.n,v).slice(0,30);
 s.innerHTML=r.length?"":'<div class="m">No listada: se aplica la localidad listada más próxima (Anexo I).</div>';
 r.forEach(x=>{const d=document.createElement("div");d.textContent=`${x.n} (grupo ${x.g})`;d.onclick=()=>{sel=x;$("loc").value=x.n;s.hidden=true;render()};s.appendChild(d)});s.hidden=false});
 $("emp").onchange=render;$("irpf").oninput=render;
@@ -278,7 +282,7 @@ $("o").oninput=ck;$("d").oninput=ck;ck();
 // Autocompletado de localidades en origen, destino y comparador (sin tildes; primero las que empiezan por lo escrito)
 (function(){const NL=[...new Map(LOC.map(x=>[x.n,{n:x.n,k:norm(x.n)}])).values()];
 const srt=(a,b)=>a.n.localeCompare(b.n,"es");
-function find(v){const q=norm(v.trim());if(!q)return[];const a=[],b=[],c=[];NL.forEach(x=>{if(x.k.startsWith(q))a.push(x);else if(x.k.includes(" "+q))b.push(x);else if(x.k.includes(q))c.push(x)});return[...a.sort(srt),...b.sort(srt),...c.sort(srt)].slice(0,30)}
+function find(v){const q=norm(v.trim());if(!q)return[];const a=[],b=[],c=[];NL.forEach(x=>{if(x.k.startsWith(q))a.push(x);else if(x.k.includes(" "+q))b.push(x);else if(x.k.includes(q))c.push(x)});const r=[...a.sort(srt),...b.sort(srt),...c.sort(srt)].slice(0,30);return r.length?r:buscar(NL,x=>x.n,q).sort(srt).slice(0,30)}
 ["o","d","c1","c2"].forEach(id=>{const inp=$(id),box=document.createElement("div");box.className="sug";box.id=id+"-sug";box.setAttribute("role","listbox");box.hidden=true;inp.insertAdjacentElement("afterend",box);
 inp.removeAttribute("list");inp.autocomplete="off";inp.setAttribute("role","combobox");inp.setAttribute("aria-autocomplete","list");inp.setAttribute("aria-expanded","false");inp.setAttribute("aria-controls",box.id);
 let cur=-1,items=[],skip=false;
@@ -297,6 +301,7 @@ $("chks").onchange=()=>{const n=[...document.querySelectorAll("#chks input")].fi
 $("verd").innerHTML=n==C.length?'<span class="ok">✔ Cumples los requisitos básicos. Solicítala en la Sede Electrónica.</span>':`<span class="${n?'no':'m'}">Cumples ${n} de ${C.length}. Revisa los que faltan.</span>`};
 // FAQ
 const FI=[["Acabo de cumplir 3 años de servicio con relación temporal. ¿Tengo derecho?","No por sí solo. Ese destino será tu «primer destino» cuando así se publique en el BOD (art. 59.6 del Estatuto): la resolución debe indicar el destino, la fecha y la localidad en que cumpliste los 3 años. Sin esa publicación no hay primer destino a estos efectos. Después necesitas un cambio de destino respecto a ese primer destino, con cambio de localidad o área y de residencia habitual. Si falta cualquiera de estos requisitos, no hay derecho."],
+["Salí del ejército y volví a entrar. ¿Cuenta mi etapa anterior y cuál es mi primer destino?","El art. 59.5 dice que, en el militar temporal, el primer destino es el que tenía asignado al cumplir 3 años de tiempo de servicios. Y el art. 60.1 exige un cambio de destino, con cambio de localidad o área y de residencia, respecto al primer o anterior destino. Los artículos no dicen expresamente si se suman etapas separadas por una baja. En una resolución de denegación conocida se daban por cumplidos los 3 años con muy poco tiempo en la nueva etapa, lo que sugiere que el INVIED suma las dos (es una deducción, no está confirmado). Si al sumar, los 3 años se completan ya en tu destino actual, ese es tu primer destino: no hay cambio de destino respecto a él y no corresponde la compensación hasta que te destinen a otra localidad o área y cambies de residencia. Para comprobarlo, suma tus tiempos de servicio y mira dónde estabas el día en que llegas a 3 años. No es un problema de distancia ni de empadronamiento. Si dudas, pregunta al INVIED por la Sede. Contra una denegación, el recurso de reposición tiene 1 mes y el contencioso-administrativo 2 meses desde la notificación."],
 ["¿Quién puede solicitarla?","El militar de carrera en servicio activo o en reserva con destino que cambie de destino con cambio de localidad o área y de residencia habitual respecto del primer destino o del anterior. También el militar de complemento y el de tropa y marinería con relación temporal, en servicio activo y con 3 años de servicios, en esas mismas circunstancias. En todos los casos, sin estar en ninguna incompatibilidad del art. 12 de la Ley 26/1999 ni de los arts. 64, 65 y 66 del Estatuto del INVIED."],
 ["¿Qué es la «residencia de origen»?","La localidad donde tenías tu residencia habitual justo antes de la nueva residencia por la que pides la compensación. En la solicitud se indican las dos. Si la anterior estaba en el extranjero, aportas la baja consular."],
 ["¿Qué deben tener en cuenta los alumnos de cursos?","El nombramiento como alumno o concurrente de un curso de enseñanza militar cuenta como destino si cesas en el de origen o no lo tenías. La localidad de destino es aquella donde haces el curso, con independencia del destino asignado por el art. 25.7 del Reglamento de destinos (art. 59 del Estatuto). Es imprescindible que la resolución del curso en el BOD indique, para cada fase, la localidad y las fechas de inicio y fin.<br><br>Si además cobras indemnización por residencia eventual en esa localidad y la solicitas por ella, se aprueba si cumples el resto de requisitos, pero queda en suspenso hasta que termine el curso o la fase (art. 61.7). Se reactiva si obtienes destino en esa misma localidad o quedas disponible pendiente de asignación de destino. Si no la solicitas, en esos casos no tendrás derecho después."],
@@ -327,18 +332,18 @@ const FO=[["¿Es obligatorio empadronarse?","La OM 51/2023 no lo exige como requ
 ["¿Puedo vivir en el coliving de Madrid y cobrar la compensación?","Sí, son compatibles, pero quien cobra la compensación paga un 50 % más por el coliving, y después se aplica la reducción por categoría (10 % suboficiales, 15 % tropa y marinería). Por ejemplo, una habitación individual de 415 € sale a 622,50 € para oficiales, 560,25 € para suboficiales y 529,13 € para tropa y marinería, sin IVA (OM 25/2026, DA única). Al dejar de cobrar la compensación, el recargo se quita solo. Lo que sí es incompatible es usar a la vez vivienda militar o pabellón de cargo en la zona."],
 ["Vuelvo de reserva, excedencia o suspensión","Por regla general, solo hay derecho si el nuevo destino está en una localidad distinta de la del último destino en activo o reserva (Estatuto, art. 60.6). Lo mismo si vienes de servicios especiales, salvo que estuvieras en ellos autorizado por el Ministro de Defensa para programas de interés para la defensa en organismos o empresas ajenos al Ministerio: entonces puedes cobrarla si la localidad o área donde estabas es distinta de la del destino asignado. Pero recuperas el derecho si la suspensión de empleo se revoca o la de funciones termina sin responsabilidad, si la sanción no te quita el destino (al volver a él), si estuviste en servicios especiales por elecciones y vuelves antes de 6 meses, o si vuelves de excedencia voluntaria del art. 110.5 de la Ley 39/2007 a la misma localidad o área. Consulta tu caso con el INVIED."],
 ["¿Cómo contacto con el INVIED?","Teléfono gratuito de información: 900 210 425 (de lunes a viernes, de 9:00 a 14:00). Correo: inviedbuzon@oc.mde.es. Dirección: C/ Isaac Peral 20-32, 28015 Madrid. Para la compensación, las solicitudes, cambios de datos y recursos se hacen por la Sede Electrónica, no por correo ni en papel."]];
-function faq(){const v=norm($("q").value),f=a=>a.filter(x=>norm(x[0]+x[1]).includes(v)).map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join(""),a=f(FI),b=f(FO);
+function faq(){const R=buscar(FI.concat(FO),x=>x[0]+" "+x[1],$("q").value),f=a=>a.filter(x=>R.includes(x)).map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join(""),a=f(FI),b=f(FO);
 $("faqs").innerHTML=(a?`<span class="title">Preguntas frecuentes del INVIED</span><p class="m" style="margin-top:0">Resumen de las preguntas frecuentes oficiales. Texto completo en la <a href="https://www.defensa.gob.es/invied/04-prestaciones/compensacion-economica/compensacion-preguntas.html" target="_blank" rel="noopener">web del INVIED</a>.</p>${a}`:"")+(b?`<span class="title" style="margin-top:22px">Otras preguntas</span>${b}`:"")||'<p class="m">Sin resultados.</p>'}
 $("q").oninput=faq;faq();
 // Nav
 const T=[["calc","Calculadora"],["req","Requisitos"],["tra","Trámite"],["pad","Empadronamiento"],["esp","Casos especiales"],["faq","Preguntas"],["anx","Anexos"],["nor","Normativa"]];
 $("nav").innerHTML=T.map(t=>`<button type="button" data-t="${t[0]}">${t[1]}</button>`).join("");
 function go(t){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));window.scrollTo(0,0)}
-$("nav").onclick=e=>{if(e.target.dataset.t){if($("gq").value){$("gq").value="";gsearch()}go(e.target.dataset.t)}};go("calc");render();
+$("nav").onclick=e=>{if(e.target.dataset.t){if($("gq").value){$("gq").value="";gsearch()}{const t=e.target.dataset.t;if(location.hash.slice(1)!=t)location.hash=t;else go(t)}}};go("calc");render();
 // Compartir pestaña (1.34): botón al final de cada pestaña y enlace directo #pestaña
 T.forEach(([id,n])=>{const sc=$(id);if(!sc)return;const d=document.createElement("div");d.className="btns";d.style.marginTop="14px";
 d.innerHTML=`<button type="button" data-share data-title="Compensación económica FAS · ${n}" data-text="Compensación económica FAS: ${n}" data-url="https://compensacion.appsfas.com/#${id}">🔗 Compartir esta página</button>`;sc.appendChild(d)});
-function hashGo(){const h=location.hash.slice(1);if(T.some(t=>t[0]==h))go(h)}
+function hashGo(){const h=location.hash.slice(1);if(T.some(t=>t[0]==h))go(h);else if(!h)go("calc")}
 hashGo();addEventListener("hashchange",hashGo);
 // Índice
 $("idxl").innerHTML=T.map(([id,n])=>{const cs=[...document.querySelectorAll("#"+id+" .card>b:first-child")].filter(b=>b.textContent.trim());return cs.length?`<h4>${n}</h4>`+cs.map((b,i)=>{b.parentNode.id="ix-"+id+i;b.parentNode.style.scrollMarginTop="70px";return`<a href="#" data-s="${id}" data-c="ix-${id}${i}">${b.textContent.trim()}</a>`}).join(""):""}).join("");
@@ -364,19 +369,19 @@ let dk=[];try{dk=JSON.parse(localStorage.getItem("ce_docs")||"[]")}catch(e){}
 $("docs").innerHTML=DOC.map((t,i)=>`<label class="chk"><input type="checkbox" data-i="${i}"${dk.includes(i)?" checked":""}><span>${t}</span></label>`).join("");
 $("docs").onchange=()=>{dk=[...document.querySelectorAll("#docs input:checked")].map(x=>+x.dataset.i);try{localStorage.setItem("ce_docs",JSON.stringify(dk))}catch(e){}};
 // Anexos
-function anx(){const f=norm($("af").value.trim());
-$("a1").innerHTML=L.map((s,g)=>{const ls=s.split(","),v=f?ls.filter(n=>norm(n).includes(f)):ls;if(!v.length)return"";return`<details${f?" open":""}><summary>Grupo ${g} · ${ls.length} localidades</summary><p>${v.join(", ")}</p></details>`}).join("")||'<p class="m">Ninguna localidad del Anexo I coincide. Si la tuya no está, se aplica la más próxima.</p>';
-$("a2").innerHTML=AR.map((a,i)=>{const[n,l]=a.split(":"),ls=l.split(","),v=f?ls.filter(x=>norm(x).includes(f)):ls;if(f&&!v.length)return"";return`<details${f?" open":""}><summary>${n}</summary><p>${ls.join(", ")}${i==16?'<br><br><b>Excepciones (sí hay derecho):</b> Toledo↔Guadalajara, Toledo↔Segovia, Segovia↔Guadalajara, Villatobas↔Segovia, Madrid↔Segovia, Madrid↔Guadalajara, y Hoyo de Manzanares↔cualquier localidad a más de 20 km (todas las del área salvo Colmenar Viejo, Guadarrama, Tres Cantos y Cercedilla).':''}${n.startsWith("Baleares 1")?'<br>Todas las localidades de la isla de Formentera.':''}</p></details>`}).join("")||'<p class="m">Ninguna área del Anexo II incluye esa localidad: se trata como localidad independiente.</p>'}
+function anx(){const f=norm($("af").value.trim()),fz=f&&![...L.join(",").split(","),...AR.map(a=>a.split(":")[1]).join(",").split(",")].some(n=>norm(n).includes(f)),mt=ls=>!f?ls:fz?buscar(ls,n=>n,f):ls.filter(n=>norm(n).includes(f));
+$("a1").innerHTML=L.map((s,g)=>{const ls=s.split(","),v=mt(ls);if(!v.length)return"";return`<details${f?" open":""}><summary>Grupo ${g} · ${ls.length} localidades</summary><p>${v.join(", ")}</p></details>`}).join("")||'<p class="m">Ninguna localidad del Anexo I coincide. Si la tuya no está, se aplica la más próxima.</p>';
+$("a2").innerHTML=AR.map((a,i)=>{const[n,l]=a.split(":"),ls=l.split(","),v=mt(ls);if(f&&!v.length)return"";return`<details${f?" open":""}><summary>${n}</summary><p>${ls.join(", ")}${i==16?'<br><br><b>Excepciones (sí hay derecho):</b> Toledo↔Guadalajara, Toledo↔Segovia, Segovia↔Guadalajara, Villatobas↔Segovia, Madrid↔Segovia, Madrid↔Guadalajara, y Hoyo de Manzanares↔cualquier localidad a más de 20 km (todas las del área salvo Colmenar Viejo, Guadarrama, Tres Cantos y Cercedilla).':''}${n.startsWith("Baleares 1")?'<br>Todas las localidades de la isla de Formentera.':''}</p></details>`}).join("")||'<p class="m">Ninguna área del Anexo II incluye esa localidad: se trata como localidad independiente.</p>'}
 $("af").oninput=anx;anx();
 // Buscador general
-function gsearch(){const q=norm($("gq").value.trim()),gr=$("gr"),mn=document.querySelector("main");
+function gsearch(){const q=norm($("gq").value.trim()),tk=tkn(q),gr=$("gr"),mn=document.querySelector("main");
 if(q.length<3){gr.innerHTML="";mn.classList.remove("srch");return}
 if($("q").value){$("q").value="";faq()}
-mn.classList.add("srch");const hits=[];
+mn.classList.add("srch");const cand=[];
 T.forEach(([id,name])=>document.querySelectorAll("#"+id+" .card").forEach(c=>{if(c.id==="res")return;
-(c.id==="faqs"?[...c.querySelectorAll("details")]:[c]).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ps=[];while(w.nextNode())ps.push(w.currentNode.nodeValue);const tx=ps.join(" ").replace(/\s+/g," ").replace(/ ([.,:;)])/g,"$1").trim(),p=norm(tx).indexOf(q);if(p<0)return;
-const t=(el.querySelector("summary,b")||{}).textContent||name,a=Math.max(0,p-50);
-hits.push({id,name,el,t,sn:(a?"…":"")+esc(tx.slice(a,p))+"<mark>"+esc(tx.substr(p,q.length))+"</mark>"+esc(tx.slice(p+q.length,p+q.length+90))+"…"})})}));
+(c.id==="faqs"?[...c.querySelectorAll("details")]:[c]).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ps=[];while(w.nextNode())ps.push(w.currentNode.nodeValue);const tx=ps.join(" ").replace(/\s+/g," ").replace(/ ([.,:;)])/g,"$1").trim();cand.push({id,name,el,tx,nt:norm(tx)})})}));
+const hits=buscar(cand,c=>c.tx,q).map(({id,name,el,tx,nt})=>{const p=todas(nt,tk)?nt.indexOf(tk[0]):-1,t=(el.querySelector("summary,b")||{}).textContent||name,a=Math.max(0,p-50);
+return{id,name,el,t,sn:p<0?esc(tx.slice(0,140))+"…":(a?"…":"")+esc(tx.slice(a,p))+"<mark>"+esc(tx.substr(p,tk[0].length))+"</mark>"+esc(tx.slice(p+tk[0].length,p+tk[0].length+90))+"…"}});
 gr._h=hits;gr.innerHTML=hits.length?`<p class="m">${hits.length} resultado${hits.length>1?"s":""}</p>`+hits.slice(0,30).map((h,i)=>`<button type="button" class="hit" data-i="${i}"><span class="pill">${h.name}</span><b>${esc(h.t)}</b><span class="m">${h.sn}</span></button>`).join(""):'<p class="m">Sin resultados.</p>'}
 $("gr").onclick=e=>{const b=e.target.closest(".hit");if(!b)return;const h=$("gr")._h[+b.dataset.i],v=$("gq").value;$("gq").value="";gsearch();
 if(h.id==="anx"){$("af").value=v;anx()}
@@ -453,14 +458,14 @@ $("print").innerHTML=h;window.print()}
 $("prt").onclick=resumen;
 // Compartir la app
 // Aviso de actualización
-const VERSION='1.35';$("ver").textContent=VERSION;
+const VERSION='1.39';$("ver").textContent=VERSION;
 async function chkV(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
 if(m&&m[1]!==VERSION){$("updt").textContent='Versión '+m[1]+' disponible';$("upd").hidden=false}}catch(e){}}
 $("updb").onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkV()});['focus','pageshow'].forEach(e=>addEventListener(e,chkV));setInterval(chkV,300000);chkV();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 // Novedades
-const NOV=[["1.35",["Revisada la normativa del INVIED: añadido qué pasa al volver de servicios especiales (por ejemplo, programas de interés para la defensa) en la tarjeta y la pregunta sobre reserva, excedencia o suspensión."]],["1.34",["Nuevo botón «🔗 Compartir esta página» al final de cada pestaña: el enlace abre directamente esa pestaña."]],["1.33",["Enlaces a las calculadoras de pruebas físicas (TGCF, baremo y permanencia) en «Más apps para militares»."]],["1.32",["Nuevo botón «Compartir app» (si el móvil no tiene menú de compartir, copia el enlace) y enlaces a las otras apps para militares."]],["1.31",["El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0."]],["1.30",["Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada."]],["1.29",["Ahora se cuentan de forma anónima las visitas y cuántos dispositivos tienen la app instalada, sin datos personales."]],["1.28",["El aviso al descargar los recordatorios para el calendario sale ahora arriba como un cartelito que se quita solo."]],["1.27",["Al escribir el origen y el destino salen las localidades que coinciden, aunque no pongas tildes (por ejemplo «malaga»), y las eliges con un toque.","Texto oscuro sobre los botones naranjas y el índice, para que se lea mejor."]],["1.25",["El asistente «Pregunta» entiende mejor lo que escribes: tolera faltas de ortografía y palabras a medias, y encuentra más respuestas."]],["1.24",["«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión."]],["1.23",["Nueva pregunta frecuente «¿Cómo contacto con el INVIED?», con su teléfono gratuito, correo y dirección. El asistente «Pregunta» también la da."]],["1.22",["El asistente «Pregunta» entiende mejor las preguntas más habituales: cuánto se cobra, cómo y desde cuándo se pide, distancias, IBAN, cursos, comisiones de servicio, empleos, atrasos, empadronamiento y más."]],["1.21",["El ejemplo de solicitud tardía sale también en el resumen para imprimir, en el apartado «Fechas».","El asistente «Pregunta» responde mejor si no apareces en las listas, si te la deniegan o excluyen, si te piden justificar la residencia o si te dan pabellón de cargo."]],["1.20",["El ejemplo de solicitud tardía sale también en el resultado del asistente paso a paso para quien va a ocupar vivienda militar o pabellón de cargo."]],["1.19",["Ejemplo de solicitud tardía también al final del asistente «¿Tengo derecho? Paso a paso»."]],["1.18",["El asistente «Pregunta» responde mejor a las dudas sobre plazos: cuánto tarda el INVIED en contestar, recursos y prescripción."]],["1.17",["El asistente «Pregunta» responde con el ejemplo de solicitud tardía cuando preguntas por el plazo para pedirla o si pierdes meses por pedirla tarde."]],["1.16",["Ejemplo de solicitud tardía también en la calculadora «¿Desde cuándo cobro?»."]],["1.15",["Ejemplo en «¿Pierdo meses si la pido tarde?»: qué pasa si pides la compensación unos meses después de publicarse el destino."]],["1.14",["Contador de visitas anónimo (sin cookies ni datos personales) para saber cuánta gente usa la app."]],["1.13",["El botón «📑 Índice de contenidos» es ahora más grande y de color, para verlo a la primera."]],["1.12",["Nuevo «📑 Índice de contenidos» bajo el buscador: pulsa un tema y te lleva directo a ese apartado."]],["1.11",["Las barras de búsqueda tienen ahora un botón «Buscar»: al pulsarlo se quita el teclado y ves los resultados con claridad."]],["1.10",["IRPF: la compensación tributa en la renta, pero normalmente el INVIED no retiene nada. Te explicamos cómo pedir retención.","Nueva tabla de plazos y silencio administrativo en Trámite.","Más casos del Estatuto: sin condiciones psicofísicas temporalmente, recuperar el derecho tras suspensión, elecciones o excedencia, y cursos de menos de 30 días.","Los temporales deben comunicar sus ampliaciones de compromiso.","Revisión completa con la Ley 26/1999, el Estatuto del INVIED y la guía de tramitación."]],["1.9",["Nueva tarjeta «Coliving en Madrid» (OM 25/2026) en Casos especiales, con calculadora del precio según habitación, categoría y si cobras la compensación.","El botón «Pregúntanos» ya no tapa el asistente.","Si preguntas cuánto se cobra en una localidad, el asistente te da directamente la cuantía.","Revisión completa con la OM 51/2023 y la OM 25/2026."]],["1.8",["Nuevo botón «💬 Pregúntanos», encima del de «Pregunta»: envíanos tu duda directamente."]],["1.7",["Si el asistente «💬 Pregunta» no te da la respuesta, pulsa «Pregúntanos» y envíanos tu duda: te responderemos."]],["1.6",["Botón «💬 Pregunta»: escribe tu duda y la app te contesta con lo que dice la guía, o con la cuantía si escribes una localidad."]],["1.5",["Asistente «¿Tengo derecho?» paso a paso en Requisitos.","Comparador de dos destinos en la Calculadora.","«¿Cuánto me queda?» y recordatorios para el calendario en Trámite.","La app recuerda tu empleo, localidad e IRPF.","Resumen de tu caso para imprimir o guardar en PDF.","Glosario, novedades y código QR en Normativa."]],["1.4",["Botón directo a la Sede Electrónica en Trámite."]],["1.3",["Preguntas frecuentes oficiales del INVIED en la pestaña Preguntas."]],["1.2",["Ajustes según las preguntas frecuentes del INVIED."]],["1.1",["Comprobador de 100 km, primer cobro, lista de documentos, compartir, buscador general y pestaña Anexos."]]];
+const NOV=[["1.39",["Revisada la normativa del INVIED: añadido qué pasa al volver de servicios especiales (por ejemplo, programas de interés para la defensa) en la tarjeta y la pregunta sobre reserva, excedencia o suspensión."]],["1.38",["Los buscadores también aceptan alguna falta de ortografía al escribir."]],["1.37",["Los buscadores ahora aceptan varias palabras en cualquier orden, sin importar tildes ni mayúsculas, y no hace falta escribir la palabra entera."]],["1.36",["Ahora el botón «atrás» del móvil te lleva a la página anterior dentro de la app, y en la primera página te pregunta antes de cerrarla."]],["1.35",["Nueva pregunta frecuente: qué pasa con el primer destino si saliste del ejército y volviste a entrar."]],["1.34",["Nuevo botón «🔗 Compartir esta página» al final de cada pestaña: el enlace abre directamente esa pestaña."]],["1.33",["Enlaces a las calculadoras de pruebas físicas (TGCF, baremo y permanencia) en «Más apps para militares»."]],["1.32",["Nuevo botón «Compartir app» (si el móvil no tiene menú de compartir, copia el enlace) y enlaces a las otras apps para militares."]],["1.31",["El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0."]],["1.30",["Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada."]],["1.29",["Ahora se cuentan de forma anónima las visitas y cuántos dispositivos tienen la app instalada, sin datos personales."]],["1.28",["El aviso al descargar los recordatorios para el calendario sale ahora arriba como un cartelito que se quita solo."]],["1.27",["Al escribir el origen y el destino salen las localidades que coinciden, aunque no pongas tildes (por ejemplo «malaga»), y las eliges con un toque.","Texto oscuro sobre los botones naranjas y el índice, para que se lea mejor."]],["1.25",["El asistente «Pregunta» entiende mejor lo que escribes: tolera faltas de ortografía y palabras a medias, y encuentra más respuestas."]],["1.24",["«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión."]],["1.23",["Nueva pregunta frecuente «¿Cómo contacto con el INVIED?», con su teléfono gratuito, correo y dirección. El asistente «Pregunta» también la da."]],["1.22",["El asistente «Pregunta» entiende mejor las preguntas más habituales: cuánto se cobra, cómo y desde cuándo se pide, distancias, IBAN, cursos, comisiones de servicio, empleos, atrasos, empadronamiento y más."]],["1.21",["El ejemplo de solicitud tardía sale también en el resumen para imprimir, en el apartado «Fechas».","El asistente «Pregunta» responde mejor si no apareces en las listas, si te la deniegan o excluyen, si te piden justificar la residencia o si te dan pabellón de cargo."]],["1.20",["El ejemplo de solicitud tardía sale también en el resultado del asistente paso a paso para quien va a ocupar vivienda militar o pabellón de cargo."]],["1.19",["Ejemplo de solicitud tardía también al final del asistente «¿Tengo derecho? Paso a paso»."]],["1.18",["El asistente «Pregunta» responde mejor a las dudas sobre plazos: cuánto tarda el INVIED en contestar, recursos y prescripción."]],["1.17",["El asistente «Pregunta» responde con el ejemplo de solicitud tardía cuando preguntas por el plazo para pedirla o si pierdes meses por pedirla tarde."]],["1.16",["Ejemplo de solicitud tardía también en la calculadora «¿Desde cuándo cobro?»."]],["1.15",["Ejemplo en «¿Pierdo meses si la pido tarde?»: qué pasa si pides la compensación unos meses después de publicarse el destino."]],["1.14",["Contador de visitas anónimo (sin cookies ni datos personales) para saber cuánta gente usa la app."]],["1.13",["El botón «📑 Índice de contenidos» es ahora más grande y de color, para verlo a la primera."]],["1.12",["Nuevo «📑 Índice de contenidos» bajo el buscador: pulsa un tema y te lleva directo a ese apartado."]],["1.11",["Las barras de búsqueda tienen ahora un botón «Buscar»: al pulsarlo se quita el teclado y ves los resultados con claridad."]],["1.10",["IRPF: la compensación tributa en la renta, pero normalmente el INVIED no retiene nada. Te explicamos cómo pedir retención.","Nueva tabla de plazos y silencio administrativo en Trámite.","Más casos del Estatuto: sin condiciones psicofísicas temporalmente, recuperar el derecho tras suspensión, elecciones o excedencia, y cursos de menos de 30 días.","Los temporales deben comunicar sus ampliaciones de compromiso.","Revisión completa con la Ley 26/1999, el Estatuto del INVIED y la guía de tramitación."]],["1.9",["Nueva tarjeta «Coliving en Madrid» (OM 25/2026) en Casos especiales, con calculadora del precio según habitación, categoría y si cobras la compensación.","El botón «Pregúntanos» ya no tapa el asistente.","Si preguntas cuánto se cobra en una localidad, el asistente te da directamente la cuantía.","Revisión completa con la OM 51/2023 y la OM 25/2026."]],["1.8",["Nuevo botón «💬 Pregúntanos», encima del de «Pregunta»: envíanos tu duda directamente."]],["1.7",["Si el asistente «💬 Pregunta» no te da la respuesta, pulsa «Pregúntanos» y envíanos tu duda: te responderemos."]],["1.6",["Botón «💬 Pregunta»: escribe tu duda y la app te contesta con lo que dice la guía, o con la cuantía si escribes una localidad."]],["1.5",["Asistente «¿Tengo derecho?» paso a paso en Requisitos.","Comparador de dos destinos en la Calculadora.","«¿Cuánto me queda?» y recordatorios para el calendario en Trámite.","La app recuerda tu empleo, localidad e IRPF.","Resumen de tu caso para imprimir o guardar en PDF.","Glosario, novedades y código QR en Normativa."]],["1.4",["Botón directo a la Sede Electrónica en Trámite."]],["1.3",["Preguntas frecuentes oficiales del INVIED en la pestaña Preguntas."]],["1.2",["Ajustes según las preguntas frecuentes del INVIED."]],["1.1",["Comprobador de 100 km, primer cobro, lista de documentos, compartir, buscador general y pestaña Anexos."]]];
 $("novall").innerHTML=NOV.map(([v,l])=>`<details><summary>Versión ${v}</summary><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("");
 $("novc").onclick=()=>$("nov").close();
 try{const vv=localStorage.getItem("ce_ver"),usado=vv||localStorage.getItem("ce_docs")||localStorage.getItem("ce_me");if(usado&&vv!==VERSION){const n=NOV.find(x=>x[0]===VERSION);if(n&&$("nov").showModal){$("novv").textContent=VERSION;$("novl").innerHTML=n[1].map(x=>`<li>${x}</li>`).join("");$("nov").showModal()}}localStorage.setItem("ce_ver",VERSION)}catch(x){}
@@ -478,6 +483,7 @@ it.forEach((o,i)=>{o.id=i;o.tt=new Set(tok(o.t).map(stem).map(pre));o.tx=new Set
 function cLocs(q){const n=" "+norm(q).replace(/[^a-z0-9ñ]+/g," ")+" ",out=[];[...LOC].sort((a,b)=>b.n.length-a.n.length).forEach(l=>{const k=" "+norm(l.n).replace(/[^a-z0-9ñ]+/g," ")+" ",i=n.indexOf(k);if(i<0||/^(de|del) /.test(n.slice(i+k.length))||out.some(o=>norm(o.l.n).includes(norm(l.n))))return;out.push({l,i})});return out.sort((a,b)=>a.i-b.i).map(o=>o.l).slice(0,2)}
 // Intenciones frecuentes: expresión típica → respuesta (se comprueban en orden; la primera que encaja va arriba)
 const CINT=[
+[/ reingres| volv[a-z]* a (entrar|ingresar|incorporar)| vuelv[a-z]* a (entrar|ingresar)| segunda etapa| etapa anterior| dos etapas| (me )?sali del (ejercito|ejercito de tierra|ejercito del aire|armada)/,"Salí del ejército y volví a entrar. ¿Cuenta mi etapa anterior y cuál es mi primer destino?"],
 [/(plazo|tiempo) (tengo |hay )?(para )?(pedir|solicit)| (pid|ped|solicit)[a-z]* (muy )?tarde | (pid|ped|solicit)[a-z]* .{0,40}(meses|semanas|dias) despues /,"¿Pierdo meses si la pido tarde?"],
 [/ (me|nos) quedan? | cuant[oa]s? (meses |mensualidades )?me quedan? /,"¿Cuánto me queda?"],
 [/ recordatorio| calendario /,"¿Cuánto me queda?"],
@@ -710,5 +716,94 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   if(navigator.share){navigator.share({title:n,text:t,url:u}).catch(function(){});return}
   var ok=function(){if(window.toast)window.toast('Enlace copiado. Ya puedes pegarlo donde quieras.','success',0,alert);else alert('Enlace copiado: '+u)};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){prompt('Copia el enlace:',u)})}else prompt('Copia el enlace:',u)});
+</script>
+<script>
+/* Aviso al salir: el botón «atrás» del móvil cierra ventanas, navega dentro de la app y, en la primera página, pregunta antes de cerrar. */
+(function(){
+  if(window.__xg)return;window.__xg=1;
+  var ok=false,salir=false,caja=null,ant=null,ovEntry=false,tm=0;
+  function el(t,css,txt){var e=document.createElement(t);e.style.cssText=css;if(txt)e.textContent=txt;return e}
+  function crear(){
+    caja=el('div','position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;font-family:inherit');
+    caja.setAttribute('data-xg','1');caja.setAttribute('role','dialog');caja.setAttribute('aria-modal','true');caja.setAttribute('aria-labelledby','xg-t');
+    var c=el('div','background:#1b1330;color:#fff;border-radius:16px;max-width:340px;width:100%;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:center');
+    var t=el('div','font-size:18px;font-weight:700;margin-bottom:8px','¿Salir de la aplicación?');t.id='xg-t';
+    var p=el('div','font-size:15px;line-height:1.4;opacity:.9;margin-bottom:18px','Estás en la primera página. Si sales, se cerrará la app.');
+    var b=el('div','display:flex;gap:10px');
+    var q=el('button','flex:1;min-height:48px;border:0;border-radius:12px;background:#f97316;color:#1b1330;font:inherit;font-weight:700;font-size:16px;cursor:pointer','Quedarme');
+    var s=el('button','flex:1;min-height:48px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer','Salir');
+    q.type=s.type='button';q.onclick=quedar;s.onclick=irse;
+    caja.onclick=function(e){if(e.target===caja)quedar()};
+    caja.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();quedar()}});
+    b.appendChild(q);b.appendChild(s);c.appendChild(t);c.appendChild(p);c.appendChild(b);caja.appendChild(c);
+    document.body.appendChild(caja);caja._q=q;
+  }
+  function abierta(){return caja&&caja.style.display==='flex'}
+  function preguntar(){
+    if(!caja)crear();
+    ant=document.activeElement;caja.style.display='flex';caja._q.focus();
+  }
+  function cerrar(){if(caja)caja.style.display='none';if(ant&&ant.focus){try{ant.focus()}catch(e){}}}
+  function quedar(){cerrar();history.forward()}
+  function aviso(txt){
+    var m=el('div','position:fixed;left:12px;right:12px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:2147483001;background:#f97316;color:#1b1330;font-weight:700;font-size:16px;line-height:1.35;text-align:center;padding:14px 16px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.4)',txt);
+    m.setAttribute('role','status');document.body.appendChild(m);setTimeout(function(){m.remove()},4500);
+  }
+  function irse(){
+    cerrar();salir=true;history.back();
+    setTimeout(function(){
+      /* Si seguimos aquí, no hay página anterior (app instalada): una web no puede cerrarse sola.
+         Se deja la app sin protección: el siguiente «atrás» del móvil la cierra. */
+      try{window.close()}catch(e){}
+      salir=false;ok=false;
+      aviso('Pulsa «atrás» otra vez para cerrar la app');
+      ['click','touchend','pointerup','keydown'].forEach(function(n){addEventListener(n,instalar,true)});
+    },500);
+  }
+  /* Ventanas abiertas de la app (buzón, asistente, novedades, «cómo instalar»…). El aviso legal obligatorio no cuenta. */
+  function visible(d){if(d.tagName==='DIALOG')return d.open;return d.getClientRects().length>0&&getComputedStyle(d).visibility!=='hidden'}
+  function abiertas(){return Array.prototype.filter.call(document.querySelectorAll('dialog,[role=dialog]'),function(d){return d.id!=='lgo'&&!d.hasAttribute('data-xg')&&visible(d)})}
+  function cerrarVentana(d){
+    if(d.tagName==='DIALOG'){d.close();return}
+    var b=d.querySelector('.bzaj-x,#chx,#ia-x,[aria-label="Cerrar"],[data-cerrar]')||d.querySelector('button');
+    if(b)b.click();else d.style.display='none';
+  }
+  function sync(){
+    tm=0;if(!ok||salir)return;
+    var hay=abiertas().length>0;
+    if(hay&&!ovEntry){ovEntry=true;history.pushState(Object.assign({},history.state,{xOv:1}),'')}
+    else if(!hay&&ovEntry){ovEntry=false;if(history.state&&history.state.xOv){salto=true;history.back()}}
+  }
+  var salto=false;
+  function pedir(){if(!tm)tm=setTimeout(sync,60)}
+  new MutationObserver(pedir).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','open']});
+  window.addEventListener('popstate',function(e){
+    var s=e.state;
+    if(s&&s.xBase){
+      e.stopImmediatePropagation();
+      if(salir){history.back();return}
+      preguntar();
+    }else if(abierta())cerrar();
+    else if(salto){salto=false;e.stopImmediatePropagation()}
+    else if(ovEntry){ /* «atrás» con una ventana abierta: se cierra la ventana y no se cambia de página */
+      ovEntry=false;e.stopImmediatePropagation();abiertas().forEach(cerrarVentana);
+    }else if(s&&s.xOv){ /* entrada de ventana que ya no tiene ventana: se salta */
+      e.stopImmediatePropagation();history.back();
+    }
+  },true);
+  function instalar(){
+    if(ok)return;ok=true;
+    ['click','touchend','pointerup','keydown'].forEach(function(n){removeEventListener(n,instalar,true)});
+    var s=history.state||{};
+    if(s.xTop)return;
+    if(s.xBase){history.pushState(Object.assign({},s,{xBase:0,xTop:1}),'');pedir();return}
+    /* La página actual pasa a ser la «primera»; encima se añade una copia, que es donde se queda la persona. */
+    history.replaceState(Object.assign({},s,{xBase:1}),'');
+    history.pushState(Object.assign({},s,{xTop:1}),'');
+    pedir();
+  }
+  /* Chrome ignora las entradas de historial creadas sin tocar la pantalla, así que se espera al primer toque. */
+  ['click','touchend','pointerup','keydown'].forEach(function(n){addEventListener(n,instalar,true)});
+})();
 </script>
 </body></html>
