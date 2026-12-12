@@ -225,7 +225,7 @@ dialog{background:var(--c);color:var(--t);border:0;border-left:5px solid var(--a
 <button id="chb" type="button" aria-label="Pregunta: abrir el asistente">💬 Pregunta</button>
 <div id="chat" hidden role="dialog" aria-modal="true" aria-label="Asistente de preguntas"><div class="chh"><b>Pregunta tu duda</b><button id="chx" type="button" aria-label="Cerrar">✕</button></div><div id="chl" aria-live="polite"></div><form id="chf"><label for="chi" style="position:absolute;left:-9999px">Tu pregunta</label><input id="chi" type="text" placeholder="Escribe tu pregunta…" autocomplete="off" enterkeyhint="send"><button type="submit">Enviar</button></form></div>
 <div id="print"></div>
-<footer>Herramienta orientativa elaborada a partir de documentos oficiales del INVIED. Las cuantías se fijan por orden ministerial y pueden cambiar: confirma siempre en la web oficial. Última comprobación: diciembre de 2026.<div id="vis" hidden style="text-align:center;margin-top:8px;opacity:.85"></div></footer>
+<footer>Herramienta orientativa elaborada a partir de documentos oficiales del INVIED. Las cuantías se fijan por orden ministerial y pueden cambiar: confirma siempre en la web oficial. Última comprobación: diciembre de 2026. Hecho por yorch.<div id="vis" hidden style="text-align:center;margin-top:8px;opacity:.85"></div><span class="yj" aria-hidden="true" style="display:block;text-align:center;font-size:9px;opacity:.25;letter-spacing:.06em;margin:2px 0 8px;user-select:none">yorch</span></footer>
 <script src="lib/minisearch.min.js"></script>
 <script>
 const Q=[[783.94,695.43,602.48,518.74],[735.50,629.71,525.78,452.62],[626.97,534.50,446.17,383.95],[554.10,472.31,394.13,339.13],[481.26,410.07,342.13,294.29],[408.39,347.90,290.11,249.45],[335.51,285.67,238.09,204.57],[262.68,223.53,186.07,159.77]];
@@ -458,7 +458,7 @@ $("print").innerHTML=h;window.print()}
 $("prt").onclick=resumen;
 // Compartir la app
 // Aviso de actualización
-const VERSION='1.39';$("ver").textContent=VERSION;
+const VERSION='1.40';$("ver").textContent=VERSION;
 async function chkV(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
 if(m&&m[1]!==VERSION){$("updt").textContent='Versión '+m[1]+' disponible';$("upd").hidden=false}}catch(e){}}
 $("updb").onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
