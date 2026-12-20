@@ -461,7 +461,7 @@ $("print").innerHTML=h;window.print()}
 $("prt").onclick=resumen;
 // Compartir la app
 // Aviso de actualización
-const VERSION='1.43';$("ver").textContent=VERSION;
+const VERSION='1.44';$("ver").textContent=VERSION;
 async function chkV(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
 if(m&&m[1]!==VERSION){$("updt").textContent='Versión '+m[1]+' disponible';$("upd").hidden=false}}catch(e){}}
 $("updb").onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
@@ -707,7 +707,7 @@ body.chop .bzaj-fab{display:none}
   var D={v:'',i:''},B='https://kasas1978.goatcounter.com/counter/';
   try{D.v=localStorage.getItem('gcVisitas')||'';D.i=localStorage.getItem('gcInst')||''}catch(e){}
   function pinta(){var t=[];if(D.v)t.push('👁 '+D.v+' visitas');if(D.i)t.push('📲 '+D.i+' instalaciones');p.textContent=t.join(' · ');p.hidden=!t.length}
-  function pide(ruta,k,clave){fetch(B+ruta+'.json').then(function(r){return r.json()}).then(function(j){
+  function pide(ruta,k,clave){fetch(B+ruta+'.json?start=2020-01-01&end='+new Date(Date.now()+864e5).toISOString().slice(0,10)).then(function(r){return r.json()}).then(function(j){
     if(!j||!j.count)return;D[k]=j.count;try{localStorage.setItem(clave,j.count)}catch(e){}pinta()}).catch(function(){})}
   pinta();pide('%2Fcompensacion','v','gcVisitas');pide('instalacion-compensacion','i','gcInst');
 })();
