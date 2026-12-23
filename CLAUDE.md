@@ -41,3 +41,10 @@ Texto oscuro (`#1b1330`) sobre naranja y sobre el morado del índice; el rojo de
 
 ## Contadores visibles (1.30)
 Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalaciones» leyendo `kasas1978.goatcounter.com/counter/<ruta>.json` (visitas = la ruta de la app; instalaciones = el evento `instalacion-<app>`). Necesita activar en GoatCounter > Settings «Allow adding visitor counts on your website». Los últimos números se guardan en `localStorage` (`gcVisitas`, `gcInst`) y no se muestra nada si falla. Leer el contador no suma visitas, así que la exclusión `noContar` no cambia.
+
+## Texto literal y «La norma, punto por punto» (1.49, 23/12/2026)
+- `leyes.json`: texto literal de 17 normas. Formato `{id, g (grupo), t (título), s (de qué va), f (id del BOE), pdf (enlace si es del BOD), v (última actualización), todo (¿entera?), a: [[ancla, título, html, capítulo]]}`. Las del BOE se cotejaron artículo a artículo con su API; la OM 51/2023 y la OM 25/2026, con el PDF oficial; la Resolución 3H0/02579/20 se transcribió a mano (el PDF es una imagen).
+- `normas.js`: visor (`<dialog id="ajn">`). Cualquier elemento con `data-ley="om51/a4"` abre ese artículo; `verNorma(ref, busqueda)` hace lo mismo desde código. Los dos archivos van en la lista de `sw.js`.
+- Pestaña `ley` y tarjetas `.pxp` (también en `tra`, `pad` y `esp`): un desplegable por artículo, con explicación sencilla y enlace al texto. Los buscadores y el asistente tratan cada desplegable como un resultado propio (peso 0,7 en `cIndex()`); los títulos no pueden repetirse.
+- Regla del propietario: no resumir quitando cosas, no inventar, y avisar de lo que no se incluya. Si cambia una norma, hay que actualizar `leyes.json` y la explicación.
+- No incluido: el impreso del anexo de la Orden DEF/2096/2015 (es una imagen, se enlaza), la Resolución 148/2005 (no encontrada publicada) y la OM 6/2022 (derogada). De las leyes generales solo están los artículos que afectan.
