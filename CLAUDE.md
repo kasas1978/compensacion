@@ -2,49 +2,42 @@
 
 PWA estática en GitHub Pages: se publica sola al subir a `main`. Basada en la guía INVIED y la OM 51/2023. No es oficial.
 
-## Instrucciones del propietario
-- Responde siempre en castellano, con explicaciones sencillas.
-- No publiques (push a `main`) sin su confirmación expresa. Antes di repositorio y rama.
-- No decidas por tu cuenta: si hay que elegir, pregúntale.
-- No borres ni cambies `CNAME`.
+## Reglas comunes (iguales en todos los repositorios; 25/12/2026)
+
+### Cómo trabajar
+- Responde en español, directo y sin tecnicismos. Sin preámbulos, sin contar los pasos y sin resumen final: solo el resultado y las dudas.
+- Lee antes de escribir y no releas lo que no ha cambiado.
+- Edita solo lo que cambia; no reescribas archivos enteros ni repitas código sin cambios.
+- No decidas por tu cuenta: pregunta antes y da todas las opciones de una vez, con pros y contras.
+- Si ves un error, un riesgo o una idea excesiva, dilo claramente.
+- Prueba antes de dar algo por terminado. Si no puedes probarlo, dilo.
+
+### Publicar
+- `main` es lo publicado: GitHub Pages lo sube solo. No borres ni cambies `CNAME`.
+- No subas ni fusiones nada en `main` sin confirmación expresa del propietario. Antes di repositorio y rama.
+- En cada cambio de la app sube la versión y la caché (abajo se dice dónde); si no, no sale el aviso «Actualizar».
+- Nunca guardes contraseñas ni tokens en el repositorio.
+- El repositorio es público: en `CLAUDE.md`, `NOTAS.md` y los commits, ni datos personales ni nada de documentos internos.
+
+### Botón atrás
+- Desde cualquier menú, ventana o subpantalla vuelve a la pantalla anterior; nunca cierra la app.
+- Solo se sale desde la pantalla de inicio y con un aviso. En web: `history.pushState` + `popstate`.
+
+### Contenido
+- No inventes nada. No resumas quitando cosas: explicación punto por punto, texto literal aparte y avisar de lo que no se incluya.
+- Si cambia una norma, actualiza el texto literal y la explicación.
 
 ## En cada versión nueva
 1. Subir `const VERSION='1.x'` en index.html y `const C='compensacion-vN'` en `sw.js`.
 2. Añadir la versión al principio de `const NOV=[["1.x",[...]],...]`.
 3. Probar y pedir confirmación antes de publicar.
 
-## Buzón «Pregúntanos» (04/12/2026, versión 1.7; botón aparte desde la 1.8)
-Botón flotante «💬 Pregúntanos» encima del asistente «💬 Pregunta» (`#chb`). Además, tras cada respuesta del asistente sale
-«¿No es lo que buscabas? Pregúntanos» (`.chbz`), que cierra el asistente y abre el buzón con la última pregunta (`cLastQ`).
-Bloque del buzón al final de index.html (clases `bzaj-`, `window.abrirBuzon(texto)`). Envía por fetch no-cors al formulario de Google
-común a las apps (cuenta de Gmail aparte del propietario):
-`https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse`
-con `entry.372053091` = «Compensación económica FAS», `entry.2126165734` = pregunta, `entry.192458388` = correo opcional.
-Cola de reenvío (versión 1.24): si no hay conexión o falla el envío, la pregunta se guarda en `localStorage` (`bzajCola`, máximo 20) y se envía sola al volver la conexión.
+## No romper
+- Asistente «💬 Pregunta»: para corregir una respuesta añade una regla en `CINT`; no toques `SYN` ni `STOP`. El título de la regla tiene que coincidir exactamente. Prueba antes y después con una batería de preguntas.
+- Los títulos de los desplegables `.pxp` no pueden repetirse.
+- Al cambiar colores, repasa el contraste con axe-core.
+- `leyes.json` y `normas.js` van en la lista de `sw.js`.
+- La OM 51/2023 está copiada en la app Conciliación: si cambia, actualiza las dos.
 
-## Autocompletado de localidades (versión 1.26)
-Los campos `o`, `d`, `c1` y `c2` (origen, destino y comparador) tienen una lista propia (`.sug`, bloque tras `$("o").oninput=ck`) que ignora tildes y pone primero las localidades que empiezan por lo escrito; se maneja con teclado (flechas, Intro, Esc) y con un toque. Ya no usan el `<datalist id="dl">` del navegador (se les quitó `list="dl"`). El campo `loc` de la calculadora conserva su lista aparte.
-
-## Accesibilidad (versión 1.27)
-Texto oscuro (`#1b1330`) sobre naranja y sobre el morado del índice; el rojo de «Desestimado» es `#f87171`. Revisado con axe-core (WCAG A/AA) en todas las pestañas: sin infracciones. Conviene repetirlo al cambiar colores.
-
-## Asistente «💬 Pregunta» (búsqueda local, sin IA; revisado en la versión 1.22, 07/12/2026)
-- Busca en las preguntas frecuentes (`FI`, `FO`) y en las tarjetas de las pestañas req, tra, pad, esp y del glosario (nor). Función `cAnswer(q)`.
-- `const CINT=[[/expresión/,"Título exacto"],...]`, justo antes de `cAnswer`, es una lista de expresiones típicas («cuánto cobra», «cómo se pide», «IBAN», «comisión de servicio»…). Se comprueban en orden y la primera que encaja pone esa respuesta arriba. El título tiene que coincidir exactamente con el de la pregunta frecuente o tarjeta. Las preguntas «¿Qué es…?» van directas al glosario, y las que nombran localidades no usan `CINT`.
-- Desde la 1.25 la puntuación la hace MiniSearch (`lib/minisearch.min.js`, v7.2.0, MIT, servido desde la propia web y en la caché de `sw.js`): índice `MS` creado en `cIndex()`, búsqueda en `cMS(qt)` (título con peso 4, prefijos desde 4 letras, tolerancia a faltas desde 5). Si la librería no carga, `cAnswer` usa la puntuación antigua (`tt`/`tx`). `CINT`, localidades y cuantías no cambian. Batería de 83 preguntas: de 67 a 72 aciertos en primer lugar y de 77 a 79 entre las tres primeras.
-- `SYN` (sinónimos) y `STOP` (palabras ignoradas) afinan la búsqueda general. Tocarlos puede cambiar muchas respuestas a la vez: mejor añadir una regla en `CINT`.
-- Para corregir una respuesta: probar antes y después con una batería de preguntas (en la 1.22 se usaron 145) y comprobar que no empeora ninguna.
-- Sin fuente fiable (no añadido): ascenso, reserva o retiro de quien ya cobra, indemnización por traslado o dietas, residencia logística, renuncia, matrimonio o divorcio.
-
-## Contador GoatCounter (1.29)
-`kasas1978.goatcounter.com`: visitas `/compensacion` y evento `instalacion-compensacion` (una vez, `localStorage` `gcInstalada`). No cuenta los dispositivos con `noContar`.
-
-## Contadores visibles (1.30)
-Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalaciones» leyendo `kasas1978.goatcounter.com/counter/<ruta>.json` (visitas = la ruta de la app; instalaciones = el evento `instalacion-<app>`). Necesita activar en GoatCounter > Settings «Allow adding visitor counts on your website». Los últimos números se guardan en `localStorage` (`gcVisitas`, `gcInst`) y no se muestra nada si falla. Leer el contador no suma visitas, así que la exclusión `noContar` no cambia.
-
-## Texto literal y «La norma, punto por punto» (1.49, 23/12/2026)
-- `leyes.json`: texto literal de 17 normas. Formato `{id, g (grupo), t (título), s (de qué va), f (id del BOE), pdf (enlace si es del BOD), v (última actualización), todo (¿entera?), a: [[ancla, título, html, capítulo]]}`. Las del BOE se cotejaron artículo a artículo con su API; la OM 51/2023 y la OM 25/2026, con el PDF oficial; la Resolución 3H0/02579/20 se transcribió a mano (el PDF es una imagen).
-- `normas.js`: visor (`<dialog id="ajn">`). Cualquier elemento con `data-ley="om51/a4"` abre ese artículo; `verNorma(ref, busqueda)` hace lo mismo desde código. Los dos archivos van en la lista de `sw.js`.
-- Pestaña `ley` y tarjetas `.pxp` (también en `tra`, `pad` y `esp`): un desplegable por artículo, con explicación sencilla y enlace al texto. Los buscadores y el asistente tratan cada desplegable como un resultado propio (peso 0,7 en `cIndex()`); los títulos no pueden repetirse.
-- Regla del propietario: no resumir quitando cosas, no inventar, y avisar de lo que no se incluya. Si cambia una norma, hay que actualizar `leyes.json` y la explicación.
-- No incluido: el impreso del anexo de la Orden DEF/2096/2015 (es una imagen, se enlaza), la Resolución 148/2005 (no encontrada publicada) y la OM 6/2022 (derogada). De las leyes generales solo están los artículos que afectan.
+## Detalle
+`NOTAS.md`: buzón, localidades, asistente, contadores y texto de las normas. Lee solo el apartado que vayas a tocar y apunta ahí los cambios de cada versión, no aquí.
