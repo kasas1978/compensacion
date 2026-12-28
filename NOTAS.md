@@ -37,3 +37,4 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 - Pestaña `ley` y tarjetas `.pxp` (también en `tra`, `pad` y `esp`): un desplegable por artículo, con explicación sencilla y enlace al texto. Los buscadores y el asistente tratan cada desplegable como un resultado propio (peso 0,7 en `cIndex()`); los títulos no pueden repetirse.
 - Regla del propietario: no resumir quitando cosas, no inventar, y avisar de lo que no se incluya. Si cambia una norma, hay que actualizar `leyes.json` y la explicación.
 - No incluido: el impreso del anexo de la Orden DEF/2096/2015 (es una imagen, se enlaza), la Resolución 148/2005 (no encontrada publicada) y la OM 6/2022 (derogada). De las leyes generales solo están los artículos que afectan.
+- 1.50 (28/12/2026): Orden DEF/2096/2015 cotejada palabra por palabra con el BOE (idéntica, sin modificaciones) y completado el art. 6.2 en la explicación.
