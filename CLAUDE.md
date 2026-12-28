@@ -32,6 +32,12 @@ PWA estática en GitHub Pages: se publica sola al subir a `main`. Basada en la g
 2. Añadir la versión al principio de `const NOV=[["1.x",[...]],...]`.
 3. Probar y pedir confirmación antes de publicar.
 
+## Lista de control (no repetir cotejos)
+- Antes de decir que algo está bien, mal o pendiente, ejecuta `python3 control.py` y responde con eso. `CONTROL.md` dice qué se revisó, contra qué y cuándo.
+- Revisa solo lo que el programa marque (texto cambiado, norma cambiada, sin revisar) o lo que alguien avise. No vuelvas a cotejar el resto ni pidas al propietario documentos ya usados.
+- Después de cotejar un apartado cambiado: `python3 control.py --revisado CLAVE "qué se comprobó"`. Nunca lo apuntes sin haberlo comprobado. Si cambia el BOE, primero `leyes.json` y la explicación, y luego `--boe-revisado NORMA`.
+- Ejecútalo antes de cada publicación. «Al día» significa sin cambios desde su revisión, no que sea imposible un error.
+
 ## No romper
 - Asistente «💬 Pregunta»: para corregir una respuesta añade una regla en `CINT`; no toques `SYN` ni `STOP`. El título de la regla tiene que coincidir exactamente. Prueba antes y después con una batería de preguntas.
 - Los títulos de los desplegables `.pxp` no pueden repetirse.
